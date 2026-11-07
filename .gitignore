@@ -1,68 +1,36 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
+# ---- ROS 2 编译产物（极其重要，绝对不能提交） ----
 build/
-Build/
-build-*/
+install/
+log/
 
-# CMake generated files
-CMakeFiles/
+# ---- C++ 编译产物 ----
+*.o
+*.so
+*.a
+*.out
 CMakeCache.txt
+CMakeFiles/
 cmake_install.cmake
 Makefile
-install_manifest.txt
-compile_commands.json
 
-# Temporary files
-*.tmp
-*.log
-*.bak
+# ---- Python 产物 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+.pytest_cache/
+
+# ---- IDE / 编辑器 ----
+.vscode/
+.idea/
 *.swp
+.DS_Store
 
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+# ---- 数据与模型文件（视情况而定，大文件千万别传） ----
+*.bag
+*.db3
+*.engine
+*.onnx
+*.pt
+*.pth
