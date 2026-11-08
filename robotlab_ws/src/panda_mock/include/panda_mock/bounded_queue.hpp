@@ -38,7 +38,7 @@ public:
         std::lock_guard lk(mtx_);
         closed_ = true;
         nf_.notify_all();
-        nf_.notify_all();
+        ne_.notify_all();
 
     }
 
