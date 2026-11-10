@@ -1,4 +1,4 @@
-#include "panda_mock/traj_bridge.hpp"
+#include "panda_mock/ros2/traj_bridge.hpp"
 
 int main(int argc, char** argv)
 {

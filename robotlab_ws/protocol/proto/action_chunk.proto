@@ -1,0 +1,36 @@
+syntax = "proto3";
+import "common.proto";
+package edgevla.v1;
+
+enum ActionSpace {
+
+    ACTION_SPACE_UNSPECIFIED = 0;
+
+    LIBERO_EEF_DELTA_GRIPPER_V1 = 1;
+
+    PANDA_JOINT_POSITION_V1 = 2;
+}
+
+message ActionChunk {
+
+    edgevla.v1.Header header = 1; // 包含 version, id, timestamp
+
+
+    uint64 observation_id = 2;
+
+    string policy_name = 3;
+
+    string model_version = 4;
+
+    ActionSpace action_space = 5;
+
+    uint32 horizon = 6;
+
+    uint32 action_dim = 7;
+
+    uint64 action_step_ns = 8;
+
+    repeated float actions = 9 [packed = true];
+
+    uint64 inference_duration_ns = 10;
+}

@@ -1,4 +1,4 @@
-#include "panda_mock/traj_bridge.hpp"
+#include "panda_mock/ros2/traj_bridge.hpp"
 using namespace std::chrono_literals;
 namespace panda_mock{
 

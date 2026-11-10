@@ -6,9 +6,9 @@
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 
-#include "panda_mock/bounded_queue.hpp"
+#include "panda_mock/buffer/bounded_queue.hpp"
 #include "panda_mock/traj_chunk.hpp"
-#include "panda_mock/joint_limits.hpp"
+#include "panda_mock/safety/joint_limits.hpp"
 
 #include <thread>
 #include <atomic>

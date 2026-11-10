@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package edgevla.v1;
+
+message Header {
+    uint32 protocol_version = 1;
+    uint64 message_id = 2;       // 消息全局唯一ID
+    uint64 timestamp_ns = 3;     // 发送时刻的单调时钟时间戳（纳秒）
+}

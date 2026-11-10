@@ -1,0 +1,25 @@
+syntax = "proto3";
+import "common.proto";
+package edgevla.v1;
+
+message ImageFrame {
+    string camera_name = 1;
+
+    uint32 width = 2;
+    uint32 height = 3;
+
+    string encoding = 4;
+
+    bytes data = 5;
+}
+
+message RobotObservation {
+    //C++ 转换函数里，把 observation_id 和 timestamp_ns 塞进 header
+    edgevla.v1.Header header = 1; // 包含 version, id, timestamp
+
+    string robot_type = 2;
+    string state_schema = 3;
+    repeated ImageFrame images = 4;
+    repeated float robot_state = 5;
+    string task_instruction = 6;
+}
