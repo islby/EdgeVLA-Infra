@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace edgevla {
+namespace panda_utils {
 
 enum class ActionSpace : uint32_t {
 

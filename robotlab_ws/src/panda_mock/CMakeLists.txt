@@ -60,13 +60,13 @@ ament_target_dependencies(sine_traj_pub
 add_executable(
     traj_bridge_node
     src/ros2/traj_bridge_node.cpp
-    src/traj_bridge.cpp
+    src/ros2/traj_bridge.cpp
 )
 
 target_include_directories(
     traj_bridge_node PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    /usr/local/include  # 【新增】确保能找到手动拷贝的 zmq.hpp 和 zmq_addon.hpp
+    /usr/local/include 
 )
 
 ament_target_dependencies(
@@ -92,6 +92,8 @@ add_executable(cpp_zmq_test tests/cpp_zmq_test.cpp)
 
 target_include_directories(cpp_zmq_test PRIVATE 
     /usr/local/include
+    ${PROTOCOL_GENERATED_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 target_link_libraries(cpp_zmq_test 

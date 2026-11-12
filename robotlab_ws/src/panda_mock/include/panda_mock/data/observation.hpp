@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-namespace edgevla{
+namespace panda_utils{
 
 struct ImageFrame
 {

@@ -2,7 +2,9 @@
 using namespace std::chrono_literals;
 namespace panda_mock{
 
-    TrajBridge::TrajBridge():Node("traj_bridge"),queue_(8){
+    TrajBridge::TrajBridge():Node("traj_bridge"),queue_(8)
+   {
+        server_ip = this->declare_parameter<std::string>("server_ip", "tcp://192.168.5.36:5555");
         // 网络侧独立线程，不进 executor
         net_thread_ = std::jthread([this](std::stop_token st){
             net_loop(st);
@@ -22,29 +24,60 @@ namespace panda_mock{
         // jthread 析构：request_stop + join
     }
     void TrajBridge::net_loop(std::stop_token st){
-        uint64_t seq =0;
+        zmq::context_t context(1);
+        zmq::socket_t socket(context, zmq::socket_type::dealer);
+        std::printf("get in network loop\n");
+        socket.connect(server_ip);
+        socket.set(zmq::sockopt::rcvtimeo,1000);
+        RCLCPP_INFO(get_logger(), "Network thread connected to %s", server_ip.c_str());
+        uint64_t msg_id = 0;
         while(!st.stop_requested()){
-            // 模拟网络/推理阻塞 500 m
-            std::this_thread::sleep_for(500ms);
+            // 【测试阶段】伪造一个 Observation 发过去
+            
+            edgevla::v1::RobotObservation obs;
+            obs.mutable_header()->set_message_id(++msg_id);
+            obs.mutable_header()->set_protocol_version(1);
+            obs.mutable_header()->set_timestamp_ns(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()).count());
+            
+            obs.set_robot_type("panda");
+            obs.set_task_instruction("test");
 
-            panda_mock::TrajChunk c;
-            c.seq = ++seq;
+            // 填充 8 维假状态，防止 Python 端报错
+            for(int j=0; j<8; ++j) {
+                obs.add_robot_state(0.0f); 
+            }
+            // 2. 序列化并发送
+            std::string payload;
+            obs.SerializeToString(&payload);
+            zmq::message_t req(payload.size());
+            memcpy(req.data(), payload.data(), payload.size());
+            socket.send(req, zmq::send_flags::none);
 
-            //auto t0 = std::chrono::steady_clock::now();
-            for(int i=0;i<20;i++){
-                double t =0.05* i;
-                std::array<double,7> q{};
-                for (size_t j =0; j <7;++j)
-                    q[j]=0.3/(j +1)* std::sin(2.0* M_PI *0.5* t);
-                c.points.push_back(q);
-                c.times.push_back(t);
+            // 接收 ActionChunk
+            std::vector<zmq::message_t> recv_msgs;
+            zmq::recv_result_t res = zmq::recv_multipart(socket, std::back_inserter(recv_msgs));
+           
+            if (res) { // 收到了数据
+                std::string reply_str(static_cast<char*>(recv_msgs.back().data()), recv_msgs.back().size());
+                panda_utils::PolicyActionChunk c;
+                
+                if (panda_mock::DeserializeActionChunk(reply_str, c)) { // 解析成功
+                    if (!queue_.push(std::move(c))) {
+                        RCLCPP_INFO(get_logger(), "queue closed, net_loop exit");
+                        return;
+                    }
+                } else { // 解析失败
+                    RCLCPP_ERROR(get_logger(), "Failed to parse ActionChunk from network!");
+                }
+            } else { // 接收超时
+                RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 1000, "Network timeout, waiting for Spark...");
             }
-            if(!queue_.push(std::move(c))){
-                RCLCPP_INFO(get_logger(),"queue closed, net_loop exit");
-                return;
-            }
+
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
     }
+
     void TrajBridge:: drain_and_forward(){
         // 每 tick 最多检查 8 个，避免生产者持续入队时循环无界。
         constexpr size_t max_drain = 8;
@@ -55,7 +88,7 @@ namespace panda_mock{
                 break;
             }
 
-            if (c->seq <= last_validated_seq_) {
+            if (c->chunk_id <= last_validated_seq_) {
                 continue;
             }
 
@@ -64,69 +97,59 @@ namespace panda_mock{
             }
 
             pending_chunk_ = std::move(*c);
-            last_validated_seq_ = pending_chunk_->seq; //最新覆盖旧 pending
+            last_validated_seq_ = pending_chunk_->chunk_id; //最新覆盖旧 pending
         }
 
         try_send_pending();
     }
 
-    bool TrajBridge:: validate(const TrajChunk& c){ //常引用
+    bool TrajBridge:: validate(const panda_utils::PolicyActionChunk& c){ //常引用
         // 旧 chunk：seq 必须大于已处理的最大 seq
-        if (c.seq <= last_validated_seq_){
+        if (c.chunk_id <= last_validated_seq_){
             RCLCPP_WARN(get_logger(),"reject: stale chunk seq=%lu(last=%lu)",
-            (unsigned long)c.seq,(unsigned long)last_validated_seq_);
+            (unsigned long)c.chunk_id,(unsigned long)last_validated_seq_);
             return false;
         }
         
-        if(c.points.empty()){
-            RCLCPP_WARN(get_logger(),"reject: c.points.empty seq=%lu",
-            (unsigned long)c.seq);
+        if(c.horizon == 0 || c.action_dim != 7){
+            RCLCPP_WARN(get_logger(), "reject: invalid dims (horizon=%u, action_dim=%u)", c.horizon, c.action_dim);
             return false;
         }
-         if(c.points.size() != c.times.size())
+        if(c.actions.size() != c.horizon * c.action_dim){
+            RCLCPP_WARN(get_logger(), "reject: action array size mismatch! Got %zu, expected %u",
+            c.actions.size(), c.horizon * c.action_dim);
             return false;
+        }
+        constexpr size_t MAX_HORIZON = 200;
 
-        constexpr size_t MAX_HORIZON = 100;
-
-        if(c.points.size() > MAX_HORIZON){
-            RCLCPP_WARN(get_logger(),"reject: MAX_HORIZON seq=%lu",
-                        (unsigned long)c.seq);
+        if(c.horizon > MAX_HORIZON){
+            RCLCPP_WARN(get_logger(), "reject: MAX_HORIZON chunk_id=%lu", (unsigned long)c.chunk_id);
             return false;
         }
             
         // NaN / 越界
         JointLimits lim;
-        for (size_t i =0; i < c.points.size();++i){
-            const double t = c.times[i];
-            if (!std::isfinite(t) || t < 0.0) {
-                RCLCPP_WARN(get_logger(),"reject: t inf or t<0 seq=%lu",
-                        (unsigned long)c.seq);
-                return false;
-            }
-
-            if (i > 0 && t <= c.times[i - 1]) {
-                RCLCPP_WARN(get_logger(),"reject: t unorder seq=%lu",
-                        (unsigned long)c.seq);
-                return false;
-            }
-            for(size_t j=0 ;j<7 ;j++){
-                double q = c.points[i][j];
-                if (!std::isfinite(q)){
-                    RCLCPP_WARN(get_logger(),"reject: NaN/inf at pt %zuj%zu", i, j);
+        for (size_t i =0; i < c.horizon;++i){
+            for (uint32_t j = 0; j < c.action_dim; ++j) {
+                double q = c.actions[i * c.action_dim + j]; // 一维展开读取
+                if (!std::isfinite(q)) {
+                    RCLCPP_WARN(get_logger(), "reject: NaN/inf at pt %lu j%u", i, j);
                     return false;
                 }
-                if (q < lim.min[j]-1e-6|| q > lim.max[j]+1e-6){
-                    RCLCPP_WARN(get_logger(),
-                    "reject: OOB q[%zu]=%.3f (lim [%.3f, %.3f])",
-                    j, q, lim.min[j], lim.max[j]);
+
+                if (q < lim.min[j] - 1e-6 || q > lim.max[j] + 1e-6) {
+                    RCLCPP_WARN(get_logger(), "reject: OOB q[%u]=%.3f (lim [%.3f, %.3f])",
+                        j, q, lim.min[j], lim.max[j]);
                     return false;
                 }
             }
         }
-        
+           
         return true;
     }
-    void TrajBridge::forward_to_controller(const TrajChunk& c){
+
+    // 发送器：状态机 + 扁平数组转 ROS 轨迹
+    void TrajBridge::forward_to_controller(const panda_utils::PolicyActionChunk& c){
         //设置回调并进入 Sending
         //Server 未就绪：保留 pending。
         //明确拒绝 Goal：丢弃该 Goal，允许下一条；不自动重试同 seq。
@@ -137,17 +160,20 @@ namespace panda_mock{
         "panda_joint1","panda_joint2","panda_joint3","panda_joint4",
         "panda_joint5","panda_joint6","panda_joint7"};
         goal.trajectory.header.stamp =now();
-        for (size_t i =0; i < c.points.size();++i){
+        for (size_t i =0; i < c.horizon;++i){
             trajectory_msgs::msg::JointTrajectoryPoint p;
-            p.positions.assign(c.points[i].begin(),c.points[i].end());
-            p.time_from_start = rclcpp::Duration::from_seconds(c.times[i]);
+            for (uint32_t j = 0; j < c.action_dim; ++j) {
+                p.positions.push_back(c.actions[i * c.action_dim + j]);
+            }
+            // 根据 action_step_ns 计算时间戳
+            double t_sec = (i * c.action_step_ns) / 1e9;
+            p.time_from_start = rclcpp::Duration::from_seconds(t_sec);
             goal.trajectory.points.push_back(std::move(p));
         }
-
-
+        
         // 异步发，不阻塞 100 Hz 定时器
         rclcpp_action::Client<Follow>::SendGoalOptions options;
-        const uint64_t seq = c.seq;
+        const uint64_t seq = c.chunk_id;
 
         options.goal_response_callback = [this,seq](GoalHandle::SharedPtr handle){
             if (goal_state_ != GoalState::Sending ||

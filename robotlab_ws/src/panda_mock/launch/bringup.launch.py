@@ -1,12 +1,13 @@
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from launch.substitutions import Command,FindExecutable
+from launch.substitutions import Command, FindExecutable
 from launch_ros.parameter_descriptions import ParameterValue
 from launch.actions import RegisterEventHandler, EmitEvent
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from ament_index_python.packages import get_package_share_directory
 import os
+
 
 def generate_launch_description():
     pkg = get_package_share_directory('panda_mock')
@@ -32,11 +33,7 @@ def generate_launch_description():
         arguments=rviz_args,
         output='screen',
     )
-    joint_state_publisher_gui = Node(
-        package='joint_state_publisher_gui',
-        executable='joint_state_publisher_gui',
-        output='screen',
-    )
+    
     # MOCK HARDWARE：ros2_control_node 由 URDF 里的 mock_components 提供接口
     cm = Node(
     package='controller_manager',
@@ -60,6 +57,17 @@ def generate_launch_description():
     '/controller_manager'],
     output='screen',
     )
+
+    traj_bridge = Node(
+        package='panda_mock',
+        executable='traj_bridge_node',
+        name='traj_bridge',
+        output='screen',
+        parameters=[{
+            # 这里的 IP 改成你 Spark 的真实 IP 和端口
+            'server_ip': 'tcp://192.168.5.36:5555' 
+        }]
+    )
 # 等 controller_manager 起来后再 spawn
     return LaunchDescription([rsp, cm,RegisterEventHandler(
             OnProcessExit(target_action=cm,
@@ -67,5 +75,6 @@ def generate_launch_description():
                 ),
                 jsb_spawner,
                 jtc_spawner,
+                traj_bridge,
                 rviz,
                 ])
