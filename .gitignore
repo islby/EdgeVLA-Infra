@@ -34,3 +34,7 @@ env/
 *.onnx
 *.pt
 *.pth
+
+# ---- 第三方库 (Third-party repos) ----
+LIBERO/
+leboro_ws/LIBERO/
