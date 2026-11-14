@@ -61,6 +61,7 @@ add_executable(
     traj_bridge_node
     src/ros2/traj_bridge_node.cpp
     src/ros2/traj_bridge.cpp
+    src/transport/zmq_client.cpp
 )
 
 target_include_directories(

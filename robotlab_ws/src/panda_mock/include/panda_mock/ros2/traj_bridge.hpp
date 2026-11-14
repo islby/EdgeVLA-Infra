@@ -6,73 +6,55 @@
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 
-#include "panda_mock/buffer/bounded_queue.hpp"
 #include "panda_mock/safety/joint_limits.hpp"
-
+#include "panda_mock/safety/watchdog.hpp"
 #include "panda_mock/transport/protocol_codec.hpp"
+#include "panda_mock/transport/zmq_client.hpp"
 #include "panda_mock/data/action_chunk.hpp"
 
 #include <thread>
 #include <atomic>
-#include <unordered_set>
 #include <optional>
 
 #include <zmq_addon.hpp>
 #include <zmq.h>
 
+namespace panda_mock {
 
-namespace panda_mock{
 using Follow = control_msgs::action::FollowJointTrajectory;
 
-
-class TrajBridge :public rclcpp::Node{
+class TrajBridge : public rclcpp::Node {
 public:
     TrajBridge();
     ~TrajBridge() override;
 
-
 private:
-    using GoalHandle = rclcpp_action::ClientGoalHandle<Follow>;
-    enum class GoalState {
-        Idle,
-        Sending,       // 已发送，等待接受/拒绝
-        Active,        // 已接受，等待 Result
-        Canceling,     // 已请求取消，仍等待 Result
-        Fault          // 状态不确定，暂停发送
-    };
-    rclcpp_action::Client<Follow> :: SharedPtr action_client_;
-    panda_utils::BoundedQueue<panda_utils::PolicyActionChunk> queue_;
-    std::jthread net_thread_;
-    
-    rclcpp::TimerBase::SharedPtr timer_;
-    
-    std::unordered_set<uint64_t> seen_seqs_;
-
-    GoalState goal_state_ = GoalState::Idle;
-
-    //多线程的时候 还要加锁！！！
-    std::optional<panda_utils::PolicyActionChunk> pending_chunk_;//防止 Server 未准备好导致丢数据
-    GoalHandle::SharedPtr active_goal_;
-    uint64_t current_goal_seq_ = 0; //正在等待响应或执行的 Goal 对应序号
-    uint64_t last_validated_seq_ = 0; //已通过校验并进入本地调度的最大序号
-    uint64_t last_accepted_seq_ = 0; //Server 明确接受的最大序号
-    void try_send_pending();
-
-
+    // --- 1. 线程与 ZMQ 通信 ---
     void net_loop(std::stop_token st);
+    std::jthread net_thread_;
+    std::unique_ptr<ZMQClient> zmq_client_;
     std::string server_ip;
+    std::mutex libero_send_mtx_; 
 
-    void drain_and_forward();
+    // --- 2. 看门狗与安全保护  ---
+    void check_watchdogs();
+    rclcpp::TimerBase::SharedPtr safety_timer_; // 100ms 兜底定时器
+    std::atomic<bool> has_sent_safe_action_{false};
 
+    panda_utils::Watchdog spark_watchdog_{600, "Spark"};
+    panda_utils::Watchdog libero_watchdog_{1000, "LIBERO"};
+    
+    void send_safe_action_to_libero();
+
+    // --- 3. 数据校验 ---
     bool validate(const panda_utils::PolicyActionChunk& c);
-    void forward_to_controller(const panda_utils::PolicyActionChunk& c);
 
-    trajectory_msgs::msg::JointTrajectory convert_to_ros_traj(const panda_utils::PolicyActionChunk& c);
+    // --- 4. (可选/保留) ROS Action Client ---
+    // 如果不直接发 ROS Action 给真机了，这部分连同 .cpp 里的 forward_to_controller 都可以删。
+    using GoalHandle = rclcpp_action::ClientGoalHandle<Follow>;
+    rclcpp_action::Client<Follow>::SharedPtr action_client_;
+    void forward_to_controller(const panda_utils::PolicyActionChunk& c);
 
 };
 
-
-
-
-
-}
+} // namespace panda_mock
