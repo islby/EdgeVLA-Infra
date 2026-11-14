@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgevla-client"
+version = "0.1.0"
+dependencies = [
+    "numpy",
+    "pyzmq",
+    "torch",
+    "opencv-python",
+    # "lerobot"  # 如果你已经装过 lerobot 了，这行可加可不加
+]
+
+[tool.setuptools.packages.find]
+include = ["edgevla_client*"]

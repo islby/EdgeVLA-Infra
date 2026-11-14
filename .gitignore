@@ -1,4 +1,11 @@
-# ---- ROS 2 编译产物----
+# ---- 虚拟环境 (极其重要) ----
+act_env/
+.venv/
+venv/
+env/
+pyvenv.cfg
+
+# ---- ROS 2 编译产物 ----
 build/
 install/
 log/
@@ -17,9 +24,8 @@ Makefile
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
-env/
 .pytest_cache/
+dist/
 
 # ---- IDE / 编辑器 ----
 .vscode/
@@ -27,14 +33,17 @@ env/
 *.swp
 .DS_Store
 
-# ---- 数据与模型文件 ----
+# ---- 数据与模型文件 (补上了 safetensors 和 mp4) ----
 *.bag
 *.db3
 *.engine
 *.onnx
 *.pt
 *.pth
+*.safetensors
+*.mp4
 
 # ---- 第三方库 (Third-party repos) ----
 LIBERO/
 leboro_ws/LIBERO/
+lerobot/
