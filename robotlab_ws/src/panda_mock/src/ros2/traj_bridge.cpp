@@ -1,266 +1,157 @@
 #include "panda_mock/ros2/traj_bridge.hpp"
 using namespace std::chrono_literals;
-namespace panda_mock{
 
-    TrajBridge::TrajBridge():Node("traj_bridge"),queue_(8)
-   {
+namespace panda_mock {
+
+    TrajBridge::TrajBridge() : Node("traj_bridge") 
+    {
         server_ip = this->declare_parameter<std::string>("server_ip", "tcp://192.168.5.36:5555");
-        // 网络侧独立线程，不进 executor
+
+        // 1. 网络侧独立线程
         net_thread_ = std::jthread([this](std::stop_token st){
             net_loop(st);
         });
-        // ROS 100 Hz 消费 + 转发
-        timer_ = create_wall_timer(10ms,[this]{drain_and_forward();});
         
+        // 2. 独立的安全监控定时器 (10Hz / 100ms)
+        safety_timer_ = create_wall_timer(100ms, [this](){
+            check_watchdogs();
+        });
+        
+        // (可选) 如果代码里还有需要给真实机械臂发 ROS Action 的需求，这行保留
         action_client_ = rclcpp_action::create_client<Follow>(
-        this,"/joint_trajectory_controller/follow_joint_trajectory");
+            this, "/joint_trajectory_controller/follow_joint_trajectory");
         
-        RCLCPP_INFO(get_logger(),
-        "traj_bridge ready (MOCK HARDWARE, not real-robot deployment)");
+        RCLCPP_INFO(get_logger(), "traj_bridge ready (Simple Pass-through Mode)");
+    }
 
-    }
-    TrajBridge::~TrajBridge(){
-        queue_.close();
-        // jthread 析构：request_stop + join
-    }
-    void TrajBridge::net_loop(std::stop_token st){
-        zmq::context_t context(1);
-        zmq::socket_t socket(context, zmq::socket_type::dealer);
-        std::printf("get in network loop\n");
-        socket.connect(server_ip);
-        socket.set(zmq::sockopt::rcvtimeo,1000);
+    TrajBridge::~TrajBridge() {}
+
+    void TrajBridge::net_loop(std::stop_token st)
+    {
+        zmq_client_ = std::make_unique<ZMQClient>(server_ip);
+        zmq_client_->bind_libero_ports();
         RCLCPP_INFO(get_logger(), "Network thread connected to %s", server_ip.c_str());
-        uint64_t msg_id = 0;
-        while(!st.stop_requested()){
-            // 【测试阶段】伪造一个 Observation 发过去
-            
-            edgevla::v1::RobotObservation obs;
-            obs.mutable_header()->set_message_id(++msg_id);
-            obs.mutable_header()->set_protocol_version(1);
-            obs.mutable_header()->set_timestamp_ns(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count());
-            
-            obs.set_robot_type("panda");
-            obs.set_task_instruction("test");
+        
+        zmq::pollitem_t items[] = {
+            { zmq_client_->libero_sub_handle(), 0, ZMQ_POLLIN, 0 }, // 监听 LIBERO
+            { zmq_client_->spark_dealer_handle(), 0, ZMQ_POLLIN, 0 } // 监听 Spark
+        };
 
-            // 填充 8 维假状态，防止 Python 端报错
-            for(int j=0; j<8; ++j) {
-                obs.add_robot_state(0.0f); 
-            }
-            // 2. 序列化并发送
-            std::string payload;
-            obs.SerializeToString(&payload);
-            zmq::message_t req(payload.size());
-            memcpy(req.data(), payload.data(), payload.size());
-            socket.send(req, zmq::send_flags::none);
-
-            // 接收 ActionChunk
-            std::vector<zmq::message_t> recv_msgs;
-            zmq::recv_result_t res = zmq::recv_multipart(socket, std::back_inserter(recv_msgs));
-           
-            if (res) { // 收到了数据
-                std::string reply_str(static_cast<char*>(recv_msgs.back().data()), recv_msgs.back().size());
-                panda_utils::PolicyActionChunk c;
-                
-                if (panda_mock::DeserializeActionChunk(reply_str, c)) { // 解析成功
-                    if (!queue_.push(std::move(c))) {
-                        RCLCPP_INFO(get_logger(), "queue closed, net_loop exit");
-                        return;
-                    }
-                } else { // 解析失败
-                    RCLCPP_ERROR(get_logger(), "Failed to parse ActionChunk from network!");
+        while(!st.stop_requested()) {
+            zmq::poll(items, 2, std::chrono::milliseconds(10));
+            
+            // =========================================================
+            // 1. 收到 LIBERO 的观测 -> 更新心跳 -> 源头拦截 -> 发给 Spark
+            // =========================================================
+            if (items[0].revents & ZMQ_POLLIN) {
+                std::string obs_payload;
+                if (zmq_client_->recv_obs_from_libero(obs_payload)) {
+                    libero_watchdog_.kick(); // 喂狗：LIBERO 还活着
+                    //RCLCPP_INFO(get_logger(), "收到 LIBERO 的图，大小: %zu，准备发给 Spark...", obs_payload.size());
+                    zmq_client_->send_to_spark(obs_payload);
+                }else{
+                    RCLCPP_WARN(get_logger(), "收到 LIBERO 信号，但解析失败或为空！");
                 }
-            } else { // 接收超时
-                RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 1000, "Network timeout, waiting for Spark...");
             }
+            
+            // =========================================================
+            // 2. 收到 Spark 的动作 -> 抽干缓存取最新 -> 校验 -> 透传给 LIBERO
+            // =========================================================
+            if (items[1].revents & ZMQ_POLLIN) {
+                std::string action_payload;
+                std::string latest_payload;
+                bool has_new_data = false;
 
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                // 【核心防御】：一口气把 ZMQ 缓冲里的包全抽干，只保留最后一个最新的！
+                while (zmq_client_->recv_chunk_from_spark(action_payload, 0)) {
+                    spark_watchdog_.kick(); // 喂狗：Spark 还活着
+                    latest_payload = action_payload; 
+                    has_new_data = true;
+                }
+
+                if (has_new_data) {
+                    panda_utils::PolicyActionChunk c;
+                    if (panda_mock::DeserializeActionChunk(latest_payload, c)) {
+                        if (validate(c)) {
+                            edgevla::v1::ActionChunk proto_chunk;
+                            proto_chunk.mutable_header()->set_message_id(c.chunk_id);
+                            proto_chunk.set_horizon(c.horizon);
+                            proto_chunk.set_action_dim(c.action_dim);
+                            proto_chunk.set_action_step_ns(c.action_step_ns);
+                            
+                            for(float a : c.actions) proto_chunk.add_actions(a);
+                            
+                            std::string out_payload;
+                            proto_chunk.SerializeToString(&out_payload);
+                            
+                            zmq_client_->send_action_to_libero(out_payload);
+                        }
+                    }
+                }
+            }
         }
     }
 
-    void TrajBridge:: drain_and_forward(){
-        // 每 tick 最多检查 8 个，避免生产者持续入队时循环无界。
-        constexpr size_t max_drain = 8;
-
-        for (size_t i = 0; i < max_drain; ++i) {
-            auto c = queue_.try_pop();
-            if (!c) {
-                break;
+    // =========================================================
+    // 看门狗与安全兜底
+    // =========================================================
+    void TrajBridge::check_watchdogs()
+    {
+        // 1. 查 Spark 是不是挂了
+        if (spark_watchdog_.is_timeout()) {
+            // 【极致优化】：只在刚死掉的那一刻发一次安全动作，绝不刷屏！
+            if (!has_sent_safe_action_) {
+                RCLCPP_ERROR(get_logger(), "🚨 WATCHDOG: Spark timeout! Sending Safe Action.");
+                send_safe_action_to_libero();
+                has_sent_safe_action_ = true;
             }
-
-            if (c->chunk_id <= last_validated_seq_) {
-                continue;
-            }
-
-            if (!validate(*c)) {
-                continue;
-            }
-
-            pending_chunk_ = std::move(*c);
-            last_validated_seq_ = pending_chunk_->chunk_id; //最新覆盖旧 pending
-        }
-
-        try_send_pending();
-    }
-
-    bool TrajBridge:: validate(const panda_utils::PolicyActionChunk& c){ //常引用
-        // 旧 chunk：seq 必须大于已处理的最大 seq
-        if (c.chunk_id <= last_validated_seq_){
-            RCLCPP_WARN(get_logger(),"reject: stale chunk seq=%lu(last=%lu)",
-            (unsigned long)c.chunk_id,(unsigned long)last_validated_seq_);
-            return false;
+        } else {
+            // 如果 Spark 恢复了，重置标志位，允许下一轮重新兜底
+            has_sent_safe_action_ = false; 
         }
         
-        if(c.horizon == 0 || c.action_dim != 7){
-            RCLCPP_WARN(get_logger(), "reject: invalid dims (horizon=%u, action_dim=%u)", c.horizon, c.action_dim);
-            return false;
+        // 2. 查 LIBERO 是不是挂了
+        if (libero_watchdog_.is_timeout()) {
+            RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 1000, 
+                "🚨 WATCHDOG: LIBERO timeout! Simulator might be dead.");
         }
-        if(c.actions.size() != c.horizon * c.action_dim){
-            RCLCPP_WARN(get_logger(), "reject: action array size mismatch! Got %zu, expected %u",
-            c.actions.size(), c.horizon * c.action_dim);
-            return false;
-        }
-        constexpr size_t MAX_HORIZON = 200;
+    }
 
-        if(c.horizon > MAX_HORIZON){
-            RCLCPP_WARN(get_logger(), "reject: MAX_HORIZON chunk_id=%lu", (unsigned long)c.chunk_id);
-            return false;
-        }
+    bool TrajBridge::validate(const panda_utils::PolicyActionChunk& c)
+    {
+        if (c.horizon == 0 || c.action_dim != 7) return false;
+        if (c.actions.size() != c.horizon * c.action_dim) return false;
+        if (c.horizon > 200) return false;
             
-        // NaN / 越界
-        JointLimits lim;
-        for (size_t i =0; i < c.horizon;++i){
+        for (size_t i = 0; i < c.horizon; ++i) {
             for (uint32_t j = 0; j < c.action_dim; ++j) {
-                double q = c.actions[i * c.action_dim + j]; // 一维展开读取
-                if (!std::isfinite(q)) {
-                    RCLCPP_WARN(get_logger(), "reject: NaN/inf at pt %lu j%u", i, j);
-                    return false;
-                }
-
-                if (q < lim.min[j] - 1e-6 || q > lim.max[j] + 1e-6) {
-                    RCLCPP_WARN(get_logger(), "reject: OOB q[%u]=%.3f (lim [%.3f, %.3f])",
-                        j, q, lim.min[j], lim.max[j]);
-                    return false;
-                }
+                if (!std::isfinite(c.actions[i * c.action_dim + j])) return false;
             }
         }
-           
         return true;
     }
 
-    // 发送器：状态机 + 扁平数组转 ROS 轨迹
-    void TrajBridge::forward_to_controller(const panda_utils::PolicyActionChunk& c){
-        //设置回调并进入 Sending
-        //Server 未就绪：保留 pending。
-        //明确拒绝 Goal：丢弃该 Goal，允许下一条；不自动重试同 seq。
-        //收到 Result：释放当前 Goal，下个 tick 再发送 pending。
-        //发送抛异常：进入 Fault，后续恢复机制单独设计，避免状态不明时继续发送
-        Follow::Goal goal;
-        goal.trajectory.joint_names ={
-        "panda_joint1","panda_joint2","panda_joint3","panda_joint4",
-        "panda_joint5","panda_joint6","panda_joint7"};
-        goal.trajectory.header.stamp =now();
-        for (size_t i =0; i < c.horizon;++i){
-            trajectory_msgs::msg::JointTrajectoryPoint p;
-            for (uint32_t j = 0; j < c.action_dim; ++j) {
-                p.positions.push_back(c.actions[i * c.action_dim + j]);
-            }
-            // 根据 action_step_ns 计算时间戳
-            double t_sec = (i * c.action_step_ns) / 1e9;
-            p.time_from_start = rclcpp::Duration::from_seconds(t_sec);
-            goal.trajectory.points.push_back(std::move(p));
-        }
+    void TrajBridge::send_safe_action_to_libero() 
+    {
+        edgevla::v1::ActionChunk safe_chunk;
+        safe_chunk.mutable_header()->set_message_id(9999999);
+        safe_chunk.mutable_header()->set_protocol_version(1);
+        safe_chunk.mutable_header()->set_timestamp_ns(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now().time_since_epoch()).count()
+        );
+        safe_chunk.set_horizon(1);
+        safe_chunk.set_action_dim(7);
+        safe_chunk.set_action_step_ns(50000000);
+
+        for (int i = 0; i < 7; ++i) safe_chunk.add_actions(0.0f);
+
+        std::string payload;
+        safe_chunk.SerializeToString(&payload);
         
-        // 异步发，不阻塞 100 Hz 定时器
-        rclcpp_action::Client<Follow>::SendGoalOptions options;
-        const uint64_t seq = c.chunk_id;
-
-        options.goal_response_callback = [this,seq](GoalHandle::SharedPtr handle){
-            if (goal_state_ != GoalState::Sending ||
-                current_goal_seq_ != seq) {
-                return;
-            }
-            if (!handle) {
-                RCLCPP_WARN(
-                    get_logger(), "goal rejected seq=%lu",
-                    static_cast<unsigned long>(seq));
-
-                current_goal_seq_ = 0;
-                goal_state_ = GoalState::Idle;
-                return;
-            }
-            active_goal_ = handle;
-            last_accepted_seq_ = seq;
-            goal_state_ = GoalState::Active;
-
-            RCLCPP_INFO(
-            get_logger(), "goal accepted seq=%lu",
-            static_cast<unsigned long>(seq));
-        };
-
-        options.result_callback = [this,seq](const GoalHandle::WrappedResult & result){
-            if(current_goal_seq_ != seq || !active_goal_ ||
-            result.goal_id != active_goal_->get_goal_id()){
-                return;
-            }
-            const bool succeeded =
-            result.code == rclcpp_action::ResultCode::SUCCEEDED &&
-            result.result &&
-            result.result->error_code == Follow::Result::SUCCESSFUL;
-            if (succeeded) {
-            RCLCPP_INFO(
-                get_logger(), "goal succeeded seq=%lu",
-                static_cast<unsigned long>(seq));
-            }else{
-                RCLCPP_WARN(
-                get_logger(),
-                "goal ended seq=%lu action_code=%d",
-                static_cast<unsigned long>(seq),
-                static_cast<int>(result.code));
-
-                if (result.result) {
-                RCLCPP_WARN(
-                    get_logger(), "controller error=%d: %s",
-                    result.result->error_code,
-                    result.result->error_string.c_str());
-                }
-            }
-            //完成回调，重置状态
-            active_goal_.reset();
-            current_goal_seq_ = 0;
-            goal_state_ = GoalState::Idle;
-        };
-        // 必须在调用 async_send_goal 前设置。
-        current_goal_seq_ = seq;
-        goal_state_ = GoalState::Sending;
-
-        try {
-            action_client_->async_send_goal(goal, options);
-        }catch(const std::exception & e){
-            // 保守处理：发送异常后不自动放行下一条 Goal。
-            goal_state_ = GoalState::Fault;
-            //后续还有处理函数没写，防止死锁！！！
-            RCLCPP_ERROR(
-                get_logger(), "send failed seq=%lu: %s",
-                static_cast<unsigned long>(seq), e.what());
+        if (zmq_client_->send_action_to_libero(payload)) {
+            RCLCPP_WARN(get_logger(), "🛡️ Safe Action (Hold Position) sent to LIBERO.");
         }
     }
 
-    void panda_mock::TrajBridge::try_send_pending(){
-        if (goal_state_ != GoalState::Idle || !pending_chunk_) {
-            return;
-        }
-
-        if (!action_client_->action_server_is_ready()) {
-            return; // pending 保留，下个 tick 再检查
-        }
-
-        auto chunk = std::move(*pending_chunk_);
-        pending_chunk_.reset();
-
-        forward_to_controller(chunk);
-
-    }
-
-
-}
+} // namespace panda_mock

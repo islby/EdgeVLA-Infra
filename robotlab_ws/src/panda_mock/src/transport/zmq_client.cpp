@@ -1,0 +1,104 @@
+#include "panda_mock/transport/zmq_client.hpp"
+#include <iostream>
+
+namespace panda_mock{
+    ZMQClient::ZMQClient(const std::string& spark_ip):
+    context_(1),
+      spark_dealer_(context_, zmq::socket_type::dealer),
+      libero_pub_(context_, zmq::socket_type::pub),
+      libero_sub_(context_, zmq::socket_type::sub) {
+    
+    // 初始化 Spark 连接
+   
+    spark_dealer_.connect(spark_ip);
+    spark_dealer_.set(zmq::sockopt::rcvtimeo, 1000); // 1秒超时
+    }
+
+    ZMQClient::~ZMQClient(){
+        close();
+    }
+
+    bool ZMQClient::connect_spark() {
+    // 状态检查或者重连逻辑
+    return true; 
+    }
+
+    bool ZMQClient::send_to_spark(const std::string& payload) {
+         // 1. 保护 socket 线程安全
+        std::lock_guard<std::mutex> lock(send_mtx_);
+        
+        try {
+            // 2. 使用 zmq::buffer 避免手动 memcpy（提升性能）
+            // dontwait: 如果缓冲区满了，立刻返回失败，绝对不卡住网络线程
+            auto res = spark_dealer_.send(zmq::buffer(payload.data(), payload.size()), 
+                                        zmq::send_flags::dontwait);
+            
+            // 3. 检查是否发送成功
+            if (!res.has_value()) {
+                // 没发出去（缓冲区满），返回 false 让上层处理
+                return false;
+            }
+            return true;
+            
+        } catch (const zmq::error_t& e) {
+            // 4. 捕获底层的 ZMQ 异常（比如 ETERM，上下文关闭）
+            std::cerr << "[ZMQClient] Send failed: " << e.what() << std::endl;
+            return false;
+        }
+    }
+
+    bool ZMQClient::recv_chunk_from_spark(std::string& reply_payload, int timeout_ms) {
+        spark_dealer_.set(zmq::sockopt::rcvtimeo, timeout_ms);
+        std::vector<zmq::message_t> recv_msgs;
+        zmq::recv_result_t res = zmq::recv_multipart(spark_dealer_, std::back_inserter(recv_msgs));
+        
+        if (res) {
+            reply_payload = std::string(static_cast<char*>(recv_msgs.back().data()), recv_msgs.back().size());
+            return true;
+        }
+        return false;
+    }
+    void ZMQClient::bind_libero_ports(const std::string& pub_addr, const std::string& sub_addr) {
+        // C++ 向 LIBERO 发 Action，用 bind (这样 LIBERO 端用 connect)
+        libero_pub_.bind(pub_addr);
+        
+        // C++ 从 LIBERO 收 Obs，用 bind
+        libero_sub_.bind(sub_addr);
+        libero_sub_.set(zmq::sockopt::subscribe, ""); // 订阅所有消息
+        libero_sub_.set(zmq::sockopt::rcvtimeo, 100); // 非阻塞接收
+    }
+
+    bool ZMQClient::send_action_to_libero(const std::string& payload) {
+        std::lock_guard<std::mutex> lock(send_mtx_);
+        zmq::message_t msg(payload.size());
+        memcpy(msg.data(), payload.data(), payload.size());
+        auto res = libero_pub_.send(msg, zmq::send_flags::none);
+        return res.has_value();
+
+        
+    }
+
+    bool ZMQClient::recv_obs_from_libero(std::string& obs_payload) {
+        zmq::message_t msg;
+        // 用 NOBLOCK 尝试接收
+        zmq::recv_result_t res = libero_sub_.recv(msg, zmq::recv_flags::dontwait);
+        if (res.has_value()) {
+            obs_payload = std::string(static_cast<char*>(msg.data()), msg.size());
+            return true;
+        }
+        return false;
+    }
+
+    void ZMQClient::close() {
+        spark_dealer_.close();
+        libero_pub_.close();
+        libero_sub_.close();
+        context_.close();
+    }
+    void* ZMQClient::libero_sub_handle(){
+        return static_cast<void*>(libero_sub_);
+    }
+    void* ZMQClient::spark_dealer_handle(){
+        return static_cast<void*>(spark_dealer_);
+    }
+}
