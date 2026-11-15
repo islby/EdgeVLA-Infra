@@ -56,7 +56,7 @@ def main():
     print(f"🎮 LIBERO 仿真服务已启动 (模型类型: {args.model_type})，等待 C++ 动作...")
 
     # 4. 循环状态变量初始化
-    sim_dt = 0.05             # 20Hz 控制频率
+    sim_dt = 0.1             # 10Hz 控制频率
     last_step_time = time.monotonic()
     obs_id = 0
     first_obs = True          # 启动时立刻发一次第一帧，点燃整个闭环

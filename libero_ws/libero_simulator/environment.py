@@ -90,5 +90,6 @@ class LiberoSimulator:
         qpos = self.env.env.sim.data.get_joint_qpos(drawer_joint_name)
         
         # 打印抽屉位置和奖励
-        print(f"🔍 [Debug] 中间抽屉 qpos: {qpos:.4f} | Reward: {reward:.4f}")
+        if(reward > 0.9):
+            print(f"🔍 [Debug] 中间抽屉 qpos: {qpos:.4f} | Reward: {reward:.4f}")
         return obs, reward, done, info

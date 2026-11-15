@@ -142,7 +142,7 @@ namespace panda_mock {
         );
         safe_chunk.set_horizon(1);
         safe_chunk.set_action_dim(7);
-        safe_chunk.set_action_step_ns(50000000);
+        safe_chunk.set_action_step_ns(100000000);
 
         for (int i = 0; i < 7; ++i) safe_chunk.add_actions(0.0f);
 
