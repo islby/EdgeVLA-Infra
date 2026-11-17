@@ -22,7 +22,8 @@ def main():
     with open(csv_filename, mode='w', newline='') as f:
         writer = csv.writer(f)
         writer.writerow([
-            "obs_id", "pure_inference_ms", "simulated_total_ms", "cpu_recv_time"
+            "obs_id", "policy_pipeline_ms", "simulated_total_ms", "cpu_recv_time",
+            "dropped_observations",
         ])
 
     print(f"实验配置: 注入延迟 = {inject_delay_ms} ms | 数据将保存至: {csv_filename}")
@@ -39,10 +40,11 @@ def main():
 
     try:
         while server.is_running:
-            t_recv = time.time() # 记录收到请求的真实时间
+            
             
             # 阻塞等待 C++ 发来新的 Observation
-            client_id, payload = server.receive_observation()
+            client_id, payload, dropped_obs = (server.receive_latest_observation())
+            t_recv = time.time() # 记录收到请求的真实时间
             
             obs = codec.decode_observation(payload)
             if obs is None:
@@ -63,7 +65,7 @@ def main():
                     torch.cuda.synchronize()
                     
                 t_infer_end = time.perf_counter()
-                pure_inference_ms = (t_infer_end - t_start) * 1000.0
+                policy_pipeline_ms = (t_infer_end - t_start) * 1000.0
                 
                 # 【核心】注入延迟（模拟网络抖动或模型变慢）
                 if inject_delay_ms > 0:
@@ -76,9 +78,10 @@ def main():
                 # ========================================================
                 metrics_buffer.append([
                     obs.observation_id,
-                    round(pure_inference_ms, 2),
+                    round(policy_pipeline_ms, 2),
                     round(simulated_total_ms, 2),
-                    round(t_recv, 4)
+                    round(t_recv, 4),
+                    dropped_obs,
                 ])
                 
                 # 缓冲区满了，批量落盘
@@ -100,7 +103,7 @@ def main():
                 
                 # 降低日志打印频率，避免终端 I/O 阻塞
                 if obs.observation_id % 10 == 0:
-                    print(f"\r✅ Obs_ID: {obs.observation_id} | 纯推理: {pure_inference_ms:.1f}ms | 模拟总耗时: {simulated_total_ms:.1f}ms", end="", flush=True)
+                    print(f"\r✅ Obs_ID: {obs.observation_id} | policy pipeline: {policy_pipeline_ms:.1f}ms | 模拟总耗时: {simulated_total_ms:.1f}ms", end="", flush=True)
 
             except Exception as e:
                 print(f"\n❌ 推理发生异常: {e}")

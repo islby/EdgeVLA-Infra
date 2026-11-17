@@ -91,7 +91,7 @@ class ProtocolCodec:
         chunk.inference_duration_ns = int(inference_ms * 1_000_000)
         
         # 4. 枚举赋值
-        chunk.action_space = action_chunk_pb2.PANDA_JOINT_POSITION_V1
+        chunk.action_space = action_chunk_pb2.LIBERO_EEF_DELTA_GRIPPER_V1
         
         # 5. 将 2D 动作数组展平
         chunk.actions.extend(actions.flatten().tolist())
