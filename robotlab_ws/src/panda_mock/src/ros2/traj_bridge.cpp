@@ -36,7 +36,12 @@ namespace panda_mock {
             { zmq_client_->libero_sub_handle(), 0, ZMQ_POLLIN, 0 }, // 监听 LIBERO
             { zmq_client_->spark_dealer_handle(), 0, ZMQ_POLLIN, 0 } // 监听 Spark
         };
-
+        std::ofstream csv_file("metrics_cpp.csv", std::ios::app);
+                if (csv_file.tellp() == 0) {
+                    csv_file << "obs_id,rtt_ms\n"; // 表头
+                }
+        // 哈希表：用于记录每个 obs_id 发送出去的时间戳
+        std::unordered_map<uint64_t, std::chrono::steady_clock::time_point> send_times_;
         while(!st.stop_requested()) {
             zmq::poll(items, 2, std::chrono::milliseconds(10));
             
@@ -48,6 +53,17 @@ namespace panda_mock {
                 if (zmq_client_->recv_obs_from_libero(obs_payload)) {
                     libero_watchdog_.kick(); // 喂狗：LIBERO 还活着
                     //RCLCPP_INFO(get_logger(), "收到 LIBERO 的图，大小: %zu，准备发给 Spark...", obs_payload.size());
+                    //解析 obs_payload 拿到 obs_id，并记录发送时间
+                    edgevla::v1::RobotObservation obs;
+                    if(obs.ParseFromString(obs_payload)){
+                        uint64_t id = obs.header().message_id();
+                        send_times_[id] = std::chrono::steady_clock::now();
+                        
+                        // 防止极端情况下（如 Spark 丢包）哈希表无限膨胀
+                        if (send_times_.size() > 1000) { 
+                            send_times_.clear(); 
+                        }
+                    }
                     zmq_client_->send_to_spark(obs_payload);
                 }else{
                     RCLCPP_WARN(get_logger(), "收到 LIBERO 信号，但解析失败或为空！");
@@ -72,6 +88,17 @@ namespace panda_mock {
                 if (has_new_data) {
                     panda_utils::PolicyActionChunk c;
                     if (panda_mock::DeserializeActionChunk(latest_payload, c)) {
+                       //计算 RTT 并写入 CSV
+                        auto it = send_times_.find(c.observation_id);
+                        if (it != send_times_.end()) {
+                            auto t_recv = std::chrono::steady_clock::now();
+                            double rtt_ms = std::chrono::duration<double, std::milli>(t_recv - it->second).count();
+                            
+                            csv_file << c.observation_id << "," << rtt_ms << "\n";
+                            csv_file.flush(); // 实测频率很低（10Hz），直接 flush 写入即可，不影响性能
+                            send_times_.erase(it); // 从哈希表中删除，防止内存泄漏
+                        }
+                       //校验并转发
                         if (validate(c)) {
                             edgevla::v1::ActionChunk proto_chunk;
                             proto_chunk.mutable_header()->set_message_id(c.chunk_id);

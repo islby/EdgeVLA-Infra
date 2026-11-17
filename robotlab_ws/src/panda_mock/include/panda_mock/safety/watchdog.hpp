@@ -16,6 +16,11 @@ public:
         last_kick_time_ms_.store(now_ms());
     }
 
+    //动态设置超时时间
+    void set_timeout(int64_t new_timeout_ms) {
+        timeout_ms_.store(new_timeout_ms);
+        kick(); // 更新阈值的瞬间，顺便重置一下计时，防止刚改完就立刻超时
+    }
     // 喂狗：每当收到有效数据时调用，重置计时器
     void kick() {
         last_kick_time_ms_.store(now_ms());
@@ -37,7 +42,7 @@ public:
     }
 
 private:
-    int64_t timeout_ms_;
+    std::atomic<int64_t> timeout_ms_;
     std::string name_;
     std::atomic<int64_t> last_kick_time_ms_;
 

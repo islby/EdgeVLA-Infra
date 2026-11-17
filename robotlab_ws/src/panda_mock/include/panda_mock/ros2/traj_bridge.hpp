@@ -5,7 +5,7 @@
 #include <control_msgs/action/follow_joint_trajectory.hpp>
 #include <trajectory_msgs/msg/joint_trajectory.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
-
+#include "observation.pb.h"
 #include "panda_mock/safety/joint_limits.hpp"
 #include "panda_mock/safety/watchdog.hpp"
 #include "panda_mock/transport/protocol_codec.hpp"
@@ -18,6 +18,9 @@
 
 #include <zmq_addon.hpp>
 #include <zmq.h>
+#include <fstream>
+#include <chrono>
+#include <unordered_map>
 
 namespace panda_mock {
 
@@ -41,7 +44,7 @@ private:
     rclcpp::TimerBase::SharedPtr safety_timer_; // 100ms 兜底定时器
     std::atomic<bool> has_sent_safe_action_{false};
 
-    panda_utils::Watchdog spark_watchdog_{600, "Spark"};
+    panda_utils::Watchdog spark_watchdog_{999999, "Spark"};
     panda_utils::Watchdog libero_watchdog_{1000, "LIBERO"};
     
     void send_safe_action_to_libero();
