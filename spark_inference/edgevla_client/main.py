@@ -1,65 +1,123 @@
 import time
+import os
+import csv
+import torch  # 必须导入 torch 用于同步
 from edgevla_client.transport.ZmqPolicyServer import ZmqPolicyServer
-from edgevla_client.policies.act_policy import ACTPolicyWrapper  # 修复拼写
+from edgevla_client.policies.act_policy import ACTPolicyWrapper
 from edgevla_client.transport.protocol_codec import ProtocolCodec
 
 def main():
-    # 1. 初始化组件
+    # ========================================================
+    # 【1】初始化实验参数与 CSV 缓冲区
+    # ========================================================
+    # 通过环境变量读取延迟注入参数，默认 0
+    inject_delay_ms = float(os.environ.get("INJECT_DELAY_MS", 0.0))
+    csv_filename = f"metrics_spark_delay_{int(inject_delay_ms)}.csv"
+    
+    # 内存缓冲区
+    metrics_buffer = []
+    BUFFER_SIZE = 50  # 攒够 50 条再写入磁盘，极大减少 I/O 阻塞
+
+    # 初始化 CSV 表头
+    with open(csv_filename, mode='w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "obs_id", "pure_inference_ms", "simulated_total_ms", "cpu_recv_time"
+        ])
+
+    print(f"实验配置: 注入延迟 = {inject_delay_ms} ms | 数据将保存至: {csv_filename}")
+
+    # 2. 初始化组件
     server = ZmqPolicyServer(port=5555)
     policy = ACTPolicyWrapper("AmberHyunKIM/act_libero_goal_task0")
     codec = ProtocolCodec()
     
-    # 2. 加载模型
     print("正在加载 ACT 模型...")
     policy.load()
     print("模型加载完成，启动 ZMQ 服务...")
     server.start()
 
     try:
-        # 3. 进入死循环，持续提供服务
         while server.is_running:
+            t_recv = time.time() # 记录收到请求的真实时间
+            
             # 阻塞等待 C++ 发来新的 Observation
             client_id, payload = server.receive_observation()
             
-            # 解码
             obs = codec.decode_observation(payload)
             if obs is None:
-                print("⚠️ 解析 Observation 失败，跳过...")
                 continue
             
-            # --- 开始推理计时 ---
-            start_time = time.perf_counter()
-            
             try:
-                # 预处理 + 推理
+                # ========================================================
+                # 【2】推理与延迟注入
+                # ========================================================
+                # 开始计时 (纯粹测模型推理)
+                t_start = time.perf_counter()
+                
                 model_inputs = codec.prepare_for_model(obs)
                 actions = policy.predict_action_chunk(model_inputs)
                 
-                # 计算推理耗时（毫秒）
-                inference_ms = (time.perf_counter() - start_time) * 1000.0
+                # 强制等待 GPU 计算完成，否则测出来的只是 CPU 下发的耗时
+                if torch.cuda.is_available():
+                    torch.cuda.synchronize()
+                    
+                t_infer_end = time.perf_counter()
+                pure_inference_ms = (t_infer_end - t_start) * 1000.0
                 
-                # 编码回复
+                # 【核心】注入延迟（模拟网络抖动或模型变慢）
+                if inject_delay_ms > 0:
+                    time.sleep(inject_delay_ms / 1000.0)
+                    
+                simulated_total_ms = (time.perf_counter() - t_start) * 1000.0
+
+                # ========================================================
+                # 【3】数据存入内存缓冲（纯内存操作，耗时 < 0.01ms）
+                # ========================================================
+                metrics_buffer.append([
+                    obs.observation_id,
+                    round(pure_inference_ms, 2),
+                    round(simulated_total_ms, 2),
+                    round(t_recv, 4)
+                ])
+                
+                # 缓冲区满了，批量落盘
+                if len(metrics_buffer) >= BUFFER_SIZE:
+                    with open(csv_filename, mode='a', newline='') as f:
+                        writer = csv.writer(f)
+                        writer.writerows(metrics_buffer)
+                    metrics_buffer.clear()
+
+                # ========================================================
+                # 【4】编码并回复
+                # ========================================================
                 reply_bytes = codec.encode_action_chunk(
                     observation_id=obs.observation_id,
                     actions=actions,
-                    inference_ms=inference_ms # 把耗时塞进 Protobuf 传给 C++
+                    inference_ms=simulated_total_ms # 把总耗时传给 C++
                 )
-                
-                # 发送
                 server.send_action(client_id, reply_bytes)
                 
-                # 打印日志（使用 \r 覆盖行，避免刷屏）
-                print(f"\r✅ Obs_ID: {obs.observation_id} | 推理耗时: {inference_ms:.1f} ms | 动作维度: {actions.shape}", end="", flush=True)
+                # 降低日志打印频率，避免终端 I/O 阻塞
+                if obs.observation_id % 10 == 0:
+                    print(f"\r✅ Obs_ID: {obs.observation_id} | 纯推理: {pure_inference_ms:.1f}ms | 模拟总耗时: {simulated_total_ms:.1f}ms", end="", flush=True)
 
             except Exception as e:
-                # 如果模型推理崩溃，不要退出整个进程，打印错误并继续等待下一帧
                 print(f"\n❌ 推理发生异常: {e}")
                 continue
 
     except KeyboardInterrupt:
         print("\n收到中断信号 (Ctrl+C)...")
     finally:
-        # 4. 优雅关闭
+        # ========================================================
+        # 【5】退出时，把缓冲里剩下的数据写完
+        # ========================================================
+        if metrics_buffer:
+            with open(csv_filename, mode='a', newline='') as f:
+                writer = csv.writer(f)
+                writer.writerows(metrics_buffer)
+            print(f"\n已将剩余的 {len(metrics_buffer)} 条数据落盘。")
+            
         server.stop()
         print("Server 已关闭。")
 
