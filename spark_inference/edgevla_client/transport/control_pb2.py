@@ -19,7 +19,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\rcontrol.proto\x12\nedgevla.v1\"6\n\x05Hello\x12\x13\n\x0b\x63lient_name\x18\x01 \x01(\t\x12\x18\n\x10protocol_version\x18\x02 \x01(\r\"\x1b\n\x05Ready\x12\x12\n\nsession_id\x18\x01 \x01(\t\"M\n\x03\x41\x63k\x12\x12\n\nmessage_id\x18\x01 \x01(\x04\x12\x10\n\x08\x63hunk_id\x18\x02 \x01(\x04\x12\x10\n\x08\x61\x63\x63\x65pted\x18\x03 \x01(\x08\x12\x0e\n\x06reason\x18\x04 \x01(\t\"\x1d\n\tHeartbeat\x12\x10\n\x08sequence\x18\x01 \x01(\x04\"2\n\x05\x45rror\x12\x12\n\nerror_code\x18\x01 \x01(\r\x12\x15\n\rerror_message\x18\x02 \x01(\tb\x06proto3'
+  serialized_pb=b'\n\rcontrol.proto\x12\nedgevla.v1\"6\n\x05Hello\x12\x13\n\x0b\x63lient_name\x18\x01 \x01(\t\x12\x18\n\x10protocol_version\x18\x02 \x01(\r\"^\n\x05Ready\x12\x12\n\nsession_id\x18\x01 \x01(\t\x12\x13\n\x0bpolicy_name\x18\x02 \x01(\t\x12\x14\n\x0c\x62\x61\x63kend_name\x18\x03 \x01(\t\x12\x16\n\x0e\x61\x63tion_step_ns\x18\x04 \x01(\x04\"M\n\x03\x41\x63k\x12\x12\n\nmessage_id\x18\x01 \x01(\x04\x12\x10\n\x08\x63hunk_id\x18\x02 \x01(\x04\x12\x10\n\x08\x61\x63\x63\x65pted\x18\x03 \x01(\x08\x12\x0e\n\x06reason\x18\x04 \x01(\t\"\x1d\n\tHeartbeat\x12\x10\n\x08sequence\x18\x01 \x01(\x04\"2\n\x05\x45rror\x12\x12\n\nerror_code\x18\x01 \x01(\r\x12\x15\n\rerror_message\x18\x02 \x01(\tb\x06proto3'
 )
 
 
@@ -79,6 +79,27 @@ _READY = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='policy_name', full_name='edgevla.v1.Ready.policy_name', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='backend_name', full_name='edgevla.v1.Ready.backend_name', index=2,
+      number=3, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='action_step_ns', full_name='edgevla.v1.Ready.action_step_ns', index=3,
+      number=4, type=4, cpp_type=4, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
   ],
   extensions=[
   ],
@@ -92,7 +113,7 @@ _READY = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=85,
-  serialized_end=112,
+  serialized_end=179,
 )
 
 
@@ -144,8 +165,8 @@ _ACK = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=114,
-  serialized_end=191,
+  serialized_start=181,
+  serialized_end=258,
 )
 
 
@@ -176,8 +197,8 @@ _HEARTBEAT = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=193,
-  serialized_end=222,
+  serialized_start=260,
+  serialized_end=289,
 )
 
 
@@ -215,8 +236,8 @@ _ERROR = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=224,
-  serialized_end=274,
+  serialized_start=291,
+  serialized_end=341,
 )
 
 DESCRIPTOR.message_types_by_name['Hello'] = _HELLO
