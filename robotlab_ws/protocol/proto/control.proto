@@ -9,6 +9,9 @@ message Hello {
 
 message Ready {
     string session_id = 1;
+    string policy_name = 2;      // e.g., "ACT"
+    string backend_name = 3;     // e.g., "TensorRT_FP16" or "PyTorch"
+    uint64 action_step_ns = 4;   // 固定为 100_000_000 (10Hz)，避免频率语义错乱
 }
 
 message Ack {

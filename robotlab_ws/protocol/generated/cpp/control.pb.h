@@ -363,6 +363,9 @@ class Ready PROTOBUF_FINAL :
 
   enum : int {
     kSessionIdFieldNumber = 1,
+    kPolicyNameFieldNumber = 2,
+    kBackendNameFieldNumber = 3,
+    kActionStepNsFieldNumber = 4,
   };
   // string session_id = 1;
   void clear_session_id();
@@ -389,6 +392,65 @@ class Ready PROTOBUF_FINAL :
   std::string* _internal_mutable_session_id();
   public:
 
+  // string policy_name = 2;
+  void clear_policy_name();
+  const std::string& policy_name() const;
+  void set_policy_name(const std::string& value);
+  void set_policy_name(std::string&& value);
+  void set_policy_name(const char* value);
+  void set_policy_name(const char* value, size_t size);
+  std::string* mutable_policy_name();
+  std::string* release_policy_name();
+  void set_allocated_policy_name(std::string* policy_name);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_policy_name();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_policy_name(
+      std::string* policy_name);
+  private:
+  const std::string& _internal_policy_name() const;
+  void _internal_set_policy_name(const std::string& value);
+  std::string* _internal_mutable_policy_name();
+  public:
+
+  // string backend_name = 3;
+  void clear_backend_name();
+  const std::string& backend_name() const;
+  void set_backend_name(const std::string& value);
+  void set_backend_name(std::string&& value);
+  void set_backend_name(const char* value);
+  void set_backend_name(const char* value, size_t size);
+  std::string* mutable_backend_name();
+  std::string* release_backend_name();
+  void set_allocated_backend_name(std::string* backend_name);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_backend_name();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_backend_name(
+      std::string* backend_name);
+  private:
+  const std::string& _internal_backend_name() const;
+  void _internal_set_backend_name(const std::string& value);
+  std::string* _internal_mutable_backend_name();
+  public:
+
+  // uint64 action_step_ns = 4;
+  void clear_action_step_ns();
+  ::PROTOBUF_NAMESPACE_ID::uint64 action_step_ns() const;
+  void set_action_step_ns(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_action_step_ns() const;
+  void _internal_set_action_step_ns(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:edgevla.v1.Ready)
  private:
   class _Internal;
@@ -397,6 +459,9 @@ class Ready PROTOBUF_FINAL :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr session_id_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr policy_name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr backend_name_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 action_step_ns_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_control_2eproto;
 };
@@ -1082,6 +1147,188 @@ inline void Ready::unsafe_arena_set_allocated_session_id(
   session_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       session_id, GetArena());
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:edgevla.v1.Ready.session_id)
+}
+
+// string policy_name = 2;
+inline void Ready::clear_policy_name() {
+  policy_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& Ready::policy_name() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.Ready.policy_name)
+  return _internal_policy_name();
+}
+inline void Ready::set_policy_name(const std::string& value) {
+  _internal_set_policy_name(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.Ready.policy_name)
+}
+inline std::string* Ready::mutable_policy_name() {
+  // @@protoc_insertion_point(field_mutable:edgevla.v1.Ready.policy_name)
+  return _internal_mutable_policy_name();
+}
+inline const std::string& Ready::_internal_policy_name() const {
+  return policy_name_.Get();
+}
+inline void Ready::_internal_set_policy_name(const std::string& value) {
+  
+  policy_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void Ready::set_policy_name(std::string&& value) {
+  
+  policy_name_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:edgevla.v1.Ready.policy_name)
+}
+inline void Ready::set_policy_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  policy_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:edgevla.v1.Ready.policy_name)
+}
+inline void Ready::set_policy_name(const char* value,
+    size_t size) {
+  
+  policy_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:edgevla.v1.Ready.policy_name)
+}
+inline std::string* Ready::_internal_mutable_policy_name() {
+  
+  return policy_name_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* Ready::release_policy_name() {
+  // @@protoc_insertion_point(field_release:edgevla.v1.Ready.policy_name)
+  return policy_name_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void Ready::set_allocated_policy_name(std::string* policy_name) {
+  if (policy_name != nullptr) {
+    
+  } else {
+    
+  }
+  policy_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), policy_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:edgevla.v1.Ready.policy_name)
+}
+inline std::string* Ready::unsafe_arena_release_policy_name() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:edgevla.v1.Ready.policy_name)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return policy_name_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void Ready::unsafe_arena_set_allocated_policy_name(
+    std::string* policy_name) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (policy_name != nullptr) {
+    
+  } else {
+    
+  }
+  policy_name_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      policy_name, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:edgevla.v1.Ready.policy_name)
+}
+
+// string backend_name = 3;
+inline void Ready::clear_backend_name() {
+  backend_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& Ready::backend_name() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.Ready.backend_name)
+  return _internal_backend_name();
+}
+inline void Ready::set_backend_name(const std::string& value) {
+  _internal_set_backend_name(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.Ready.backend_name)
+}
+inline std::string* Ready::mutable_backend_name() {
+  // @@protoc_insertion_point(field_mutable:edgevla.v1.Ready.backend_name)
+  return _internal_mutable_backend_name();
+}
+inline const std::string& Ready::_internal_backend_name() const {
+  return backend_name_.Get();
+}
+inline void Ready::_internal_set_backend_name(const std::string& value) {
+  
+  backend_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void Ready::set_backend_name(std::string&& value) {
+  
+  backend_name_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:edgevla.v1.Ready.backend_name)
+}
+inline void Ready::set_backend_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  backend_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:edgevla.v1.Ready.backend_name)
+}
+inline void Ready::set_backend_name(const char* value,
+    size_t size) {
+  
+  backend_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:edgevla.v1.Ready.backend_name)
+}
+inline std::string* Ready::_internal_mutable_backend_name() {
+  
+  return backend_name_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* Ready::release_backend_name() {
+  // @@protoc_insertion_point(field_release:edgevla.v1.Ready.backend_name)
+  return backend_name_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void Ready::set_allocated_backend_name(std::string* backend_name) {
+  if (backend_name != nullptr) {
+    
+  } else {
+    
+  }
+  backend_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), backend_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:edgevla.v1.Ready.backend_name)
+}
+inline std::string* Ready::unsafe_arena_release_backend_name() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:edgevla.v1.Ready.backend_name)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return backend_name_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void Ready::unsafe_arena_set_allocated_backend_name(
+    std::string* backend_name) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (backend_name != nullptr) {
+    
+  } else {
+    
+  }
+  backend_name_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      backend_name, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:edgevla.v1.Ready.backend_name)
+}
+
+// uint64 action_step_ns = 4;
+inline void Ready::clear_action_step_ns() {
+  action_step_ns_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 Ready::_internal_action_step_ns() const {
+  return action_step_ns_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 Ready::action_step_ns() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.Ready.action_step_ns)
+  return _internal_action_step_ns();
+}
+inline void Ready::_internal_set_action_step_ns(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  action_step_ns_ = value;
+}
+inline void Ready::set_action_step_ns(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_action_step_ns(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.Ready.action_step_ns)
 }
 
 // -------------------------------------------------------------------

@@ -1,0 +1,48 @@
+syntax = "proto3";
+import "common.proto";
+import "observation.proto";
+package edgevla.v1;
+
+// ==========================================
+// System 2 允许的指令集 
+// ==========================================
+enum AgentCommand {
+    COMMAND_UNSPECIFIED = 0;
+    START = 1;
+    CONTINUE = 2;
+    RETRY = 3;
+    ABORT = 4;
+}
+
+// ==========================================
+// Ubuntu 传给 System 2 的物理状态
+// ==========================================
+enum ExecutionState {
+    STATE_UNSPECIFIED = 0;
+    IDLE = 1;
+    RUNNING = 2;
+    SUCCESS = 3;
+    TIMEOUT = 4;
+    STALLED = 5;
+    FAULT = 6;
+}
+
+// Ubuntu 发给 Spark 的 Agent 请求
+message AgentRequest {
+    edgevla.v1.Header header = 1;
+    int32 episode_id = 2;
+    string task_instruction = 3;
+    ExecutionState execution_state = 4;
+    int32 attempt = 5;               // 当前重试次数 (防死循环)
+    int32 remaining_actions = 6;     // 动作队列还剩多少步 
+    uint64 action_step_ns = 7;
+    repeated ImageFrame images = 8;  // 附带当前画面 (复用 observation.proto 的 ImageFrame)
+}
+
+// Spark 发给 Ubuntu 的 Agent 决策
+message AgentDecision {
+    edgevla.v1.Header header = 1;
+    AgentCommand command = 2;
+    string reason = 3;               // 为什么做这个决定
+    float confidence = 4;
+}

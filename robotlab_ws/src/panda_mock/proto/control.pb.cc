@@ -126,6 +126,9 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_control_2eproto::offsets[] PRO
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::Ready, session_id_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::Ready, policy_name_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::Ready, backend_name_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::Ready, action_step_ns_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::Ack, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -152,9 +155,9 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_control_2eproto::offsets[] PRO
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, sizeof(::edgevla::v1::Hello)},
   { 7, -1, sizeof(::edgevla::v1::Ready)},
-  { 13, -1, sizeof(::edgevla::v1::Ack)},
-  { 22, -1, sizeof(::edgevla::v1::Heartbeat)},
-  { 28, -1, sizeof(::edgevla::v1::Error)},
+  { 16, -1, sizeof(::edgevla::v1::Ack)},
+  { 25, -1, sizeof(::edgevla::v1::Heartbeat)},
+  { 31, -1, sizeof(::edgevla::v1::Error)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -168,12 +171,13 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 const char descriptor_table_protodef_control_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\rcontrol.proto\022\nedgevla.v1\"6\n\005Hello\022\023\n\013"
   "client_name\030\001 \001(\t\022\030\n\020protocol_version\030\002 "
-  "\001(\r\"\033\n\005Ready\022\022\n\nsession_id\030\001 \001(\t\"M\n\003Ack\022"
-  "\022\n\nmessage_id\030\001 \001(\004\022\020\n\010chunk_id\030\002 \001(\004\022\020\n"
-  "\010accepted\030\003 \001(\010\022\016\n\006reason\030\004 \001(\t\"\035\n\tHeart"
-  "beat\022\020\n\010sequence\030\001 \001(\004\"2\n\005Error\022\022\n\nerror"
-  "_code\030\001 \001(\r\022\025\n\rerror_message\030\002 \001(\tb\006prot"
-  "o3"
+  "\001(\r\"^\n\005Ready\022\022\n\nsession_id\030\001 \001(\t\022\023\n\013poli"
+  "cy_name\030\002 \001(\t\022\024\n\014backend_name\030\003 \001(\t\022\026\n\016a"
+  "ction_step_ns\030\004 \001(\004\"M\n\003Ack\022\022\n\nmessage_id"
+  "\030\001 \001(\004\022\020\n\010chunk_id\030\002 \001(\004\022\020\n\010accepted\030\003 \001"
+  "(\010\022\016\n\006reason\030\004 \001(\t\"\035\n\tHeartbeat\022\020\n\010seque"
+  "nce\030\001 \001(\004\"2\n\005Error\022\022\n\nerror_code\030\001 \001(\r\022\025"
+  "\n\rerror_message\030\002 \001(\tb\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_control_2eproto_deps[1] = {
 };
@@ -186,7 +190,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_con
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_control_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_control_2eproto = {
-  false, false, descriptor_table_protodef_control_2eproto, "control.proto", 282,
+  false, false, descriptor_table_protodef_control_2eproto, "control.proto", 349,
   &descriptor_table_control_2eproto_once, descriptor_table_control_2eproto_sccs, descriptor_table_control_2eproto_deps, 5, 0,
   schemas, file_default_instances, TableStruct_control_2eproto::offsets,
   file_level_metadata_control_2eproto, 5, file_level_enum_descriptors_control_2eproto, file_level_service_descriptors_control_2eproto,
@@ -455,12 +459,26 @@ Ready::Ready(const Ready& from)
     session_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_session_id(),
       GetArena());
   }
+  policy_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_policy_name().empty()) {
+    policy_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_policy_name(),
+      GetArena());
+  }
+  backend_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_backend_name().empty()) {
+    backend_name_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_backend_name(),
+      GetArena());
+  }
+  action_step_ns_ = from.action_step_ns_;
   // @@protoc_insertion_point(copy_constructor:edgevla.v1.Ready)
 }
 
 void Ready::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_Ready_control_2eproto.base);
   session_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  policy_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  backend_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  action_step_ns_ = PROTOBUF_ULONGLONG(0);
 }
 
 Ready::~Ready() {
@@ -472,6 +490,8 @@ Ready::~Ready() {
 void Ready::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
   session_id_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  policy_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  backend_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 void Ready::ArenaDtor(void* object) {
@@ -496,6 +516,9 @@ void Ready::Clear() {
   (void) cached_has_bits;
 
   session_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  policy_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  backend_name_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  action_step_ns_ = PROTOBUF_ULONGLONG(0);
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -513,6 +536,31 @@ const char* Ready::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::inte
           auto str = _internal_mutable_session_id();
           ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "edgevla.v1.Ready.session_id"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string policy_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_policy_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "edgevla.v1.Ready.policy_name"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // string backend_name = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          auto str = _internal_mutable_backend_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "edgevla.v1.Ready.backend_name"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 action_step_ns = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
+          action_step_ns_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -554,6 +602,32 @@ failure:
         1, this->_internal_session_id(), target);
   }
 
+  // string policy_name = 2;
+  if (this->policy_name().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_policy_name().data(), static_cast<int>(this->_internal_policy_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "edgevla.v1.Ready.policy_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_policy_name(), target);
+  }
+
+  // string backend_name = 3;
+  if (this->backend_name().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_backend_name().data(), static_cast<int>(this->_internal_backend_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "edgevla.v1.Ready.backend_name");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_backend_name(), target);
+  }
+
+  // uint64 action_step_ns = 4;
+  if (this->action_step_ns() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(4, this->_internal_action_step_ns(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -575,6 +649,27 @@ size_t Ready::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_session_id());
+  }
+
+  // string policy_name = 2;
+  if (this->policy_name().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_policy_name());
+  }
+
+  // string backend_name = 3;
+  if (this->backend_name().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_backend_name());
+  }
+
+  // uint64 action_step_ns = 4;
+  if (this->action_step_ns() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_action_step_ns());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -611,6 +706,15 @@ void Ready::MergeFrom(const Ready& from) {
   if (from.session_id().size() > 0) {
     _internal_set_session_id(from._internal_session_id());
   }
+  if (from.policy_name().size() > 0) {
+    _internal_set_policy_name(from._internal_policy_name());
+  }
+  if (from.backend_name().size() > 0) {
+    _internal_set_backend_name(from._internal_backend_name());
+  }
+  if (from.action_step_ns() != 0) {
+    _internal_set_action_step_ns(from._internal_action_step_ns());
+  }
 }
 
 void Ready::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
@@ -635,6 +739,9 @@ void Ready::InternalSwap(Ready* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   session_id_.Swap(&other->session_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  policy_name_.Swap(&other->policy_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  backend_name_.Swap(&other->backend_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  swap(action_step_ns_, other->action_step_ns_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata Ready::GetMetadata() const {
