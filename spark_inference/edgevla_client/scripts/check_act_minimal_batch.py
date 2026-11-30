@@ -10,7 +10,9 @@ from edgevla_client.scripts.benchmark_policy import resolve_checkpoint
 from edgevla_client.transport.protocol_codec import ProtocolCodec
 from edgevla_runtime import load_runtime_config
 
-
+"""
+python -m edgevla_client.scripts.check_act_minimal_batch   --config ./edgevla_client/config/runtime.yaml   --samples "$TASK2/samples20_r1"   --manifest "$TASK2/benchmark_r1/manifest.json"
+"""
 ACT_INPUT_KEYS = (
     "observation.images.image",
     "observation.images.image2",

@@ -13,7 +13,9 @@ from edgevla_client.scripts.benchmark_policy import resolve_checkpoint, validate
 from edgevla_client.transport.protocol_codec import ProtocolCodec
 from edgevla_runtime import load_runtime_config
 
-
+"""
+ python -m edgevla_client.scripts.inspect_act_io   --config ./edgevla_client/config/runtime.yaml   --sample "$TASK2/samples20_r1/frame_000000.npz"   --manifest "$TASK2/benchmark_r1/manifest.json"   --output "$PWD/runs/task3/act_io_frame_000000.json"
+"""
 def describe(value):
     """只读取元数据，不打印整张图或整个动作张量。"""
     if isinstance(value, torch.Tensor):
