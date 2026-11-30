@@ -7,12 +7,14 @@ from scipy.spatial.transform import Rotation as R
 import os
 
 class LiberoSimulator:
-    def __init__(self, task_suite_name="libero_goal", show_gui=False):
+    def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256):
         self.benchmark_dict = benchmark.get_benchmark_dict()
         self.task_suite = self.benchmark_dict[task_suite_name]()
         self.env = None
         self.task_id = None
         self.show_gui = show_gui
+        self.camera_height = camera_height
+        self.camera_width = camera_width
         self.bddl_folder = get_libero_path("bddl_files") # 获取 bddl 文件根目录
 
     def reset(self, task_id=0):
@@ -24,10 +26,12 @@ class LiberoSimulator:
         task_bddl_file = os.path.join(self.bddl_folder, task.problem_folder, task.bddl_file)
         
         # 使用离屏渲染
+        if self.env is not None:
+            self.env.close()
         self.env = OffScreenRenderEnv(
             bddl_file_name=task_bddl_file,
-            camera_heights=256,
-            camera_widths=256,
+            camera_heights=self.camera_height,
+            camera_widths=self.camera_width,
         )
         
         self.env.reset()
@@ -84,12 +88,4 @@ class LiberoSimulator:
         if self.env is None:
             raise RuntimeError("Environment not initialized")
         obs, reward, done, info = self.env.step(np.array(action, dtype=np.float32))
-        drawer_joint_name = "wooden_cabinet_1_middle_level"
-        
-        # 获取抽屉当前的物理位置 (qpos)
-        qpos = self.env.env.sim.data.get_joint_qpos(drawer_joint_name)
-        
-        # 打印抽屉位置和奖励
-        if(reward > 0.9):
-            print(f"🔍 [Debug] 中间抽屉 qpos: {qpos:.4f} | Reward: {reward:.4f}")
         return obs, reward, done, info

@@ -1,0 +1,132 @@
+"""Startup-only configuration shared by Spark, LIBERO and ROS launch.
+
+No ML/ROS imports. All runtime values come from the supplied YAML.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+import math
+from pathlib import Path
+import re
+from typing import Any
+
+import yaml
+
+# Leaf rules: type, inclusive minimum, inclusive maximum (None = unbounded).
+SCHEMA = {
+    'schema_version': (int, 1, 1),
+    'experiment': {'name': str},
+    'timing': {'action_hz': (float, 0.001, 1e9)},
+    'transport': {
+        'spark': {'host': str, 'bind_host': str, 'port': (int, 1, 65535)},
+        'ipc': {'actions': str, 'observations': str},
+    },
+    'policy': {'name': str, 'backend': str, 'device': str, 'checkpoint': str,
+               'warmup_count': (int, 0, None)},
+    'spark': {'inject_delay_ms': (float, 0, None)},
+    'libero': {
+        'task_suite': str, 'task_id': (int, 0, None),
+        'max_steps': (int, 1, None), 'num_episodes': (int, 1, None), 'show_gui': bool,
+        'camera': {'height': (int, 1, None), 'width': (int, 1, None),
+                   'jpeg_quality': (int, 1, 100)},
+        'executor': {'temporal_ensemble_k': (float, 0, None)},
+    },
+    'robot': {
+        'safety_check_hz': (float, 0.001, 1e9),
+        'watchdog': {'spark_timeout_ms': (int, 1, None),
+                     'libero_timeout_ms': (int, 1, None)},
+        'max_chunk_horizon': (int, 1, 2**31 - 1), 'network_poll_ms': (int, 1, 2**31 - 1),
+    },
+    'metrics': {'directory': str, 'spark_flush_rows': (int, 1, None)},
+}
+
+
+def _validate(value, rule, path='runtime'):
+    if isinstance(rule, dict):
+        if not isinstance(value, dict):
+            raise ValueError(f'{path}: expected mapping')
+        missing, unknown = rule.keys() - value.keys(), value.keys() - rule.keys()
+        if missing or unknown:
+            raise ValueError(f'{path}: missing={missing}, unknown={unknown}')
+        for key, child in rule.items():
+            _validate(value[key], child, f'{path}.{key}')
+    elif isinstance(rule, tuple):
+        kind, low, high = rule
+        valid_type = type(value) is int if kind is int else type(value) in (int, float)
+        if not valid_type or not math.isfinite(value) or value < low or (high is not None and value > high):
+            raise ValueError(f'{path}: invalid numeric value {value!r}')
+    elif type(value) is not rule or (rule is str and not value.strip()):
+        raise ValueError(f'{path}: expected nonempty {rule.__name__}')
+
+
+@dataclass(frozen=True)
+class RuntimeConfig:
+    source: Path
+    data: dict[str, Any]
+
+    @property
+    def action_step_ns(self):
+        return round(1e9 / self.data['timing']['action_hz'])
+
+    @property
+    def spark_connect_endpoint(self):
+        s = self.data['transport']['spark']
+        return f"tcp://{s['host']}:{s['port']}"
+
+    @property
+    def digest(self):
+        return hashlib.sha256(yaml.safe_dump(self.data, sort_keys=True).encode()).hexdigest()
+
+    def metrics_path(self, role):
+        if role not in ('spark', 'libero', 'robot'):
+            raise ValueError(f'Unknown role: {role}')
+        directory = Path(self.data['metrics']['directory']).expanduser()
+        if not directory.is_absolute():
+            directory = self.source.parent / directory
+        return (directory / self.data['experiment']['name'] / f'{role}.csv').resolve()
+
+    def prepare_run(self, role):
+        directory = self.metrics_path(role).parent
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / f'config.{role}.yaml').write_text(yaml.safe_dump(self.data, sort_keys=False))
+        print(f'Runtime config: {self.source} | sha256={self.digest} | metrics={self.metrics_path(role)}')
+
+    def robot_parameters(self):
+        r = self.data['robot']
+        ipc = self.data['transport']['ipc']
+        return {
+            'server_ip': self.spark_connect_endpoint,
+            'action_step_ns': self.action_step_ns,
+            'libero_action_endpoint': ipc['actions'],
+            'libero_observation_endpoint': ipc['observations'],
+            'metrics_path': str(self.metrics_path('robot')),
+            'safety_check_period_ns': round(1e9 / r['safety_check_hz']),
+            'spark_timeout_ms': r['watchdog']['spark_timeout_ms'],
+            'libero_timeout_ms': r['watchdog']['libero_timeout_ms'],
+            'max_chunk_horizon': r['max_chunk_horizon'],
+            'network_poll_ms': r['network_poll_ms'],
+        }
+
+
+def load_runtime_config(path):
+    source = Path(path).expanduser().resolve(strict=True)
+    with source.open() as stream:
+        data = yaml.safe_load(stream)
+    _validate(data, SCHEMA)
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', data['experiment']['name']):
+        raise ValueError('experiment.name: use a simple directory name')
+    if data['policy']['name'] != 'act' or data['policy']['backend'] != 'pytorch':
+        raise ValueError('Only policy.name=act and policy.backend=pytorch are implemented')
+    ipc = data['transport']['ipc']
+    if ipc['actions'] == ipc['observations']:
+        raise ValueError('IPC endpoints must be distinct')
+    for endpoint in ipc.values():
+        if not endpoint.startswith('ipc:///') or len(endpoint) <= len('ipc:///'):
+            raise ValueError('IPC endpoints must use absolute paths: ipc:///...')
+    for host in data['transport']['spark']['host'], data['transport']['spark']['bind_host']:
+        if any(c.isspace() for c in host) or '/' in host or ':' in host:
+            raise ValueError('Spark hosts must be IPv4 addresses or hostnames without a port')
+    if data['transport']['spark']['host'] in ('*', '0.0.0.0'):
+        raise ValueError('Spark connect host must be a reachable address, not a wildcard')
+    return RuntimeConfig(source, data)

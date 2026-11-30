@@ -5,7 +5,7 @@ import libero_simulator.proto.observation_pb2 as observation_pb2
 
 class ObservationSerializer:
     @staticmethod
-    def serialize(obs_dict, obs_id, timestamp_ns, task_instruction="do the task") -> bytes:
+    def serialize(obs_dict, obs_id, timestamp_ns, task_instruction="do the task", jpeg_quality=80) -> bytes:
         proto_obs = observation_pb2.RobotObservation()
         
         # Header
@@ -24,7 +24,7 @@ class ObservationSerializer:
          # 定义一个内部小函数来打包图像
         def add_image_to_proto(img_rgb, cam_name):
             img_bgr = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2BGR)
-            encode_params = [int(cv2.IMWRITE_JPEG_QUALITY), 80]
+            encode_params = [int(cv2.IMWRITE_JPEG_QUALITY), jpeg_quality]
             success, jpeg_bytes = cv2.imencode('.jpg', img_bgr, encode_params)
             if success:
                 img_frame = proto_obs.images.add()

@@ -19,15 +19,15 @@ namespace panda_mock{
 
         std::mutex send_mtx_;
     public:
-        ZMQClient(const std::string& spark_ip = "tcp://192.168.5.36:5555");
+        ZMQClient(const std::string& spark_ip);
         ~ZMQClient();
 
         bool connect_spark();
         bool send_to_spark(const std::string& payload);
         bool recv_chunk_from_spark(std::string& reply_payload, int timeout_ms = 1000);
 
-        void bind_libero_ports(const std::string& pub_addr = "ipc:///tmp/cpp_to_libero.ipc",
-                           const std::string& sub_addr = "ipc:///tmp/libero_to_cpp.ipc");
+        void bind_libero_ports(const std::string& pub_addr,
+                           const std::string& sub_addr);
         bool send_action_to_libero(const std::string& payload);
         bool recv_obs_from_libero(std::string& obs_payload);
 

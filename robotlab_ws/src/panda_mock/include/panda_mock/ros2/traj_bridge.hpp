@@ -37,15 +37,21 @@ private:
     std::jthread net_thread_;
     std::unique_ptr<ZMQClient> zmq_client_;
     std::string server_ip;
-    std::mutex libero_send_mtx_; 
+    std::string action_endpoint_;
+    std::string observation_endpoint_;
+    std::string metrics_path_;
+    int64_t action_step_ns_;
+    int64_t max_chunk_horizon_;
+    int64_t network_poll_ms_;
+    std::atomic<bool> safe_action_requested_{false};
 
     // --- 2. 看门狗与安全保护  ---
     void check_watchdogs();
     rclcpp::TimerBase::SharedPtr safety_timer_; // 100ms 兜底定时器
     std::atomic<bool> has_sent_safe_action_{false};
 
-    panda_utils::Watchdog spark_watchdog_{999999, "Spark"};
-    panda_utils::Watchdog libero_watchdog_{1000, "LIBERO"};
+    panda_utils::Watchdog spark_watchdog_{1, "Spark"};
+    panda_utils::Watchdog libero_watchdog_{1, "LIBERO"};
     
     void send_safe_action_to_libero();
 

@@ -10,6 +10,7 @@ endif()
 
 # ---------------- 查找系统依赖 ----------------
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
@@ -104,8 +105,13 @@ target_link_libraries(cpp_zmq_test
 # ------------------------------------------------
 
 # ---------------- 安装规则 ----------------
+ament_python_install_package(edgevla_runtime
+  PACKAGE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../shared/edgevla_runtime/edgevla_runtime"
+)
+
 install(DIRECTORY urdf config launch
-DESTINATION share/${PROJECT_NAME})
+DESTINATION share/${PROJECT_NAME}
+PATTERN "runtime.yaml" EXCLUDE)
 
 install(TARGETS sine_traj_pub DESTINATION lib/${PROJECT_NAME})
 install(TARGETS traj_bridge_node DESTINATION lib/${PROJECT_NAME})

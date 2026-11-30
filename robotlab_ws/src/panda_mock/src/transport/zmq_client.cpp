@@ -8,6 +8,10 @@ namespace panda_mock{
       libero_pub_(context_, zmq::socket_type::pub),
       libero_sub_(context_, zmq::socket_type::sub) {
     
+    // Do not block shutdown waiting for queued messages after the worker stops.
+    spark_dealer_.set(zmq::sockopt::linger, 0);
+    libero_pub_.set(zmq::sockopt::linger, 0);
+    libero_sub_.set(zmq::sockopt::linger, 0);
     // 初始化 Spark 连接
    
     spark_dealer_.connect(spark_ip);

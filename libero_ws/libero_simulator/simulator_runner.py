@@ -5,6 +5,7 @@ import cv2
 import os
 import argparse
 import csv
+from edgevla_runtime import load_runtime_config
 from libero_simulator.environment import LiberoSimulator
 from libero_simulator.observation import ObservationSerializer
 from libero_simulator.proto.action_chunk_pb2 import ActionChunk
@@ -13,50 +14,45 @@ from libero_simulator.proto.action_chunk_pb2 import ActionChunk
 from libero_simulator.action_executor.act_executor import ACTExecutor
 # from libero_simulator.action_executor.simple_executor import SimpleQueueExecutor
 
-# 清理上次异常退出留下的僵尸 IPC 文件！
-def clean_ipc_files():
-    for f in ["/tmp/cpp_to_libero.ipc", "/tmp/libero_to_cpp.ipc"]:
-        if os.path.exists(f):
-            os.remove(f)
-
-def get_executor(model_type="act", action_dim=7):
-    """工厂函数：根据模型类型返回对应的执行器"""
-    if model_type.lower() == "act":
-        return ACTExecutor(action_dim=action_dim, k=0.01) 
-    else:
-        raise ValueError(f"Unknown model type: {model_type}")
+def get_executor(model_type, action_dim, temporal_ensemble_k):
+    """Build the executor with the configured temporal ensemble coefficient."""
+    if model_type == "act":
+        return ACTExecutor(action_dim=action_dim, k=temporal_ensemble_k)
+    raise ValueError(f"Unknown model type: {model_type}")
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model_type", type=str, default="act")
-    parser.add_argument("--exp_name", type=str, default="baseline", help="实验名称(用于CSV命名)")
-    parser.add_argument("--max_steps", type=int, default=500, help="单局最大步数限制 (防止死等)")
-    parser.add_argument("--num_episodes", type=int, default=1, help="要跑的总局数")
-    parser.add_argument("--no-gui", action="store_true", help="SSH 环境下禁用 OpenCV 弹窗")
+    parser.add_argument("--config", required=True, help="Path to the shared runtime.yaml")
     args = parser.parse_args()
+    cfg = load_runtime_config(args.config)
+    cfg.prepare_run("libero")
+    settings = cfg.data["libero"]
+    camera = settings["camera"]
+    model_type = cfg.data["policy"]["name"]
+    exp_name = cfg.data["experiment"]["name"]
 
-    # 1. 启动前先大扫除
-    clean_ipc_files()
+    # The C++ bridge owns bind(); this client must not unlink live IPC sockets.
+    simulator = LiberoSimulator(
+        task_suite_name=settings["task_suite"], show_gui=False,
+        camera_height=camera["height"], camera_width=camera["width"],
+    )
+    obs_dict = simulator.reset(task_id=settings["task_id"])
+    executor = get_executor(model_type, 7, settings["executor"]["temporal_ensemble_k"])
 
-    # 2. 实例化仿真器和执行器
-    simulator = LiberoSimulator()
-    obs_dict = simulator.reset(task_id=0)
-    executor = get_executor(model_type=args.model_type, action_dim=7)
-    
     # 3. 初始化 ZMQ
     context = zmq.Context()
     
     action_sub = context.socket(zmq.SUB)
-    action_sub.connect("ipc:///tmp/cpp_to_libero.ipc")
+    action_sub.connect(cfg.data["transport"]["ipc"]["actions"])
     action_sub.setsockopt_string(zmq.SUBSCRIBE, "")
     
     obs_pub = context.socket(zmq.PUB)
-    obs_pub.connect("ipc:///tmp/libero_to_cpp.ipc")
+    obs_pub.connect(cfg.data["transport"]["ipc"]["observations"])
 
     # ========================================================
     # 初始化 CSV 记录
     # ========================================================
-    csv_filename = f"metrics_libero_{args.exp_name}.csv"
+    csv_filename = cfg.metrics_path("libero")
     file_exists = os.path.isfile(csv_filename)
     csv_file = open(csv_filename, mode='a', newline='')
     csv_writer = csv.writer(csv_file)
@@ -64,10 +60,10 @@ def main():
         csv_writer.writerow(["episode", "total_steps", "success", "final_reward", "wall_time"])
         csv_file.flush()
 
-    print(f"🎮 LIBERO 实验启动 [{args.exp_name}] (模型: {args.model_type}) | 目标局数: {args.num_episodes} | 单局最大步数: {args.max_steps}")
+    print(f"🎮 LIBERO 实验启动 [{exp_name}] (模型: {model_type}) | 目标局数: {settings['num_episodes']} | 单局最大步数: {settings['max_steps']}")
 
     # 4. 循环状态变量初始化
-    sim_dt = 0.1             # 10Hz 控制频率
+    sim_dt = cfg.action_step_ns / 1e9  # Wall-clock pacing; not the physics timestep
     last_step_time = time.monotonic()
     obs_id = 0
     first_obs = True          # 启动时立刻发一次第一帧，点燃整个闭环
@@ -75,7 +71,7 @@ def main():
     step_count = 0
     episode_start_time = time.time()
     try:
-        while episode_count < args.num_episodes:
+        while episode_count < settings['num_episodes']:
             current_time = time.monotonic()
             
             # ========================================================
@@ -98,6 +94,10 @@ def main():
                 if latest_payload is not None:
                     chunk = ActionChunk()
                     chunk.ParseFromString(latest_payload)
+                    if chunk.action_step_ns != cfg.action_step_ns:
+                        raise ValueError("Action period differs from runtime.yaml; check Spark config")
+                    if chunk.action_dim != 7 or not 0 < chunk.horizon <= cfg.data["robot"]["max_chunk_horizon"]:
+                        raise ValueError("Invalid action chunk dimensions")
                     actions_2d = np.array(chunk.actions).reshape(chunk.horizon, chunk.action_dim)
                     executor.push_chunk(actions_2d) 
                     print(f"✅ [Ep {episode_count+1} | Step {step_count}] 采用最新 Chunk, ID: {chunk.header.message_id}")
@@ -122,7 +122,7 @@ def main():
                 # ========================================================
                 # 【核心改造】判断本局是否结束 (任务完成 OR 步数超限)
                 # ========================================================
-                is_timeout = (step_count >= args.max_steps)
+                is_timeout = (step_count >= settings['max_steps'])
                 
                 if done or is_timeout:
                     success = 1 if reward >= 1.0 else 0
@@ -136,11 +136,11 @@ def main():
                     
                     # 准备进入下一局
                     episode_count += 1
-                    if episode_count >= args.num_episodes:
-                        print(f"🎉 实验跑满 {args.num_episodes} 局，准备退出！")
+                    if episode_count >= settings['num_episodes']:
+                        print(f"🎉 实验跑满 {settings['num_episodes']} 局，准备退出！")
                         break 
                         
-                    obs_dict = simulator.reset(task_id=0)
+                    obs_dict = simulator.reset(task_id=settings["task_id"])
                     executor.clear()
                     step_count = 0
                     episode_start_time = time.time()
@@ -148,7 +148,7 @@ def main():
                     # 重置后发第一帧
                     if obs_dict:
                         obs_id += 1
-                        obs_bytes = ObservationSerializer.serialize(obs_dict, obs_id, int(time.monotonic() * 1e9))
+                        obs_bytes = ObservationSerializer.serialize(obs_dict, obs_id, int(time.monotonic() * 1e9), jpeg_quality=camera["jpeg_quality"])
                         obs_pub.send(obs_bytes)
                     
                     continue # 跳过本次循环后续步骤，直接开始下一局
@@ -158,7 +158,7 @@ def main():
                 # ----------------------------------------------------
                 obs_dict = simulator.get_observation()
                 
-                if obs_dict and "image_main" in obs_dict:
+                if settings["show_gui"] and obs_dict and "image_main" in obs_dict:
                     img_bgr = cv2.cvtColor(obs_dict["image_main"], cv2.COLOR_RGB2BGR)
                     cv2.imshow("LIBERO", img_bgr)
                     cv2.waitKey(1)
@@ -168,7 +168,8 @@ def main():
                     obs_bytes = ObservationSerializer.serialize(
                         obs_dict=obs_dict,
                         obs_id=obs_id,
-                        timestamp_ns=int(time.monotonic() * 1e9)
+                        timestamp_ns=int(time.monotonic() * 1e9),
+                        jpeg_quality=camera["jpeg_quality"],
                     )
                     obs_pub.send(obs_bytes)
 
@@ -179,6 +180,13 @@ def main():
         print("\n收到强制中断信号 (Ctrl+C)...")
     finally:
         csv_file.close()
+        action_sub.close(linger=0)
+        obs_pub.close(linger=0)
+        context.term()
+        if simulator.env is not None:
+            simulator.env.close()
+        if settings["show_gui"]:
+            cv2.destroyAllWindows()
         print(f"✅ 实验结束，数据已保存至 {csv_filename}")
 
 if __name__ == "__main__":

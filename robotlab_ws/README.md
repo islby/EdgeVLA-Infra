@@ -19,39 +19,21 @@ colcon build --symlink-install --packages-select panda_mock
 source install/setup.bash
 ```
 
-这些命令依据源码整理，本次发布整理未重新执行 ROS 构建；`rosdep` 不会补齐未声明的依赖。
+## 启动桥接节点
 
-## 启动 Mock 控制器与 RViz
-
-```bash
-ros2 launch panda_mock bringup.launch.py
-```
-
-新终端进入本目录并加载环境，然后选择一种轨迹来源运行：
+构建并加载工作区后，在 `robotlab_ws` 目录运行以下命令。共享配置模块由 colcon 一起安装。
 
 ```bash
-source /opt/ros/humble/setup.bash
-source install/setup.bash
-ros2 run panda_mock traj_bridge_node
+ros2 launch panda_mock bringup.launch.py config:="$PWD/../config/runtime.yaml"
 ```
 
-独立正弦轨迹示例为 `ros2 run panda_mock sine_traj_pub`。不要同时运行两个轨迹源向同一个控制器发送 Goal。
-
-## 检查运行状态
-
-```bash
-ros2 control list_controllers
-ros2 topic hz /joint_states
-ros2 action list
-```
-
-上述检查只能观察相应状态，不能单独证明低抖动或硬实时性能。`TrajBridge` 使用 500 ms 模拟阻塞；实际运动还取决于轨迹校验与控制器接受结果。
+该 launch 启动一个桥接节点，连接 Spark 并绑定本机 LIBERO 的两个 IPC 端点。单独运行正弦轨迹示例可用 `ros2 run panda_mock sine_traj_pub`。LIBERO 启动命令和 Spark 接入代码见[运行配置说明](../docs/runtime-config.md)。
 
 ## 目录
 
 - `src/`：轨迹桥接实现、节点入口、正弦示例。
 - `include/panda_mock/`：队列、轨迹结构和关节限位。
-- `config/`：控制器和 RViz 配置；`runtime.yaml` 当前为空。
+- `config/`：控制器和 RViz 配置；`runtime.yaml` 链接到仓库根目录的配置。
 - `launch/`：显示与 Mock 控制启动入口。
 - `urdf/`：机器人描述及 Mock 接口。
 

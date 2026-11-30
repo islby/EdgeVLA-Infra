@@ -1,0 +1,70 @@
+import copy
+from pathlib import Path
+import tempfile
+import unittest
+import yaml
+
+from edgevla_runtime import load_runtime_config
+
+ROOT = Path(__file__).resolve().parents[3]
+
+class RuntimeConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        config_dir = Path(self.tmp.name) / 'config'
+        config_dir.mkdir()
+        self.path = config_dir / 'runtime.yaml'
+        self.data = yaml.safe_load((ROOT / 'robotlab_ws/src/panda_mock/config/runtime.yaml').read_text())
+
+    def load(self):
+        self.path.write_text(yaml.safe_dump(self.data))
+        return load_runtime_config(self.path)
+
+    def test_derived_period_and_endpoints(self):
+        self.data['timing']['action_hz'] = 20.0
+        self.data['transport']['spark']['port'] = 6000
+        cfg = self.load()
+        self.assertEqual(cfg.action_step_ns, 50_000_000)
+        self.assertEqual(cfg.spark_connect_endpoint, 'tcp://192.168.5.36:6000')
+        self.assertEqual(cfg.robot_parameters()['action_step_ns'], cfg.action_step_ns)
+        self.assertEqual(cfg.robot_parameters()['server_ip'], cfg.spark_connect_endpoint)
+
+    def test_paths_relative_to_yaml_and_snapshot(self):
+        cfg = self.load()
+        expected = (self.path.parent / '../runs/baseline/libero.csv').resolve()
+        self.assertEqual(cfg.metrics_path('libero'), expected)
+        cfg.prepare_run('libero')
+        snapshot = yaml.safe_load((expected.parent / 'config.libero.yaml').read_text())
+        self.assertEqual(snapshot, self.data)
+
+    def test_invalid_config(self):
+        cases = [('timing', 'action_hz', 0), ('timing', 'action_hz', float('nan')),
+                 ('timing', 'action_hz', True), ('policy', 'backend', 'tensorrt'),
+                 ('policy', 'warmup_count', -1), ('policy', 'warmup_count', 1.5),
+                 ('experiment', 'name', '../escape'), ('libero', 'show_gui', 'false'),
+                 ('libero', 'num_episodes', 0)]
+        original = copy.deepcopy(self.data)
+        for section, key, value in cases:
+            with self.subTest(key=key, value=value):
+                self.data = copy.deepcopy(original)
+                self.data[section][key] = value
+                with self.assertRaises(ValueError):
+                    self.load()
+
+    def test_reject_duplicate_endpoints(self):
+        self.data['transport']['ipc']['observations'] = self.data['transport']['ipc']['actions']
+        with self.assertRaises(ValueError):
+            self.load()
+
+    def test_reject_unknown_or_missing_key(self):
+        self.data['policy']['warmup_cout'] = 3
+        with self.assertRaises(ValueError):
+            self.load()
+        del self.data['policy']['warmup_cout']
+        del self.data['timing']['action_hz']
+        with self.assertRaises(ValueError):
+            self.load()
+
+if __name__ == '__main__':
+    unittest.main()
