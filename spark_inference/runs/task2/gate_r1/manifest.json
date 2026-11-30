@@ -1,0 +1,48 @@
+{
+  "experiment": "baseline",
+  "config_sha256": "d29161540000234cec71a73a099e297002a471514adaab3d0b6c74dcdbaa8179",
+  "backend": "pytorch",
+  "checkpoint": "AmberHyunKIM/act_libero_goal_task0",
+  "revision": "4db937e8de09123dd9b5707ab7704710000b5f25",
+  "precision": "torch.float32",
+  "device": "cuda",
+  "hardware": "NVIDIA GB10",
+  "warmup": 0,
+  "iterations": 1,
+  "samples": {
+    "frame_000000.npz": "a68f9638e6f58fe0e2244a4a5464479494187474e7e997877491654f89dadb0c"
+  },
+  "summary_ms": {
+    "observation_decode_ms": {
+      "p50": 0.656417,
+      "p95": 0.656417,
+      "p99": 0.656417
+    },
+    "policy_pipeline_ms": {
+      "p50": 13.265055,
+      "p95": 13.265055,
+      "p99": 13.265055
+    },
+    "total_ms": {
+      "p50": 13.921472,
+      "p95": 13.921472,
+      "p99": 13.921472
+    },
+    "cuda_stream_elapsed_ms": {
+      "p50": 13.203359603881836,
+      "p95": 13.203359603881836,
+      "p99": 13.203359603881836
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "cuda_build": "13.0",
+    "torch": "2.14.1+cu130",
+    "lerobot": "0.7.1",
+    "onnx": "1.23.2",
+    "tensorrt": null,
+    "numpy": "2.2.6",
+    "opencv-python": "5.0.0.93"
+  },
+  "timestamp": "2026-11-30T19:14:51.389301+08:00"
+}
