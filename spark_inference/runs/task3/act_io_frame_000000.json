@@ -1,0 +1,174 @@
+{
+  "sample": "frame_000000.npz",
+  "observation_id": 1,
+  "checkpoint": "AmberHyunKIM/act_libero_goal_task0",
+  "revision": "4db937e8de09123dd9b5707ab7704710000b5f25",
+  "chunk_size": 100,
+  "stages": {
+    "1_codec_output": {
+      "observation.images.image": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.images.image2": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.state": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    },
+    "2_preprocessor_output": {
+      "action": {
+        "type": "NoneType"
+      },
+      "next.reward": {
+        "type": "float"
+      },
+      "next.done": {
+        "type": "bool"
+      },
+      "next.truncated": {
+        "type": "bool"
+      },
+      "info": {},
+      "observation.images.image": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.images.image2": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.state": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    },
+    "3a_model_input": {
+      "action": {
+        "type": "NoneType"
+      },
+      "next.reward": {
+        "type": "float"
+      },
+      "next.done": {
+        "type": "bool"
+      },
+      "next.truncated": {
+        "type": "bool"
+      },
+      "info": {},
+      "observation.images.image": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.images.image2": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      "observation.state": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    },
+    "3b_model_output": {
+      "shape": [
+        1,
+        100,
+        7
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    "4a_postprocessor_input": {
+      "action": {
+        "shape": [
+          1,
+          100,
+          7
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu"
+      }
+    },
+    "4b_postprocessor_output": {
+      "action": {
+        "shape": [
+          1,
+          100,
+          7
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu"
+      },
+      "next.reward": {
+        "type": "float"
+      },
+      "next.done": {
+        "type": "bool"
+      },
+      "next.truncated": {
+        "type": "bool"
+      },
+      "info": {}
+    },
+    "wrapper_return": {
+      "shape": [
+        100,
+        7
+      ],
+      "dtype": "float32",
+      "device": "cpu"
+    }
+  }
+}
