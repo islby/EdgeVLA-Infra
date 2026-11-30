@@ -23,6 +23,9 @@ namespace panda_mock {
             return value;
         };
         server_ip = text_parameter("server_ip");
+        ready_endpoint_ = text_parameter("ready_endpoint");
+        policy_name_ = text_parameter("policy_name");
+        backend_name_ = text_parameter("backend_name");
         action_endpoint_ = text_parameter("libero_action_endpoint");
         observation_endpoint_ = text_parameter("libero_observation_endpoint");
         if (action_endpoint_ == observation_endpoint_)
@@ -63,7 +66,7 @@ namespace panda_mock {
 
     void TrajBridge::net_loop(std::stop_token st)
     {
-        zmq_client_ = std::make_unique<ZMQClient>(server_ip);
+        zmq_client_ = std::make_unique<ZMQClient>(server_ip, ready_endpoint_);
         zmq_client_->bind_libero_ports(action_endpoint_, observation_endpoint_);
         RCLCPP_INFO(get_logger(), "Network thread connected to %s", server_ip.c_str());
         
@@ -80,7 +83,41 @@ namespace panda_mock {
                 }
         // 哈希表：用于记录每个 obs_id 发送出去的时间戳
         std::unordered_map<uint64_t, std::chrono::steady_clock::time_point> send_times_;
+        using Clock = std::chrono::steady_clock;
+        std::string session;
+        auto next_probe = Clock::now();
+        auto expires = next_probe;
+        RCLCPP_INFO(get_logger(), "Waiting for READY on %s", ready_endpoint_.c_str());
         while(!st.stop_requested()) {
+            const auto now = Clock::now();
+            std::string reply;
+            if (zmq_client_->receive_ready(reply)) {
+                edgevla::v1::Ready ready;
+                if (ready.ParseFromString(reply) && !ready.session_id().empty() &&
+                    ready.action_step_ns() == static_cast<uint64_t>(action_step_ns_) &&
+                    ready.policy_name() == policy_name_ && ready.backend_name() == backend_name_) {
+                    if (session != ready.session_id()) {
+                        session = ready.session_id();
+                        send_times_.clear();
+                        std::string discarded;
+                        while (zmq_client_->recv_obs_from_libero(discarded)) libero_watchdog_.kick();
+                        RCLCPP_INFO(get_logger(), "READY session=%s", session.c_str());
+                    }
+                    expires = now + 2s;
+                } else {
+                    RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "Incompatible READY reply");
+                    expires = now;
+                }
+            }
+            if (!session.empty() && now >= expires) {
+                session.clear();
+                send_times_.clear();
+                RCLCPP_WARN(get_logger(), "READY expired; waiting for Spark");
+            }
+            if (now >= next_probe) {
+                zmq_client_->probe_ready();
+                next_probe = now + 500ms;
+            }
             if (safe_action_requested_.exchange(false)) send_safe_action_to_libero();
             zmq::poll(items, 2, std::chrono::milliseconds(network_poll_ms_));
             
@@ -91,19 +128,12 @@ namespace panda_mock {
                 std::string obs_payload;
                 if (zmq_client_->recv_obs_from_libero(obs_payload)) {
                     libero_watchdog_.kick(); // 喂狗：LIBERO 还活着
-                    //RCLCPP_INFO(get_logger(), "收到 LIBERO 的图，大小: %zu，准备发给 Spark...", obs_payload.size());
-                    //解析 obs_payload 拿到 obs_id，并记录发送时间
                     edgevla::v1::RobotObservation obs;
-                    if(obs.ParseFromString(obs_payload)){
-                        uint64_t id = obs.header().message_id();
-                        send_times_[id] = std::chrono::steady_clock::now();
-                        
-                        // 防止极端情况下（如 Spark 丢包）哈希表无限膨胀
-                        if (send_times_.size() > 1000) { 
-                            send_times_.clear(); 
-                        }
+                    if (!session.empty() && obs.ParseFromString(obs_payload) &&
+                        zmq_client_->send_to_spark(session, obs_payload)) {
+                        if (send_times_.size() >= 1000) send_times_.clear();
+                        send_times_[obs.header().message_id()] = Clock::now();
                     }
-                    zmq_client_->send_to_spark(obs_payload);
                 }else{
                     RCLCPP_WARN(get_logger(), "收到 LIBERO 信号，但解析失败或为空！");
                 }
@@ -118,7 +148,9 @@ namespace panda_mock {
                 bool has_new_data = false;
 
                 // 【核心防御】：一口气把 ZMQ 缓冲里的包全抽干，只保留最后一个最新的！
-                while (zmq_client_->recv_chunk_from_spark(action_payload, 0)) {
+                std::string reply_session;
+                while (zmq_client_->recv_chunk_from_spark(reply_session, action_payload, 0)) {
+                    if (session.empty() || reply_session != session) continue;
                     spark_watchdog_.kick(); // 喂狗：Spark 还活着
                     latest_payload = action_payload; 
                     has_new_data = true;
@@ -129,7 +161,8 @@ namespace panda_mock {
                     if (panda_mock::DeserializeActionChunk(latest_payload, c)) {
                        //计算 RTT 并写入 CSV
                         auto it = send_times_.find(c.observation_id);
-                        if (it != send_times_.end()) {
+                        if (it == send_times_.end()) continue;
+                        {
                             auto t_recv = std::chrono::steady_clock::now();
                             double rtt_ms = std::chrono::duration<double, std::milli>(t_recv - it->second).count();
                             

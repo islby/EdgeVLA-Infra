@@ -46,7 +46,11 @@ def main():
 
     print(f"实验配置: 注入延迟 = {inject_delay_ms} ms | 数据将保存至: {csv_filename}")
 
-    server = ZmqPolicyServer(bind_ip=network["bind_host"], port=network["port"])
+    server = ZmqPolicyServer(
+        bind_ip=network["bind_host"], port=network["port"], ready_port=network["ready_port"],
+        policy_name=settings["name"], backend_name=settings["backend"],
+        action_step_ns=cfg.action_step_ns,
+    )
     server.start()
 
     try:

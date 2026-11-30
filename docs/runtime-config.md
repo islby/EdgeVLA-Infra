@@ -35,3 +35,17 @@ python -m edgevla_client.main --config "$PWD/config/runtime.yaml"
 服务加载 checkpoint 后，按 `policy.warmup_count` 预热，再绑定 ZMQ 端口。
 预热使用配置的相机尺寸和设备，不计入 CSV。每次正式回复的
 `ActionChunk.action_step_ns` 由 `timing.action_hz` 派生。
+
+## READY 握手
+
+两台机器同步代码与 YAML 后，重新构建并加载 Ubuntu 工作区。启动顺序任意。控制通道为
+`transport.spark.ready_port`（5554，REQ/REP），数据通道为 `port`（5555，DEALER/ROUTER）。
+默认启动预热 1 次，可按模型和实验调整。模型加载、预热、数据 socket 绑定全部完成后，
+Spark 才响应 Hello。Ubuntu 每 500 ms 探测一次，校验 Ready 中的 session、policy、backend
+和动作周期，成功后打印 `READY session=...`。两端日志中的 session 应一致。
+
+桥接等待时持续消费并丢弃 LIBERO 观测。连续 2 秒没有有效回复会关闭转发。
+新 Spark 进程产生新的 session，桥接切换时清理待匹配的 RTT 和积压观测。
+数据通道的两帧依次是 session 和原始 Protobuf payload，两个方向相同；
+旧客户端和只监听 5555 的模拟服务需要升级。READY 控制的是桥接转发，
+LIBERO 自身的仿真步数和 episode 计时仍从模拟器启动时开始。

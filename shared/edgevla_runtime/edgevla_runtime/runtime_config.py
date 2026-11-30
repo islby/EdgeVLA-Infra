@@ -19,7 +19,7 @@ SCHEMA = {
     'experiment': {'name': str},
     'timing': {'action_hz': (float, 0.001, 1e9)},
     'transport': {
-        'spark': {'host': str, 'bind_host': str, 'port': (int, 1, 65535)},
+        'spark': {'host': str, 'bind_host': str, 'port': (int, 1, 65535), 'ready_port': (int, 1, 65535)},
         'ipc': {'actions': str, 'observations': str},
     },
     'policy': {'name': str, 'backend': str, 'device': str, 'checkpoint': str,
@@ -97,6 +97,9 @@ class RuntimeConfig:
         ipc = self.data['transport']['ipc']
         return {
             'server_ip': self.spark_connect_endpoint,
+            'ready_endpoint': "tcp://{host}:{ready_port}".format(**self.data['transport']['spark']),
+            'policy_name': self.data['policy']['name'],
+            'backend_name': self.data['policy']['backend'],
             'action_step_ns': self.action_step_ns,
             'libero_action_endpoint': ipc['actions'],
             'libero_observation_endpoint': ipc['observations'],
@@ -114,6 +117,9 @@ def load_runtime_config(path):
     with source.open() as stream:
         data = yaml.safe_load(stream)
     _validate(data, SCHEMA)
+    spark = data['transport']['spark']
+    if spark['ready_port'] == spark['port']:
+        raise ValueError('Spark readiness and policy ports must be distinct')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', data['experiment']['name']):
         raise ValueError('experiment.name: use a simple directory name')
     if data['policy']['name'] != 'act' or data['policy']['backend'] != 'pytorch':

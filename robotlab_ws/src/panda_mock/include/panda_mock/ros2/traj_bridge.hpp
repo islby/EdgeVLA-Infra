@@ -37,6 +37,7 @@ private:
     std::jthread net_thread_;
     std::unique_ptr<ZMQClient> zmq_client_;
     std::string server_ip;
+    std::string ready_endpoint_, policy_name_, backend_name_;
     std::string action_endpoint_;
     std::string observation_endpoint_;
     std::string metrics_path_;

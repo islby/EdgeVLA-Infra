@@ -1,10 +1,13 @@
 #include "panda_mock/transport/zmq_client.hpp"
 #include <iostream>
+#include <array>
+#include "control.pb.h"
 
 namespace panda_mock{
-    ZMQClient::ZMQClient(const std::string& spark_ip):
+    ZMQClient::ZMQClient(const std::string& spark_ip, const std::string& ready_addr):
     context_(1),
       spark_dealer_(context_, zmq::socket_type::dealer),
+      ready_req_(context_, zmq::socket_type::req),
       libero_pub_(context_, zmq::socket_type::pub),
       libero_sub_(context_, zmq::socket_type::sub) {
     
@@ -14,7 +17,13 @@ namespace panda_mock{
     libero_sub_.set(zmq::sockopt::linger, 0);
     // 初始化 Spark 连接
    
+    spark_dealer_.set(zmq::sockopt::immediate, 1);
     spark_dealer_.connect(spark_ip);
+    ready_req_.set(zmq::sockopt::linger, 0);
+    ready_req_.set(zmq::sockopt::immediate, 1);
+    ready_req_.set(zmq::sockopt::req_relaxed, 1);
+    ready_req_.set(zmq::sockopt::req_correlate, 1);
+    ready_req_.connect(ready_addr);
     spark_dealer_.set(zmq::sockopt::rcvtimeo, 1000); // 1秒超时
     }
 
@@ -22,21 +31,32 @@ namespace panda_mock{
         close();
     }
 
-    bool ZMQClient::connect_spark() {
-    // 状态检查或者重连逻辑
-    return true; 
+    void ZMQClient::probe_ready() {
+        edgevla::v1::Hello hello;
+        hello.set_client_name("traj_bridge");
+        hello.set_protocol_version(1);
+        const auto request = hello.SerializeAsString();
+        (void)ready_req_.send(zmq::buffer(request), zmq::send_flags::dontwait);
     }
 
-    bool ZMQClient::send_to_spark(const std::string& payload) {
+    bool ZMQClient::receive_ready(std::string& reply) {
+        // A REQ socket cannot recv before a successful send, or after its reply.
+        if (!(ready_req_.get(zmq::sockopt::events) & ZMQ_POLLIN)) return false;
+        zmq::message_t msg;
+        if (!ready_req_.recv(msg, zmq::recv_flags::dontwait)) return false;
+        reply = msg.to_string();
+        return true;
+    }
+
+    bool ZMQClient::send_to_spark(const std::string& session, const std::string& payload) {
          // 1. 保护 socket 线程安全
         std::lock_guard<std::mutex> lock(send_mtx_);
         
         try {
             // 2. 使用 zmq::buffer 避免手动 memcpy（提升性能）
             // dontwait: 如果缓冲区满了，立刻返回失败，绝对不卡住网络线程
-            auto res = spark_dealer_.send(zmq::buffer(payload.data(), payload.size()), 
-                                        zmq::send_flags::dontwait);
-            
+            std::array<zmq::const_buffer, 2> frames{zmq::buffer(session), zmq::buffer(payload)};
+            auto res = zmq::send_multipart(spark_dealer_, frames, zmq::send_flags::dontwait);
             // 3. 检查是否发送成功
             if (!res.has_value()) {
                 // 没发出去（缓冲区满），返回 false 让上层处理
@@ -51,12 +71,13 @@ namespace panda_mock{
         }
     }
 
-    bool ZMQClient::recv_chunk_from_spark(std::string& reply_payload, int timeout_ms) {
+    bool ZMQClient::recv_chunk_from_spark(std::string& session, std::string& reply_payload, int timeout_ms) {
         spark_dealer_.set(zmq::sockopt::rcvtimeo, timeout_ms);
         std::vector<zmq::message_t> recv_msgs;
         zmq::recv_result_t res = zmq::recv_multipart(spark_dealer_, std::back_inserter(recv_msgs));
         
-        if (res) {
+        if (res && recv_msgs.size() == 2) {
+            session = recv_msgs.front().to_string();
             reply_payload = std::string(static_cast<char*>(recv_msgs.back().data()), recv_msgs.back().size());
             return true;
         }
@@ -94,6 +115,7 @@ namespace panda_mock{
     }
 
     void ZMQClient::close() {
+        ready_req_.close();
         spark_dealer_.close();
         libero_pub_.close();
         libero_sub_.close();
