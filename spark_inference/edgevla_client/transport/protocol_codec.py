@@ -2,7 +2,7 @@ import cv2
 import torch
 import time
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Dict, Optional
 import numpy as np
 import edgevla_client.transport.common_pb2 as common_pb2
 import edgevla_client.transport.observation_pb2 as observation_pb2
@@ -13,7 +13,7 @@ class DecodedObservation:
     observation_id: int
     timestamp_ns: int
     task_instruction: str
-    images: List[np.ndarray]    # 解码后的图像 (H, W, 3) RGB格式
+    images: Dict[str, np.ndarray]    # 解码后的图像 (H, W, 3) RGB格式
     robot_state: np.ndarray     # 形状 (8,)
 
 class ProtocolCodec:
@@ -36,18 +36,22 @@ class ProtocolCodec:
         instruction = proto_obs.task_instruction
 
         # 2. 解析图像 (JPEG bytes -> Numpy Array)
-        decoded_images = []
+        decoded_images = {}
         for img_frame in proto_obs.images:
-            if not img_frame.data:
-                print("⚠️ 警告: 收到空的图像数据")
-                continue
-            
+            name = img_frame.camera_name
+            if name not in ("camera_main", "camera_wrist") or name in decoded_images or not img_frame.data:
+                print(f"Observation {obs_id}: invalid or duplicate camera {name!r}")
+                return None
             np_arr = np.frombuffer(img_frame.data, np.uint8)
             img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR) 
             if img is not None:
                 # cv2 默认是 BGR，VLA 模型通常需要 RGB
                 img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB) 
-                decoded_images.append(img_rgb)
+                decoded_images[name] = img_rgb
+
+        if set(decoded_images) != {"camera_main", "camera_wrist"}:
+            print(f"Observation {obs_id}: missing or undecodable camera, got {list(decoded_images)}")
+            return None
 
         # 3. 解析关节状态
         robot_state = np.array(proto_obs.robot_state, dtype=np.float32)
@@ -102,17 +106,13 @@ class ProtocolCodec:
     
     @staticmethod
     def prepare_for_model(obs, device="cuda"):
-        # 此时 obs.images 里面应该有两张图
-        # 我们在 decode_observation 里已经按顺序把它们变成 numpy 数组了
-        # obs.images[0] 是主视角，obs.images[1] 是手腕视角
-        
         # 1. 处理主视角
-        img1 = obs.images[0].astype(np.float32) / 255.0
+        img1 = obs.images["camera_main"].astype(np.float32) / 255.0
         img1 = np.transpose(img1, (2, 0, 1))
         img1_tensor = torch.from_numpy(img1).unsqueeze(0).to(device)
 
         # 2. 处理手腕视角
-        img2 = obs.images[1].astype(np.float32) / 255.0
+        img2 = obs.images["camera_wrist"].astype(np.float32) / 255.0
         img2 = np.transpose(img2, (2, 0, 1))
         img2_tensor = torch.from_numpy(img2).unsqueeze(0).to(device)
 

@@ -7,8 +7,7 @@ from edgevla_client.policies.act_policy import ACTPolicyWrapper
 from edgevla_client.transport.protocol_codec import DecodedObservation, ProtocolCodec
 from edgevla_client.config.runtime_config import read_spark_config
 
-def main():
-    cfg = read_spark_config()
+def run_server(cfg, on_observation=None):
     settings = cfg.data["policy"]
     device = settings["device"]
     use_cuda = torch.device(device).type == "cuda"
@@ -26,7 +25,7 @@ def main():
         shape = (camera["height"], camera["width"], 3)
         sample = DecodedObservation(
             observation_id=0, timestamp_ns=0, task_instruction="",
-            images=[np.zeros(shape, dtype=np.uint8) for _ in range(2)],
+            images={name: np.zeros(shape, dtype=np.uint8) for name in ("camera_main", "camera_wrist")},
             robot_state=np.zeros(8, dtype=np.float32),
         )
         for _ in range(settings["warmup_count"]):
@@ -126,6 +125,10 @@ def main():
                 print(f"\n❌ 推理发生异常: {e}")
                 continue
 
+            # Capture only observations that produced a reply, outside inference timing.
+            if on_observation is not None and on_observation(payload):
+                break
+
     except KeyboardInterrupt:
         print("\n收到中断信号 (Ctrl+C)...")
     finally:
@@ -140,6 +143,10 @@ def main():
             
         server.stop()
         print("Server 已关闭。")
+
+def main():
+    run_server(read_spark_config())
+
 
 if __name__ == "__main__":
     main()

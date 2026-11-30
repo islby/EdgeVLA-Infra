@@ -100,3 +100,38 @@ PY
 | `runs/delay_50ms_r1/libero.csv` | Ubuntu | 各 episode 的步数、成功标志和墙钟耗时 |
 
 重复实验时把实验名和文件名改为 `r2` 等新编号。复用同一输出目录会使 Spark 覆盖原 CSV，而 Ubuntu 两个进程会追加记录。更多协议细节见[运行配置与 READY 握手](docs/runtime-config.md)。
+
+### Task 2：固定观测与 ACT benchmark
+
+在 Spark 已有的 ACT/LeRobot 推理环境中，从仓库根目录运行。随仓库的
+`spark_inference/tests/data/libero_goal_task0_reset.pb` 来自 Ubuntu 的真实
+LIBERO Goal Task 0 reset 帧（两路 256×256 相机、8 维状态，指令来自任务元数据），
+由项目的 JPEG/Protobuf serializer 写出。它是本机仿真样本，未经 ZMQ 传输。
+所有输出目录都使用新路径；重新运行时换一个实验编号。
+
+**先验收一帧**。第一条命令保存版本化 NPZ、回读并校验 raw 与 RGB/state/指令/ID，
+并交换 wire 图像顺序核对模型输入。第二条用实际 checkpoint 检查
+`(model.config.chunk_size, 7)` 及有限值；单次结果只用于验证运行路径。
+
+```bash
+python -m edgevla_client.scripts.capture_observations --raw spark_inference/tests/data/libero_goal_task0_reset.pb --output runs/task2/one_r1
+python -m edgevla_client.scripts.benchmark_policy --config config/runtime.yaml --samples runs/task2/one_r1 --output runs/task2/gate_r1 --warmup 0 --iterations 1
+```
+
+**三项通过后**，用下列命令代替本轮普通的 Spark 服务入口。Ubuntu 照常启动 ROS 桥接，
+等 READY 后跑 LIBERO，配置为单个 episode。等 Ubuntu 报告这个 episode 结束后在
+Spark 按 Ctrl+C，采集器会从实际回复过的观测中按序号等距取 20 帧（含首尾）。
+这是按 episode 时间进度覆盖早、中、晚阶段，任务成败需从 LIBERO 日志核对。
+不要提前停止采集，否则所选帧只覆盖截至停止时的轨迹。采集会写临时数据，
+该轮服务时延不作为正式 benchmark。
+
+```bash
+python -m edgevla_client.scripts.capture_observations --config config/runtime.yaml --count 20 --output runs/task2/samples20_r1
+python -m edgevla_client.scripts.benchmark_policy --config config/runtime.yaml --samples runs/task2/samples20_r1 --warmup 100 --iterations 1000 --output runs/task2/benchmark_r1
+```
+
+正式计时在内存中循环回放样本。CSV 每行分别给出 raw 解码、从 RGB 到 CPU 动作的
+管线耗时和同一轮的总耗时；CUDA Event 的 stream elapsed 包含事件之间的空闲时间。
+模型加载、单帧验收、预热和文件读写均在计时之外。查看输出目录的
+`iterations.csv` 和 `manifest.json`，后者记录模型版本、样本摘要和各项 P50/P95/P99。
+后续重复对照可传 `--revision <第一次 manifest 中的 HF commit>` 固定远程模型版本。
