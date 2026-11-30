@@ -5,7 +5,7 @@ import torch  # 必须导入 torch 用于同步
 from edgevla_client.transport.ZmqPolicyServer import ZmqPolicyServer
 from edgevla_client.policies.act_policy import ACTPolicyWrapper
 from edgevla_client.transport.protocol_codec import DecodedObservation, ProtocolCodec
-from edgevla_client.runtime.runtime_config import read_spark_config
+from edgevla_client.config.runtime_config import read_spark_config
 
 def main():
     cfg = read_spark_config()
