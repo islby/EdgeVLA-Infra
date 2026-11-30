@@ -42,6 +42,7 @@ class ACTPolicyWrapper(BasePolicy):
     def predict_action_chunk(self, observation) -> np.ndarray:
         model_inputs = {}
         for k, v in observation.items():
+            #把遇到的 NumPy 数组转成 float32 的 PyTorch 张量，并在特定形状下补上 batch 维
             if isinstance(v, np.ndarray):
                 tensor = torch.from_numpy(v).float() # 先留在 CPU
                 
