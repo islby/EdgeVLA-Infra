@@ -1,0 +1,21 @@
+loading: /home/seu_spark/.cache/huggingface/hub/models--AmberHyunKIM--act_libero_goal_task0/snapshots/4db937e8de09123dd9b5707ab7704710000b5f25
+Loading weights from local directory
+✅ 加载官方 Preprocessor 和 Postprocessor...
+✅ 官方 Processor 加载成功！
+
+checkpoint=AmberHyunKIM/act_libero_goal_task0
+revision=4db937e8de09123dd9b5707ab7704710000b5f25, device=cuda
+
+单帧 frame_000000.npz: raw_max_abs=0, final_max_abs=0
+.
+20 帧: worst_raw_max_abs=0, worst_final_max_abs=0
+.
+A=frame_000000.npz, B=frame_000147.npz, A重复输出 max_abs=0
+.
+=============================== warnings summary ===============================
+../act_env/lib/python3.12/site-packages/google/protobuf/internal/well_known_types.py:91
+  /home/seu_spark/Desktop/lby/spark/act_env/lib/python3.12/site-packages/google/protobuf/internal/well_known_types.py:91: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    _EPOCH_DATETIME_NAIVE = datetime.datetime.utcfromtimestamp(0)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 3.99s
