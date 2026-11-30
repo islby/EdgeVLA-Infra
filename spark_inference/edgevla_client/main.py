@@ -1,22 +1,40 @@
 import time
-import os
+import numpy as np
 import csv
 import torch  # 必须导入 torch 用于同步
 from edgevla_client.transport.ZmqPolicyServer import ZmqPolicyServer
 from edgevla_client.policies.act_policy import ACTPolicyWrapper
-from edgevla_client.transport.protocol_codec import ProtocolCodec
+from edgevla_client.transport.protocol_codec import DecodedObservation, ProtocolCodec
+from edgevla_client.runtime.runtime_config import read_spark_config
 
 def main():
-    # ========================================================
-    # 【1】初始化实验参数与 CSV 缓冲区
-    # ========================================================
-    # 通过环境变量读取延迟注入参数，默认 0
-    inject_delay_ms = float(os.environ.get("INJECT_DELAY_MS", 0.0))
-    csv_filename = f"metrics_spark_delay_{int(inject_delay_ms)}.csv"
-    
-    # 内存缓冲区
+    cfg = read_spark_config()
+    settings = cfg.data["policy"]
+    device = settings["device"]
+    use_cuda = torch.device(device).type == "cuda"
+    network = cfg.data["transport"]["spark"]
+    inject_delay_ms = cfg.data["spark"]["inject_delay_ms"]
+    flush_rows = cfg.data["metrics"]["spark_flush_rows"]
+    csv_filename = cfg.metrics_path("spark")
     metrics_buffer = []
-    BUFFER_SIZE = 50  # 攒够 50 条再写入磁盘，极大减少 I/O 阻塞
+
+    policy = ACTPolicyWrapper(settings["checkpoint"], device=device)
+    policy.load()
+    codec = ProtocolCodec()
+    if settings["warmup_count"]:
+        camera = cfg.data["libero"]["camera"]
+        shape = (camera["height"], camera["width"], 3)
+        sample = DecodedObservation(
+            observation_id=0, timestamp_ns=0, task_instruction="",
+            images=[np.zeros(shape, dtype=np.uint8) for _ in range(2)],
+            robot_state=np.zeros(8, dtype=np.float32),
+        )
+        for _ in range(settings["warmup_count"]):
+            inputs = codec.prepare_for_model(sample, device=device)
+            policy.predict_action_chunk(inputs)
+        if use_cuda:
+            torch.cuda.synchronize(device)
+        policy.reset()
 
     # 初始化 CSV 表头
     with open(csv_filename, mode='w', newline='') as f:
@@ -28,14 +46,7 @@ def main():
 
     print(f"实验配置: 注入延迟 = {inject_delay_ms} ms | 数据将保存至: {csv_filename}")
 
-    # 2. 初始化组件
-    server = ZmqPolicyServer(port=5555)
-    policy = ACTPolicyWrapper("AmberHyunKIM/act_libero_goal_task0")
-    codec = ProtocolCodec()
-    
-    print("正在加载 ACT 模型...")
-    policy.load()
-    print("模型加载完成，启动 ZMQ 服务...")
+    server = ZmqPolicyServer(bind_ip=network["bind_host"], port=network["port"])
     server.start()
 
     try:
@@ -57,12 +68,12 @@ def main():
                 # 开始计时 (纯粹测模型推理)
                 t_start = time.perf_counter()
                 
-                model_inputs = codec.prepare_for_model(obs)
+                model_inputs = codec.prepare_for_model(obs, device=device)
                 actions = policy.predict_action_chunk(model_inputs)
                 
                 # 强制等待 GPU 计算完成，否则测出来的只是 CPU 下发的耗时
-                if torch.cuda.is_available():
-                    torch.cuda.synchronize()
+                if use_cuda:
+                    torch.cuda.synchronize(device)
                     
                 t_infer_end = time.perf_counter()
                 policy_pipeline_ms = (t_infer_end - t_start) * 1000.0
@@ -85,7 +96,7 @@ def main():
                 ])
                 
                 # 缓冲区满了，批量落盘
-                if len(metrics_buffer) >= BUFFER_SIZE:
+                if len(metrics_buffer) >= flush_rows:
                     with open(csv_filename, mode='a', newline='') as f:
                         writer = csv.writer(f)
                         writer.writerows(metrics_buffer)
@@ -97,7 +108,9 @@ def main():
                 reply_bytes = codec.encode_action_chunk(
                     observation_id=obs.observation_id,
                     actions=actions,
-                    inference_ms=simulated_total_ms # 把总耗时传给 C++
+                    inference_ms=simulated_total_ms,
+                    policy_name=settings["name"].upper(),
+                    action_step_ns=cfg.action_step_ns,
                 )
                 server.send_action(client_id, reply_bytes)
                 

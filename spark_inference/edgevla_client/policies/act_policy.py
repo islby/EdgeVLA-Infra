@@ -37,6 +37,7 @@ class ACTPolicyWrapper(BasePolicy):
             
         except Exception as e:
             print(f"loading model/processor failed: {e}")
+            raise
 
     def predict_action_chunk(self, observation) -> np.ndarray:
         model_inputs = {}

@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "edgevla-client"
 version = "0.1.0"
 dependencies = [
+    "edgevla-runtime>=0.1.0",
     "numpy",
     "pyzmq",
     "torch",

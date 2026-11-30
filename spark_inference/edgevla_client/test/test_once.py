@@ -39,7 +39,8 @@ def main():
         # 4. 打包成 ActionChunk 发回去
         reply_bytes = codec.encode_action_chunk(
             observation_id=obs.observation_id,
-            actions=actions
+            actions=actions,
+            action_step_ns=100_000_000,  # 10 Hz fixture
         )
         socket.send_multipart([client_id, b"", reply_bytes])
         print("📤 已发送唯一的一个 ActionChunk 给 C++ (即将退出)")

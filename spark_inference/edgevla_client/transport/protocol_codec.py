@@ -65,7 +65,9 @@ class ProtocolCodec:
         observation_id: int,
         actions: np.ndarray,          # 形状必须是 (horizon, action_dim)
         policy_name: str = "ACT",
-        inference_ms: float = 0.0
+        inference_ms: float = 0.0,
+        *,
+        action_step_ns: int,
     ) -> bytes:
         """将模型预测出的动作数组打包为 Protobuf 字节流"""
         ProtocolCodec._chunk_seq += 1 # 保证每次递增
@@ -87,7 +89,7 @@ class ProtocolCodec:
         horizon, action_dim = actions.shape
         chunk.horizon = horizon
         chunk.action_dim = action_dim
-        chunk.action_step_ns = 100_000_000 # 10Hz 对应的 100ms
+        chunk.action_step_ns = action_step_ns
         chunk.inference_duration_ns = int(inference_ms * 1_000_000)
         
         # 4. 枚举赋值
