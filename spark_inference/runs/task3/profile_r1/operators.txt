@@ -1,0 +1,64 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                            act_forward        24.77%      29.601ms        71.80%      85.796ms       8.580ms       0.000us         0.00%      43.285ms       4.328ms            10  
+                                       cudaLaunchKernel        16.71%      19.966ms        16.71%      19.966ms       2.911us       0.000us         0.00%       0.000us       0.000us          6860  
+                                        cudaMemcpyAsync        16.54%      19.766ms        16.54%      19.766ms     395.324us       0.000us         0.00%       0.000us       0.000us            50  
+                                  cudaStreamSynchronize         3.86%       4.617ms         3.86%       4.617ms      92.341us       0.000us         0.00%       0.000us       0.000us            50  
+                                aten::cudnn_convolution         3.74%       4.474ms         7.84%       9.372ms      22.315us      18.837ms        38.47%      18.837ms      44.851us           420  
+                                      prepare_for_model         3.48%       4.162ms        20.28%      24.234ms       2.423ms       0.000us         0.00%       5.426ms     542.603us            10  
+                                              aten::mul         2.99%       3.575ms         6.11%       7.304ms       5.491us       2.277ms         4.65%       2.277ms       1.712us          1330  
+                                              aten::add         2.80%       3.350ms         5.54%       6.623ms       6.190us       2.005ms         4.09%       2.005ms       1.874us          1070  
+                                            aten::addmm         2.34%       2.801ms         4.96%       5.923ms      16.008us      15.017ms        30.67%      15.017ms      40.586us           370  
+                                              aten::bmm         1.28%       1.534ms         1.59%       1.901ms      15.839us     981.723us         2.00%     981.723us       8.181us           120  
+                                              aten::sub         0.99%       1.181ms         1.97%       2.360ms       5.487us     636.252us         1.30%     636.252us       1.480us           430  
+                                           aten::unbind         0.95%       1.141ms         2.10%       2.512ms      50.245us       0.000us         0.00%       0.000us       0.000us            50  
+                                           aten::select         0.93%       1.115ms         1.22%       1.459ms       0.559us       0.000us         0.00%       0.000us       0.000us          2610  
+                                             aten::view         0.92%       1.104ms         0.92%       1.104ms       0.391us       0.000us         0.00%       0.000us       0.000us          2820  
+                                            aten::rsqrt         0.84%       1.005ms         1.80%       2.153ms       5.382us     424.800us         0.87%     424.800us       1.062us           400  
+                                Activity Buffer Request         0.83%     993.707us         0.83%     993.707us     993.707us       0.000us         0.00%       0.000us       0.000us             1  
+                                        cudaMemsetAsync         0.81%     966.957us         0.81%     966.957us       2.358us       0.000us         0.00%       0.000us       0.000us           410  
+                                           aten::arange         0.76%     908.666us         1.78%       2.132ms      53.294us      14.784us         0.03%      29.568us       0.739us            40  
+                                           preprocessor         0.75%     901.290us         1.61%       1.926ms     192.583us       0.000us         0.00%     233.694us      23.369us            10  
+                                            aten::copy_         0.71%     844.459us        22.19%      26.516ms     189.400us       5.612ms        11.46%       5.612ms      40.083us           140  
+                                            aten::empty         0.67%     806.586us         0.67%     806.586us       1.551us       0.000us         0.00%       0.000us       0.000us           520  
+                                          aten::reshape         0.67%     795.769us         1.80%       2.156ms       1.254us       0.000us         0.00%      82.528us       0.048us          1720  
+                                              aten::pow         0.60%     711.484us         1.05%       1.258ms      31.458us      45.568us         0.09%     107.904us       2.698us            40  
+                                              aten::cat         0.55%     660.875us         1.04%       1.237ms      15.467us     473.952us         0.97%     473.952us       5.924us            80  
+                                       aten::as_strided         0.55%     654.718us         0.55%     654.718us       0.157us       0.000us         0.00%       0.000us       0.000us          4160  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 119.502ms
+Self CUDA time total: 48.965ms
+
+
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                            act_forward         0.00%       0.000us         0.00%       0.000us       0.000us      85.858ms       175.35%      85.858ms       8.586ms            10  
+                                aten::cudnn_convolution         3.74%       4.474ms         7.84%       9.372ms      22.315us      18.837ms        38.47%      18.837ms      44.851us           420  
+                                      prepare_for_model         0.00%       0.000us         0.00%       0.000us       0.000us      17.159ms        35.04%      17.159ms       1.716ms            10  
+                                            aten::addmm         2.34%       2.801ms         4.96%       5.923ms      16.008us      15.017ms        30.67%      15.017ms      40.586us           370  
+void cudnn::engines_precompiled::nchwToNhwcKernel<fl...         0.00%       0.000us         0.00%       0.000us       0.000us       8.655ms        17.67%       8.655ms      12.020us           720  
+                                            aten::copy_         0.71%     844.459us        22.19%      26.516ms     189.400us       5.612ms        11.46%       5.612ms      40.083us           140  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       5.431ms        11.09%       5.431ms     135.764us            40  
+void sgemm_largek_lds64<true, false, 5, 5, 4, 4, 4, ...         0.00%       0.000us         0.00%       0.000us       0.000us       4.987ms        10.19%       4.987ms      19.949us           250  
+void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8...         0.00%       0.000us         0.00%       0.000us       0.000us       4.731ms         9.66%       4.731ms      94.623us            50  
+void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_...         0.00%       0.000us         0.00%       0.000us       0.000us       4.454ms         9.10%       4.454ms      89.083us            50  
+sm80_xmma_fprop_implicit_gemm_indexed_tf32f32_tf32f3...         0.00%       0.000us         0.00%       0.000us       0.000us       4.011ms         8.19%       4.011ms      66.855us            60  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_s168...         0.00%       0.000us         0.00%       0.000us       0.000us       3.746ms         7.65%       3.746ms      13.378us           280  
+                                              aten::mul         2.99%       3.575ms         6.11%       7.304ms       5.491us       2.277ms         4.65%       2.277ms       1.712us          1330  
+                                              aten::add         2.80%       3.350ms         5.54%       6.623ms       6.190us       2.005ms         4.09%       2.005ms       1.874us          1070  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.290ms         2.63%       1.290ms       2.932us           440  
+void cudnn::engines_precompiled::nhwcToNchwKernel<fl...         0.00%       0.000us         0.00%       0.000us       0.000us       1.206ms         2.46%       1.206ms       3.350us           360  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.177ms         2.40%       1.177ms       2.942us           400  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.074ms         2.19%       1.074ms       1.431us           750  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     983.547us         2.01%     983.547us       1.229us           800  
+                                              aten::bmm         1.28%       1.534ms         1.59%       1.901ms      15.839us     981.723us         2.00%     981.723us       8.181us           120  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     913.210us         1.87%     913.210us       2.342us           390  
+                                           preprocessor         0.00%       0.000us         0.00%       0.000us       0.000us     816.670us         1.67%     816.670us      81.667us            10  
+                                       aten::clamp_min_         0.50%     597.341us         1.34%       1.597ms       4.698us     723.868us         1.48%     723.868us       2.129us           340  
+                                              aten::sub         0.99%       1.181ms         1.97%       2.360ms       5.487us     636.252us         1.30%     636.252us       1.480us           430  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     576.061us         1.18%     576.061us       1.280us           450  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 119.502ms
+Self CUDA time total: 48.965ms
