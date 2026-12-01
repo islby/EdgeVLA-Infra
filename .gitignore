@@ -42,7 +42,7 @@ dist/
 *.pth
 *.safetensors
 *.mp4
-
+*.onnx.data
 # ---- 第三方库 (Third-party repos) ----
 LIBERO/
 leboro_ws/LIBERO/

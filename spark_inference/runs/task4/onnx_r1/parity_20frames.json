@@ -1,0 +1,156 @@
+{
+  "model": "act_task0.onnx",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "NVIDIA_TF32_OVERRIDE": "0",
+  "atol": 0.0001,
+  "rtol": 0.0001,
+  "frames": 20,
+  "passed_frames": 20,
+  "failed_frames": [],
+  "worst_sample_by_max_abs": "frame_000131.npz",
+  "worst_max_abs": 1.2695789337158203e-05,
+  "samples": [
+    {
+      "sample": "frame_000000.npz",
+      "max_abs": 4.082918167114258e-06,
+      "mean_abs": 9.39747052533286e-07,
+      "relative_l2": 1.9340756740477624e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000007.npz",
+      "max_abs": 4.887580871582031e-06,
+      "mean_abs": 1.0210448609931128e-06,
+      "relative_l2": 1.0541362311909196e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000015.npz",
+      "max_abs": 6.9141387939453125e-06,
+      "mean_abs": 9.475355701787131e-07,
+      "relative_l2": 1.0206837675818597e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000023.npz",
+      "max_abs": 1.150369644165039e-05,
+      "mean_abs": 1.3425606968147413e-06,
+      "relative_l2": 1.631530202247737e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000030.npz",
+      "max_abs": 5.066394805908203e-06,
+      "mean_abs": 9.09963356597083e-07,
+      "relative_l2": 1.0216116143133972e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000038.npz",
+      "max_abs": 5.125999450683594e-06,
+      "mean_abs": 7.935506956917899e-07,
+      "relative_l2": 1.0078113761156135e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000046.npz",
+      "max_abs": 1.0013580322265625e-05,
+      "mean_abs": 1.0398815252951213e-06,
+      "relative_l2": 1.6662309591059924e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000054.npz",
+      "max_abs": 6.67572021484375e-06,
+      "mean_abs": 7.695179166538375e-07,
+      "relative_l2": 1.2808751403524857e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000061.npz",
+      "max_abs": 6.318092346191406e-06,
+      "mean_abs": 8.532211982778141e-07,
+      "relative_l2": 1.5052971453893441e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000069.npz",
+      "max_abs": 5.0067901611328125e-06,
+      "mean_abs": 7.163467151778085e-07,
+      "relative_l2": 1.1360755062750575e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000077.npz",
+      "max_abs": 4.76837158203125e-06,
+      "mean_abs": 6.92760305745261e-07,
+      "relative_l2": 1.0219791304424907e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000085.npz",
+      "max_abs": 6.198883056640625e-06,
+      "mean_abs": 8.880746151719775e-07,
+      "relative_l2": 1.3226097421393429e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000092.npz",
+      "max_abs": 6.4373016357421875e-06,
+      "mean_abs": 1.070913193481309e-06,
+      "relative_l2": 1.5304962782350492e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000100.npz",
+      "max_abs": 1.1086463928222656e-05,
+      "mean_abs": 1.1249658252511705e-06,
+      "relative_l2": 1.8592862642296277e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000108.npz",
+      "max_abs": 6.303191184997559e-06,
+      "mean_abs": 8.741606559072222e-07,
+      "relative_l2": 1.3764586033208865e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000116.npz",
+      "max_abs": 7.152557373046875e-06,
+      "mean_abs": 8.970073291233608e-07,
+      "relative_l2": 1.2682751965522826e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000123.npz",
+      "max_abs": 4.231929779052734e-06,
+      "mean_abs": 7.41529677595411e-07,
+      "relative_l2": 9.74753433954001e-07,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000131.npz",
+      "max_abs": 1.2695789337158203e-05,
+      "mean_abs": 1.52206580553736e-06,
+      "relative_l2": 2.5101246088578125e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000139.npz",
+      "max_abs": 3.814697265625e-06,
+      "mean_abs": 6.746287856783186e-07,
+      "relative_l2": 1.0747602074970025e-06,
+      "mismatched": 0
+    },
+    {
+      "sample": "frame_000147.npz",
+      "max_abs": 7.62939453125e-06,
+      "mean_abs": 1.0228130434240613e-06,
+      "relative_l2": 1.7656643383883848e-06,
+      "mismatched": 0
+    }
+  ]
+}
