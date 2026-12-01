@@ -1,0 +1,25 @@
+{
+  "engine": "act_task0_fp16_tf32off.plan",
+  "tensorrt": "11.5.0.63",
+  "NVIDIA_TF32_OVERRIDE": "0",
+  "frames": 1,
+  "comparison_atol": 0.0001,
+  "comparison_rtol": 0.0001,
+  "total_components": 700,
+  "total_outside_fp32_tolerance": 700,
+  "worst_sample": "frame_000000.npz",
+  "worst_max_abs": 0.8739208355545998,
+  "samples": [
+    {
+      "sample": "frame_000000.npz",
+      "max_abs": 0.8739208355545998,
+      "mean_abs": 0.21100560579981123,
+      "relative_l2": 0.4467293483433224,
+      "outside_fp32_tolerance": 700,
+      "worst_step": 13,
+      "worst_action_dim": 1,
+      "torch_at_worst": 0.07090338319540024,
+      "trt_at_worst": 0.94482421875
+    }
+  ]
+}

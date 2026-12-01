@@ -1,0 +1,60 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 543.43it/s]
+[12/01/2026-21:28:15] [TRT] [W] Environment variable NVIDIA_TF32_OVERRIDE=0 but was not 0 when engine was built with BuilderFlag::kTF32 set. Engine may show unexpected performance/precision behavior.
+[12/01/2026-21:28:15] [TRT] [E] ICudaEngine::createExecutionContext: Error Code 1: Myelin ([header.cpp:92: operator()] Inconsistent setting of NVIDIA_TF32_OVERRIDE env var at build -1 and at execution 0 In RAIIMyelinGraph at /_src/runtime/myelin/raiiMyelinGraph.h:37)
+loading: /home/seu_spark/.cache/huggingface/hub/models--AmberHyunKIM--act_libero_goal_task0/snapshots/4db937e8de09123dd9b5707ab7704710000b5f25
+Loading weights from local directory
+✅ 加载官方 Preprocessor 和 Postprocessor...
+✅ 官方 Processor 加载成功！
+
+checkpoint=AmberHyunKIM/act_libero_goal_task0
+revision=4db937e8de09123dd9b5707ab7704710000b5f25, device=cuda
+F
+=================================== FAILURES ===================================
+_____________________________ test_trt_raw_actions _____________________________
+
+runtime = (<edgevla_client.policies.act_policy.ACTPolicyWrapper object at 0xe869be7637a0>, ACTExportWrapper(
+  (act_model): ACTP...mbed): Embedding(100, 512)
+      (action_head): Linear(in_features=512, out_features=7, bias=True)
+    )
+  )
+), 'cuda')
+sample_paths = [PosixPath('/home/seu_spark/Desktop/lby/spark/spark_inference/runs/task2/samples20_r1/frame_000000.npz'), PosixPath('/...30.npz'), PosixPath('/home/seu_spark/Desktop/lby/spark/spark_inference/runs/task2/samples20_r1/frame_000038.npz'), ...]
+
+    @torch.no_grad()
+    def test_trt_raw_actions(runtime, sample_paths):
+        assert os.environ.get("NVIDIA_TF32_OVERRIDE") == "0", (
+            "请用 NVIDIA_TF32_OVERRIDE=0 启动，与 Task 4 的 PyTorch 参考路径一致"
+        )
+        count = int(os.environ.get("ACT_SAMPLE_COUNT", "1"))
+        assert count in (1, 20)
+        assert len(sample_paths) == 20
+    
+        policy, wrapper, device = runtime
+        torch.cuda.set_device(torch.device(device).index or 0)
+    
+        # 每次测试只加载一次 engine，20 帧共用同一个 execution context。
+        logger = trt.Logger(trt.Logger.WARNING)
+        trt_runtime = trt.Runtime(logger)
+        engine = trt_runtime.deserialize_cuda_engine(PLAN.read_bytes())
+        assert engine is not None, f"无法加载 {PLAN}"
+    
+        names = {engine.get_tensor_name(i) for i in range(engine.num_io_tensors)}
+        assert names == set(SHAPES), names
+    
+        for name, shape in SHAPES.items():
+            expected_mode = (
+                trt.TensorIOMode.OUTPUT if name == "actions" else trt.TensorIOMode.INPUT
+            )
+            assert engine.get_tensor_mode(name) == expected_mode, name
+            assert tuple(engine.get_tensor_shape(name)) == shape, name
+            assert engine.get_tensor_dtype(name) == trt.float32, name
+            assert engine.get_tensor_format(name) == trt.TensorFormat.LINEAR, name
+    
+        context = engine.create_execution_context()
+>       assert context is not None
+E       assert None is not None
+
+edgevla_client/test/test_act_trt_parity.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED edgevla_client/test/test_act_trt_parity.py::test_trt_raw_actions - ass...
+1 failed in 3.45s

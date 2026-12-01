@@ -1,0 +1,6 @@
+2026-12-01 21:12:37,926 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+2026-12-01 21:12:38,163 - [modelopt][onnx] - INFO - Successfully enabled 1 EPs for ORT: ['CPUExecutionProvider']
+2026-12-01 21:12:38,203 - [modelopt][onnx] - INFO - Running ONNX Runtime to obtain reference outputs (this may take a while)...
+2026-12-01 21:12:39,920 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-01 21:12:47,438 - [modelopt][onnx] - INFO - Converted 1199/1199 nodes (100.00%) to fp16
+2026-12-01 21:12:47,625 - [modelopt][onnx] - INFO - Converted model saved to runs/task4/trt_fp16_r1/act_task0_fp16.onnx

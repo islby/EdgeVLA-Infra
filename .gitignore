@@ -43,6 +43,7 @@ dist/
 *.safetensors
 *.mp4
 *.onnx.data
+*.plan
 # ---- 第三方库 (Third-party repos) ----
 LIBERO/
 leboro_ws/LIBERO/
