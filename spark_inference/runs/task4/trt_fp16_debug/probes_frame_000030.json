@@ -1,0 +1,109 @@
+{
+  "sample": "frame_000030.npz",
+  "action_check": {
+    "index": [
+      0,
+      60,
+      3
+    ],
+    "torch_fp32_original": 1.6130622625350952,
+    "trt_fp16_original": -2.8203125,
+    "ort_fp16_debug": 1.6103515625,
+    "trt_fp16_debug": -2.818359375
+  },
+  "probes": [
+    {
+      "name": "conv2d",
+      "shape": [
+        1,
+        64,
+        128,
+        128
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 0.109375,
+      "mean_abs": 0.0016113758628648611,
+      "relative_l2": 0.0025284325930559556
+    },
+    {
+      "name": "conv2d_41",
+      "shape": [
+        1,
+        512,
+        8,
+        8
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 0.0859375,
+      "mean_abs": 0.007482754028387717,
+      "relative_l2": 0.009819605075405
+    },
+    {
+      "name": "bmm",
+      "shape": [
+        8,
+        130,
+        130
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 0.1796875,
+      "mean_abs": 0.009640363434979902,
+      "relative_l2": 0.0077355552934634
+    },
+    {
+      "name": "softmax",
+      "shape": [
+        8,
+        130,
+        130
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 0.00732421875,
+      "mean_abs": 3.4803551065145866e-05,
+      "relative_l2": 0.0056951055755809915
+    },
+    {
+      "name": "layer_norm",
+      "shape": [
+        130,
+        1,
+        512
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 0.087890625,
+      "mean_abs": 0.010767753355993101,
+      "relative_l2": 0.014100754492815585
+    },
+    {
+      "name": "layer_norm_11",
+      "shape": [
+        100,
+        1,
+        512
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 5.264404296875,
+      "mean_abs": 0.6821723444154486,
+      "relative_l2": 0.915753336666921
+    },
+    {
+      "name": "actions",
+      "shape": [
+        1,
+        100,
+        7
+      ],
+      "ort_nonfinite": 0,
+      "trt_nonfinite": 0,
+      "max_abs": 4.4287109375,
+      "mean_abs": 1.090207530430385,
+      "relative_l2": 1.0710523217263257
+    }
+  ]
+}

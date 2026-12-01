@@ -1,0 +1,23 @@
+{
+  "sample": "frame_000030.npz",
+  "action_index": [
+    0,
+    60,
+    3
+  ],
+  "original_trt": -2.8203125,
+  "softmax_only_trt": 1.6123046875,
+  "softmax_only_ort": 1.6103515625,
+  "actions_trt_vs_ort": {
+    "relative_l2": 0.00437847457717312,
+    "mean_abs": 0.0035828454153878347,
+    "max_abs": 0.03271484375
+  },
+  "softmax_trt_vs_ort": {
+    "relative_l2": 0.009263876531365829,
+    "mean_abs": 5.150767243825472e-05,
+    "max_abs": 0.003662109375
+  },
+  "ort_max_row_sum_error": 0.0005553960800170898,
+  "trt_max_row_sum_error": 0.0004913806915283203
+}
