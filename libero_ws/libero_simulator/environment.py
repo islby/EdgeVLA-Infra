@@ -5,7 +5,9 @@ from libero.libero import benchmark, get_libero_path
 from libero.libero.envs import OffScreenRenderEnv
 from scipy.spatial.transform import Rotation as R
 import os
-
+import hashlib
+import torch
+import random
 class LiberoSimulator:
     def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256):
         self.benchmark_dict = benchmark.get_benchmark_dict()
@@ -17,7 +19,7 @@ class LiberoSimulator:
         self.camera_width = camera_width
         self.bddl_folder = get_libero_path("bddl_files") # 获取 bddl 文件根目录
 
-    def reset(self, task_id=0):
+    def reset(self, task_id=0, init_state_id=None,seed=None):
         """初始化任务环境"""
         self.task_id = task_id
         task = self.task_suite.get_task(task_id)
@@ -28,6 +30,9 @@ class LiberoSimulator:
         # 使用离屏渲染
         if self.env is not None:
             self.env.close()
+        if seed is not None:
+            random.seed(seed)      
+            np.random.seed(seed)
         self.env = OffScreenRenderEnv(
             bddl_file_name=task_bddl_file,
             camera_heights=self.camera_height,
@@ -35,7 +40,30 @@ class LiberoSimulator:
         )
         
         self.env.reset()
-        
+        if init_state_id is not None:
+            # 当前 LIBERO 的本地初始状态文件保存的是 NumPy float64 数组。
+            numpy_types = [
+                np.core.multiarray._reconstruct,
+                np.ndarray,
+                np.dtype,
+                type(np.dtype("float64")),
+            ]
+            with torch.serialization.safe_globals(numpy_types):
+                states = self.task_suite.get_task_init_states(task_id)
+
+            if not 0 <= init_state_id < len(states):
+                raise ValueError(
+                    f"init_state_id={init_state_id} 超出范围，"
+                    f"任务 {task_id} 有 {len(states)} 个初始状态"
+                )
+
+            state = np.ascontiguousarray(states[init_state_id])
+            self.env.set_init_state(state)
+            digest = hashlib.sha256(state.tobytes()).hexdigest()
+            print(
+                f"task_id={task_id} init_state_id={init_state_id} "
+                f"state_sha256={digest}"
+            )
         # 闭环里重置后必须立刻拿到一帧图
         return self.get_observation()
 

@@ -72,14 +72,17 @@ def main():
     backend = settings["backend"]
     precision = str(next(policy.model.parameters()).dtype)
 
-    if args.trt_engine is not None:
+    engine_path = args.trt_engine
+    if engine_path is None and backend == "tensorrt":
+        engine_path = cfg.engine_path
+    if engine_path is not None:
         from edgevla_client.benchmarking.trt_forward import ACTTensorRTForward
 
-        runner = ACTTensorRTForward(args.trt_engine, device)
+        runner = ACTTensorRTForward(engine_path, device)
         policy.model.predict_action_chunk = runner.predict_action_chunk
         backend = "tensorrt"
         precision = "fp16_mixed_fp32_action_io"
-        print(f"TensorRT engine: {args.trt_engine}")
+        print(f"TensorRT engine: {engine_path}")
               
     def predict(obs):
         inputs = ProtocolCodec.prepare_for_model(obs, device=device)

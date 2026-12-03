@@ -14,12 +14,15 @@ class ACTPolicyWrapper(BasePolicy):
         self.preprocessor = None
         self.postprocessor = None
 
-    def load(self, dataset=None):
+    def load(self, dataset=None, *, forward_model=None):
         try:
             print(f"loading: {self.checkpoint_path}")
-            self.model = ACTPolicy.from_pretrained(self.checkpoint_path)
-            self.model.eval()
-            self.model.to(self.device)
+            if forward_model is None:
+                self.model = ACTPolicy.from_pretrained(self.checkpoint_path)
+                self.model.eval()
+                self.model.to(self.device)
+            else:
+                self.model = forward_model
             
             print("✅ 加载官方 Preprocessor 和 Postprocessor...")
             # 👇 【修复点】：直接加载，去掉后面的 .to(self.device)

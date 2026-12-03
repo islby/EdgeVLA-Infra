@@ -38,10 +38,19 @@ class RuntimeConfigTests(unittest.TestCase):
         snapshot = yaml.safe_load((expected.parent / 'config.libero.yaml').read_text())
         self.assertEqual(snapshot, self.data)
 
+    def test_trt_engine_path_is_only_resolved_on_spark(self):
+        self.data['policy'].update(backend='tensorrt', engine_path='../runs/act.plan')
+        cfg = self.load()
+        self.assertEqual(cfg.engine_path, self.path.parent.parent / 'runs/act.plan')
+        self.assertEqual(cfg.robot_parameters()['backend_name'], 'tensorrt')
+        self.data['policy']['device'] = 'cpu'
+        with self.assertRaises(ValueError):
+            self.load()
+
     def test_invalid_config(self):
         cases = [('timing', 'action_hz', 0), ('timing', 'action_hz', float('nan')),
                  ('timing', 'action_hz', True), ('policy', 'backend', 'tensorrt'),
-                 ('policy', 'warmup_count', -1), ('policy', 'warmup_count', 1.5),
+                 ('policy', 'backend', 'unknown'), ('policy', 'warmup_count', -1), ('policy', 'warmup_count', 1.5),
                  ('experiment', 'name', '../escape'), ('libero', 'show_gui', 'false'),
                  ('libero', 'num_episodes', 0)]
         original = copy.deepcopy(self.data)

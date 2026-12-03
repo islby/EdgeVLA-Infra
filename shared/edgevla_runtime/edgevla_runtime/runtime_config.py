@@ -78,6 +78,11 @@ class RuntimeConfig:
     def digest(self):
         return hashlib.sha256(yaml.safe_dump(self.data, sort_keys=True).encode()).hexdigest()
 
+    @property
+    def engine_path(self):
+        path = Path(self.data['policy']['engine_path']).expanduser()
+        return (self.source.parent / path).resolve()
+
     def metrics_path(self, role):
         if role not in ('spark', 'libero', 'robot'):
             raise ValueError(f'Unknown role: {role}')
@@ -116,14 +121,20 @@ def load_runtime_config(path):
     source = Path(path).expanduser().resolve(strict=True)
     with source.open() as stream:
         data = yaml.safe_load(stream)
-    _validate(data, SCHEMA)
+    schema = SCHEMA
+    policy = data.get('policy') if isinstance(data, dict) else None
+    if isinstance(policy, dict) and policy.get('backend') == 'tensorrt':
+        schema = {**SCHEMA, 'policy': {**SCHEMA['policy'], 'engine_path': str}}
+    _validate(data, schema)
     spark = data['transport']['spark']
     if spark['ready_port'] == spark['port']:
         raise ValueError('Spark readiness and policy ports must be distinct')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', data['experiment']['name']):
         raise ValueError('experiment.name: use a simple directory name')
-    if data['policy']['name'] != 'act' or data['policy']['backend'] != 'pytorch':
-        raise ValueError('Only policy.name=act and policy.backend=pytorch are implemented')
+    if data['policy']['name'] != 'act' or policy['backend'] not in ('pytorch', 'tensorrt'):
+        raise ValueError('Expected policy.name=act and policy.backend=pytorch or tensorrt')
+    if policy['backend'] == 'tensorrt' and not re.fullmatch(r'cuda(:[0-9]+)?', policy['device']):
+        raise ValueError('TensorRT requires a CUDA policy.device')
     ipc = data['transport']['ipc']
     if ipc['actions'] == ipc['observations']:
         raise ValueError('IPC endpoints must be distinct')

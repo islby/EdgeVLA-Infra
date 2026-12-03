@@ -18,7 +18,13 @@ def run_server(cfg, on_observation=None):
     metrics_buffer = []
 
     policy = ACTPolicyWrapper(settings["checkpoint"], device=device)
-    policy.load()
+    if settings["backend"] == "tensorrt":
+        from edgevla_client.benchmarking.trt_forward import ACTTensorRTForward
+
+        print(f"Loading TensorRT engine: {cfg.engine_path}", flush=True)
+        policy.load(forward_model=ACTTensorRTForward(cfg.engine_path, device))
+    else:
+        policy.load()
     codec = ProtocolCodec()
     if settings["warmup_count"]:
         camera = cfg.data["libero"]["camera"]

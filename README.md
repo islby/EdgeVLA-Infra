@@ -69,6 +69,30 @@ python -m libero_simulator.simulator_runner --config "$CFG"
 
 SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。轮数和单局步数分别由 `libero.num_episodes` 和 `libero.max_steps` 控制。
 
+### ACT 双输出 TensorRT 闭环（与 PyTorch 配对）
+
+两台机器使用仓库内的 [TensorRT 闭环配置](config/closed_loop_trt.yaml)，实验名为 `closed_loop_trt_init00`。以下是该配置的 `policy` 段中与 engine 选择相关的两项。路径相对 YAML 所在目录解析，只有 Spark 需要本机的 plan 文件。若 YAML 位于 `spark_inference/edgevla_client/config/`，对应相对路径为 `../../runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan`。
+
+```yaml
+  backend: tensorrt
+  engine_path: ../spark_inference/runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan
+```
+
+本次 engine 配套 checkpoint revision 为 `4db937e8de09123dd9b5707ab7704710000b5f25`。可将 Spark 的 `policy.checkpoint` 指向已缓存的该 revision snapshot 以固定官方前后处理器。确认 `libero.num_episodes: 1`、`spark.inject_delay_ms: 0`。各终端按上述方式激活环境，从仓库根目录设置 `CFG="$PWD/config/closed_loop_trt.yaml"` 后分别运行：
+
+```bash
+# Spark
+NVIDIA_TF32_OVERRIDE=0 python -m edgevla_client.main --config "$CFG"
+
+# Ubuntu ROS 终端（已 source overlay）
+ros2 launch panda_mock bringup.launch.py config:="$CFG"
+
+# Ubuntu LIBERO 终端（READY 握手成功后）
+python -m libero_simulator.simulator_runner --config "$CFG" --init-state-id 0 --seed 0
+```
+
+Spark 在启动时加载 engine 和官方处理器，预热完成后才启动 Ready 服务。双输出中的 `softmax_5` 留在 GPU，服务只返回经后处理的动作。PyTorch 对照局用独立配置 `closed_loop_pt.yaml`，设 `experiment.name: closed_loop_pt_init00`、`policy.backend: pytorch` 并省略 `engine_path`；使用相同的 checkpoint、频率、执行策略、初始状态和 seed，重启三个进程后运行。两局的 CSV 分别保存在各自实验目录下。
+
 ### 延迟测试：0 ms 与 50 ms 对照
 
 旧命令 `INJECT_DELAY_MS=0 python3 -m edgevla_client.main` 会因缺少必填的 `--config` 退出。即使补上 `--config`，当前入口也只读取 YAML 的 `spark.inject_delay_ms`。默认配置已经是 0 ms。

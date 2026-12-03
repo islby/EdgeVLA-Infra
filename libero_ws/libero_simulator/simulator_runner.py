@@ -23,6 +23,8 @@ def get_executor(model_type, action_dim, temporal_ensemble_k):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, help="Path to the shared runtime.yaml")
+    parser.add_argument("--init-state-id", type=int, help="LIBERO initial state index for every episode")
+    parser.add_argument("--seed", type=int, help="Random seed used at every environment reset")
     args = parser.parse_args()
     cfg = load_runtime_config(args.config)
     cfg.prepare_run("libero")
@@ -36,7 +38,9 @@ def main():
         task_suite_name=settings["task_suite"], show_gui=False,
         camera_height=camera["height"], camera_width=camera["width"],
     )
-    obs_dict = simulator.reset(task_id=settings["task_id"])
+    reset_kwargs = dict(task_id=settings["task_id"], init_state_id=args.init_state_id, seed=args.seed)
+    print(f"LIBERO reset 参数: {reset_kwargs}")
+    obs_dict = simulator.reset(**reset_kwargs)
     executor = get_executor(model_type, 7, settings["executor"]["temporal_ensemble_k"])
 
     # 3. 初始化 ZMQ
@@ -140,7 +144,7 @@ def main():
                         print(f"🎉 实验跑满 {settings['num_episodes']} 局，准备退出！")
                         break 
                         
-                    obs_dict = simulator.reset(task_id=settings["task_id"])
+                    obs_dict = simulator.reset(**reset_kwargs)
                     executor.clear()
                     step_count = 0
                     episode_start_time = time.time()
