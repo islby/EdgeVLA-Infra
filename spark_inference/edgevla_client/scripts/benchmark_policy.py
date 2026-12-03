@@ -43,6 +43,11 @@ def main():
     parser.add_argument("--warmup", type=int, default=100)
     parser.add_argument("--iterations", type=int, default=1000)
     parser.add_argument("--revision", help="Hugging Face checkpoint commit or tag")
+    parser.add_argument(
+    "--trt-engine",
+    type=Path,
+    help="Use the dual-output ACT TensorRT engine for model forward",
+)
     args = parser.parse_args()
     if args.warmup < 0 or args.iterations < 1:
         parser.error("warmup must be nonnegative and iterations positive")
@@ -63,7 +68,19 @@ def main():
     policy = ACTPolicyWrapper(str(snapshot), device=str(device))
     policy.load()
     horizon = policy.model.config.chunk_size
+    
+    backend = settings["backend"]
+    precision = str(next(policy.model.parameters()).dtype)
 
+    if args.trt_engine is not None:
+        from edgevla_client.benchmarking.trt_forward import ACTTensorRTForward
+
+        runner = ACTTensorRTForward(args.trt_engine, device)
+        policy.model.predict_action_chunk = runner.predict_action_chunk
+        backend = "tensorrt"
+        precision = "fp16_mixed_fp32_action_io"
+        print(f"TensorRT engine: {args.trt_engine}")
+              
     def predict(obs):
         inputs = ProtocolCodec.prepare_for_model(obs, device=device)
         return policy.predict_action_chunk(inputs)
@@ -100,8 +117,10 @@ def main():
     summary = {name: quantiles([row[name] for row in rows]) for name in metrics}
     manifest = BenchmarkManifest(
         experiment=cfg.data["experiment"]["name"], config_sha256=cfg.digest,
-        backend=settings["backend"], checkpoint=settings["checkpoint"], revision=revision,
-        precision=str(next(policy.model.parameters()).dtype), device=str(device),
+        # backend=settings["backend"], checkpoint=settings["checkpoint"], revision=revision,
+        # precision=str(next(policy.model.parameters()).dtype), device=str(device),
+        backend=backend, checkpoint=settings["checkpoint"], revision=revision,
+        precision=precision, device=str(device),
         hardware=torch.cuda.get_device_name(device) if device.type == "cuda" else platform.machine(),
         warmup=args.warmup, iterations=args.iterations,
         samples={p.name: file_digest(p) for p in paths}, summary_ms=summary,

@@ -1,0 +1,67 @@
+{
+  "experiment": "baseline",
+  "config_sha256": "d29161540000234cec71a73a099e297002a471514adaab3d0b6c74dcdbaa8179",
+  "backend": "tensorrt",
+  "checkpoint": "AmberHyunKIM/act_libero_goal_task0",
+  "revision": "4db937e8de09123dd9b5707ab7704710000b5f25",
+  "precision": "fp16_mixed_fp32_action_io",
+  "device": "cuda",
+  "hardware": "NVIDIA GB10",
+  "warmup": 100,
+  "iterations": 1000,
+  "samples": {
+    "frame_000000.npz": "bb0a2a3bcfd93255362b650d1274d672abeaf27ed7d67a4b962d509956509203",
+    "frame_000007.npz": "9f616fea8565f5d908d36cfc298f0c9b27c5bd7a04cf1e0acc0747b595ee0dea",
+    "frame_000015.npz": "570bb0c13f58c4d9f1ae0a2c442b38c5a51ca59afe399589adcf7701bf84cf3c",
+    "frame_000023.npz": "13ff32260cc0e70fcce74ff9d7c6421514a32996632a20488558f0a9422c8035",
+    "frame_000030.npz": "490aa2af01ca368ec61e923d6656586b38151da31a237f560303c2868a08e891",
+    "frame_000038.npz": "36bb5e9a5cc98cdc50bbe9dc5373592b5990f3b386718956c2dfc77a806fa395",
+    "frame_000046.npz": "0b03f7e48b912422822086e76faacad0208ab06ac0a95b9fcc49b41e2c539a4f",
+    "frame_000054.npz": "fc40500a435ebfa6e37916a515aa6b61ddbb9987602e82d3421948cfd73d2aa7",
+    "frame_000061.npz": "8327a7e17b89073d5279e483be59d14727a3d15e3b05f0498c84dccca8612a5c",
+    "frame_000069.npz": "9845384920786cd252bea5c26666b5136b18ad7460a789f45b6affacffd0ba5f",
+    "frame_000077.npz": "93b5a12df37875ccd02bb642cdfa70c50cad1155bfba90520629018ac088aa52",
+    "frame_000085.npz": "711847dc808ba84710c0a78e94b6ad7934725026b35064c74a3343c46c19d2bb",
+    "frame_000092.npz": "3e9a542373a39d8445eb48d3831e5409130a35d22e8bcad5df4312c5f83d3bd9",
+    "frame_000100.npz": "ded66bef9b8565d099b553541a1d660e40c46411c9072a5d0c30ee00e586a0c7",
+    "frame_000108.npz": "61e11a9bf6449e796f0e8b16552da7a77c7165a83e25438dc89384e07c89568e",
+    "frame_000116.npz": "7a7fd4413e64e7fe044de461ee09923cfa00b7798d748fa8ed6d67e42c3d02a7",
+    "frame_000123.npz": "5313b3a4bbe47233d56b29554a7cbe44677906b2aca70f019034e09ea881109b",
+    "frame_000131.npz": "b5d2275537837935afd0d128ed7b86a94b9665aab8f530e70d936dc19c0cb37e",
+    "frame_000139.npz": "58801418bfafcb230e0baa5e0a94140309082b44c4cdd126c1d4477020a7fa35",
+    "frame_000147.npz": "ed311c601fc22829c10bff2740d1a2f58ad5edee51468d0207b30cb39968f910"
+  },
+  "summary_ms": {
+    "observation_decode_ms": {
+      "p50": 0.5420119999999999,
+      "p95": 0.605208,
+      "p99": 0.62801184
+    },
+    "policy_pipeline_ms": {
+      "p50": 2.9644985,
+      "p95": 3.573002,
+      "p99": 3.7907532499999994
+    },
+    "total_ms": {
+      "p50": 3.5039100000000003,
+      "p95": 4.12207545,
+      "p99": 4.3124358
+    },
+    "cuda_stream_elapsed_ms": {
+      "p50": 2.9116480350494385,
+      "p95": 3.509507262706756,
+      "p99": 3.7351782107353206
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "cuda_build": "13.0",
+    "torch": "2.14.1+cu130",
+    "lerobot": "0.7.1",
+    "onnx": "1.21.0",
+    "tensorrt": null,
+    "numpy": "2.2.6",
+    "opencv-python": "5.0.0.93"
+  },
+  "timestamp": "2026-12-03T20:27:08.184238+08:00"
+}
