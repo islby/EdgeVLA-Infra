@@ -91,7 +91,7 @@ ros2 launch panda_mock bringup.launch.py config:="$CFG"
 python -m libero_simulator.simulator_runner --config "$CFG" --init-state-id 0 --seed 0
 ```
 
-Spark 在启动时加载 engine 和官方处理器，预热完成后才启动 Ready 服务。双输出中的 `softmax_5` 留在 GPU，服务只返回经后处理的动作。PyTorch 对照局用独立配置 `closed_loop_pt.yaml`，设 `experiment.name: closed_loop_pt_init00`、`policy.backend: pytorch` 并省略 `engine_path`；使用相同的 checkpoint、频率、执行策略、初始状态和 seed，重启三个进程后运行。两局的 CSV 分别保存在各自实验目录下。
+Spark 在启动时加载 engine 和官方处理器，预热完成后才启动 Ready 服务。双输出中的 `softmax_5` 留在 GPU，服务只返回经后处理的动作。PyTorch 对照局可复用同一个 YAML，设 `experiment.name: closed_loop_pt_init00`、`policy.backend: pytorch`，保留原来的 `engine_path` 即可；该路径仅在 TensorRT 模式下使用；使用相同的 checkpoint、频率、执行策略、初始状态和 seed，重启三个进程后运行。两局的 CSV 分别保存在各自实验目录下。
 
 ### 延迟测试：0 ms 与 50 ms 对照
 

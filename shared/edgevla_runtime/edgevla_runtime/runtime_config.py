@@ -123,7 +123,7 @@ def load_runtime_config(path):
         data = yaml.safe_load(stream)
     schema = SCHEMA
     policy = data.get('policy') if isinstance(data, dict) else None
-    if isinstance(policy, dict) and policy.get('backend') == 'tensorrt':
+    if isinstance(policy, dict) and ('engine_path' in policy or policy.get('backend') == 'tensorrt'):
         schema = {**SCHEMA, 'policy': {**SCHEMA['policy'], 'engine_path': str}}
     _validate(data, schema)
     spark = data['transport']['spark']

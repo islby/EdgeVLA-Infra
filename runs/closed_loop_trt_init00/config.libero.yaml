@@ -1,0 +1,45 @@
+schema_version: 1
+experiment:
+  name: closed_loop_trt_init00
+timing:
+  action_hz: 10.0
+transport:
+  spark:
+    host: 192.168.5.36
+    bind_host: 192.168.5.36
+    ready_port: 5554
+    port: 5555
+  ipc:
+    actions: ipc:///tmp/cpp_to_libero.ipc
+    observations: ipc:///tmp/libero_to_cpp.ipc
+policy:
+  name: act
+  backend: tensorrt
+  engine_path: ../spark_inference/runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan
+  device: cuda
+  checkpoint: AmberHyunKIM/act_libero_goal_task0
+  warmup_count: 1
+spark:
+  inject_delay_ms: 0.0
+libero:
+  task_suite: libero_goal
+  task_id: 0
+  max_steps: 500
+  num_episodes: 1
+  show_gui: true
+  camera:
+    height: 256
+    width: 256
+    jpeg_quality: 80
+  executor:
+    temporal_ensemble_k: 0.01
+robot:
+  safety_check_hz: 10.0
+  watchdog:
+    spark_timeout_ms: 999999
+    libero_timeout_ms: 1000
+  max_chunk_horizon: 200
+  network_poll_ms: 10
+metrics:
+  directory: ../runs
+  spark_flush_rows: 50

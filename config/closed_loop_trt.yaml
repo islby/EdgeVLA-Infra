@@ -18,7 +18,8 @@ transport:
 
 policy:
   name: act
-  backend: tensorrt
+  # backend: tensorrt
+  backend: pytorch
   engine_path: ../spark_inference/runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan
   device: cuda
   checkpoint: "AmberHyunKIM/act_libero_goal_task0"

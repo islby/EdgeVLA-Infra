@@ -47,6 +47,12 @@ class RuntimeConfigTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.load()
 
+    def test_switch_backend_while_keeping_engine_path(self):
+        self.data['policy']['engine_path'] = '../runs/act.plan'
+        for backend in ('pytorch', 'tensorrt'):
+            self.data['policy']['backend'] = backend
+            self.assertEqual(self.load().robot_parameters()['backend_name'], backend)
+
     def test_invalid_config(self):
         cases = [('timing', 'action_hz', 0), ('timing', 'action_hz', float('nan')),
                  ('timing', 'action_hz', True), ('policy', 'backend', 'tensorrt'),
