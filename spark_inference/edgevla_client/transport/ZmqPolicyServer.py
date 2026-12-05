@@ -33,7 +33,8 @@ class ZmqPolicyServer:
         self._control_thread = threading.Thread(target=self._serve_hello, name="ready-rep")
         self._control_thread.start()
         self.is_running = True
-        print(f"READY session={self.session.decode()}")
+        ready = control_pb2.Ready.FromString(self.ready)
+        print(f"READY session={ready.session_id} policy={ready.policy_name} backend={ready.backend_name}", flush=True)
 
     def stop(self):
         self.is_running = False

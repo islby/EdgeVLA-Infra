@@ -101,7 +101,8 @@ namespace panda_mock {
                         send_times_.clear();
                         std::string discarded;
                         while (zmq_client_->recv_obs_from_libero(discarded)) libero_watchdog_.kick();
-                        RCLCPP_INFO(get_logger(), "READY session=%s", session.c_str());
+                        RCLCPP_INFO(get_logger(), "READY session=%s policy=%s backend=%s",
+                                    session.c_str(), ready.policy_name().c_str(), ready.backend_name().c_str());
                     }
                     expires = now + 2s;
                 } else {

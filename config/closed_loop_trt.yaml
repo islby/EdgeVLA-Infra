@@ -18,8 +18,8 @@ transport:
 
 policy:
   name: act
-  # backend: tensorrt
-  backend: pytorch
+  backend: tensorrt
+  #backend: pytorch
   engine_path: ../spark_inference/runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan
   device: cuda
   checkpoint: "AmberHyunKIM/act_libero_goal_task0"
@@ -31,8 +31,8 @@ spark:
 libero:
   task_suite: libero_goal
   task_id: 0
-  init_state_id: 0
-  seed: 0
+  init_state_id: null
+  seed: null
   max_steps: 500
   num_episodes: 5
   show_gui: true
