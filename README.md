@@ -69,6 +69,12 @@ python -m libero_simulator.simulator_runner --config "$CFG"
 
 SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。轮数和单局步数分别由 `libero.num_episodes` 和 `libero.max_steps` 控制。
 
+### SmolVLA PyTorch 闭环
+
+三个终端均使用 `CFG="$PWD/config/closed_loop_smolvla.yaml"`，启动顺序和命令与上节相同。Spark 环境需要 LeRobot 的 SmolVLA 依赖，并能读取 checkpoint 和配套 tokenizer。Spark 加载 `lerobot/smolvla_libero` 后打印模型预测长度和本轮执行步数。首轮配置使用 `libero_goal` task 0、初态 1、seed 0，运行一个 episode。检查 READY 中的 `policy=smolvla backend=pytorch` 和 Spark 首帧的英文任务指令。
+
+`policy.n_action_steps: 10` 表示 Spark 返回预测块的前 10 步，LIBERO 顺序执行完再请求新观测。等待回复时仿真暂停。省略该字段会使用 checkpoint 默认值。每步间隔由 `timing.action_hz` 决定。各端日志位于本机的 `runs/closed_loop_smolvla_r1/`。
+
 ### ACT 双输出 TensorRT 闭环（与 PyTorch 配对）
 
 两台机器使用仓库内的 [TensorRT 闭环配置](config/closed_loop_trt.yaml)，实验名为 `closed_loop_trt_init00`。以下是该配置的 `policy` 段中与 engine 选择相关的两项。路径相对 YAML 所在目录解析，只有 Spark 需要本机的 plan 文件。若 YAML 位于 `spark_inference/edgevla_client/config/`，对应相对路径为 `../../runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan`。

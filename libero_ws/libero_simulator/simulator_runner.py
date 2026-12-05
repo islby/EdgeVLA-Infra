@@ -12,12 +12,14 @@ from libero_simulator.proto.action_chunk_pb2 import ActionChunk
 
 
 from libero_simulator.action_executor.act_executor import ACTExecutor
-# from libero_simulator.action_executor.simple_executor import SimpleQueueExecutor
+from libero_simulator.action_executor.prefix_executor import PrefixExecutor
 
 def get_executor(model_type, action_dim, temporal_ensemble_k):
     """Build the executor with the configured temporal ensemble coefficient."""
     if model_type == "act":
         return ACTExecutor(action_dim=action_dim, k=temporal_ensemble_k)
+    if model_type == "smolvla":
+        return PrefixExecutor()
     raise ValueError(f"Unknown model type: {model_type}")
 
 def main():
@@ -31,10 +33,12 @@ def main():
     settings = cfg.data["libero"]
     camera = settings["camera"]
     model_type = cfg.data["policy"]["name"]
+    sequential = model_type == "smolvla"
     exp_name = cfg.data["experiment"]["name"]
 
     # The C++ bridge owns bind(); this client must not unlink live IPC sockets.
     simulator = LiberoSimulator(
+        smolvla_observation=sequential,
         task_suite_name=settings["task_suite"], show_gui=False,
         camera_height=camera["height"], camera_width=camera["width"],
     )
@@ -74,6 +78,15 @@ def main():
     sim_dt = cfg.action_step_ns / 1e9  # Wall-clock pacing; not the physics timestep
     last_step_time = time.monotonic()
     obs_id = 0
+
+    def send_observation():
+        payload = ObservationSerializer.serialize(
+            obs_dict, obs_id, time.monotonic_ns(), task_instruction=simulator.task_instruction,
+            jpeg_quality=camera["jpeg_quality"],
+        )
+        obs_pub.send(payload)
+
+    retry_at = 0.0
     first_obs = True          # 启动时立刻发一次第一帧，点燃整个闭环
     episode_count = 0
     step_count = 0
@@ -106,14 +119,28 @@ def main():
                         raise ValueError("Action period differs from runtime.yaml; check Spark config")
                     if chunk.action_dim != 7 or not 0 < chunk.horizon <= cfg.data["robot"]["max_chunk_horizon"]:
                         raise ValueError("Invalid action chunk dimensions")
-                    actions_2d = np.array(chunk.actions).reshape(chunk.horizon, chunk.action_dim)
-                    executor.push_chunk(actions_2d) 
-                    print(f"✅ [Ep {episode_count+1} | Step {step_count}] 采用最新 Chunk, ID: {chunk.header.message_id}")
+                    if sequential and chunk.header.message_id == 9999999:
+                        # Reserved watchdog hold from traj_bridge. Drop any queued motion.
+                        executor.clear()
+                        continue
+                    if not sequential or executor.accepts(chunk.header.message_id):
+                        actions_2d = np.array(chunk.actions).reshape(chunk.horizon, chunk.action_dim)
+                        executor.push_chunk(actions_2d)
+                        print(f"✅ [Ep {episode_count+1} | Step {step_count}] 采用最新 Chunk, ID: {chunk.header.message_id}")
 
                 # ----------------------------------------------------
                 # 步骤 2：获取并执行动作
                 # ----------------------------------------------------
                 action = executor.get_next_action()
+                if sequential and action is None:
+                    if executor.pending_id is None:
+                        obs_id += 1
+                        executor.pending_id = obs_id
+                        retry_at = current_time
+                    if current_time >= retry_at:
+                        send_observation()
+                        retry_at = current_time + 1.0
+                    continue
                 
                 try:
                     obs, reward, done, info = simulator.step(action)
@@ -154,10 +181,9 @@ def main():
                     episode_start_time = time.time()
                     
                     # 重置后发第一帧
-                    if obs_dict:
+                    if obs_dict and not sequential:
                         obs_id += 1
-                        obs_bytes = ObservationSerializer.serialize(obs_dict, obs_id, int(time.monotonic() * 1e9), jpeg_quality=camera["jpeg_quality"])
-                        obs_pub.send(obs_bytes)
+                        send_observation()
                     
                     continue # 跳过本次循环后续步骤，直接开始下一局
                 
@@ -171,15 +197,9 @@ def main():
                     cv2.imshow("LIBERO", img_bgr)
                     cv2.waitKey(1)
                 
-                if obs_dict:
+                if obs_dict and not sequential:
                     obs_id += 1
-                    obs_bytes = ObservationSerializer.serialize(
-                        obs_dict=obs_dict,
-                        obs_id=obs_id,
-                        timestamp_ns=int(time.monotonic() * 1e9),
-                        jpeg_quality=camera["jpeg_quality"],
-                    )
-                    obs_pub.send(obs_bytes)
+                    send_observation()
 
             else:
                 time.sleep(0.001)

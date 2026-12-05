@@ -1,6 +1,6 @@
 # Task 4 · ACT ONNX 导出与 TensorRT FP16 构建进度
 
-**固定形状 ONNX 导出和 20 帧 FP32 数值验收通过。** 在 Task 2 的 20 条固定观测上，PyTorch 与 ONNX Runtime 输出的 14,000 个原始动作分量全部满足容差，最大绝对误差为 `1.2696e-5`。TensorRT FP16 engine 已构建并完成离线对照。原始单输出 engine 的动作出现大幅偏差；仅增加 `softmax_5` 输出后，20 帧的误差均下降。保留单输出接口的修正和闭环验收仍待验证。[逐帧报告](onnx_r1/parity_20frames.json)
+**固定形状 ONNX 导出和 20 帧 FP32 数值验收通过。** 在 Task 2 的 20 条固定观测上，PyTorch 与 ONNX Runtime 输出的 14,000 个原始动作分量全部满足容差，最大绝对误差为 `1.2696e-5`。TensorRT FP16 engine 已构建并完成离线对照。原始单输出 engine 的动作出现大幅偏差；仅增加 `softmax_5` 输出后，20 帧的误差均下降。双输出 engine 已在线完成 LIBERO 任务；单输出精度修正、内存对照和 10 个固定起点的配对回归仍待完成。[逐帧报告](onnx_r1/parity_20frames.json)
 
 ## 验收条件
 
@@ -190,7 +190,9 @@ NVIDIA_TF32_OVERRIDE=0 /usr/bin/trtexec \
 - **AutoCast 的精度损失**可能贡献剩余误差。日志报告 1199/1199 个节点被转换，部分过小的初始化值被替换为 `6.0e-08`。同一混合精度图在 ORT CPU 上的单帧误差较小，双输出 TRT engine 也在 20 帧上明显改善；目前没有证据把原来的大偏差单独归因于这些小权重。[转换日志](trt_fp16_r1/autocast.log)
 ## Spark 离线 benchmark 与最终动作对照
 
-以下数值来自 Spark 实验终端。双输出 engine 为 `act_task0_fp16_softmax_only.plan`，每帧将 `actions` 交给官方后处理，`softmax_5` 的缓冲区留在 GPU。
+以下延迟来自同口径的两份 Spark benchmark manifest。[PyTorch 记录](benchmark_pytorch_tf32off_r1/manifest.json) · [TensorRT 记录](benchmark_trt_softmax_only_r1/manifest.json)
+
+双输出 engine 为 `act_task0_fp16_softmax_only.plan`，每帧将 `actions` 交给官方后处理，`softmax_5` 的缓冲区留在 GPU。
 
 两项单输出实验也已尝试。在原先最坏的帧 000030，仅将交叉注意力 Softmax 改为 FP32，动作块相对 L2 误差仍为 1.071。仅将权重乘 Value 的 MatMul 改为 FP32 时，默认构建级别和级别 0 均遇到 Myelin/NVRTC 编译失败，未取得该候选的数值结果。
 
@@ -202,4 +204,28 @@ NVIDIA_TF32_OVERRIDE=0 /usr/bin/trtexec \
 | P95 | 20.207 ms | 3.573 ms | 5.66× |
 | P99 | 20.747 ms | 3.791 ms | 5.47× |
 
-官方 postprocessor 之后的 20 个动作块共 14,000 个分量。绝对误差均值为 0.000298，P99 为 0.001796，最大值为 0.008202。最坏样本为 `frame_000100.npz`，步索引 41、维度索引 2，PyTorch 与 TRT 的输出分别为 −0.228424 和 −0.236625。以上是固定输入下的离线结果，LIBERO 配对闭环成功率和 Policy Server 后端切换仍待验证。
+官方 postprocessor 之后的 20 个动作块共 14,000 个分量。绝对误差均值为 0.000298，P99 为 0.001796，最大值为 0.008202。最坏样本为 `frame_000100.npz`，步索引 41、维度索引 2，PyTorch 与 TRT 的输出分别为 −0.228424 和 −0.236625。两种后端均已接入 Policy Server。上述误差来自固定观测的离线回放。[最终动作对照](trt_fp16_debug/final_actions_softmax_only_vs_torch_20frames.json)
+
+## 在线运行与 TF32
+
+在 Spark 的 `spark_inference` 目录运行：
+
+```bash
+NVIDIA_TF32_OVERRIDE=0 python -m edgevla_client.main --config ./edgevla_client/config/closed_loop_trt.yaml
+```
+
+这个前缀为本次 Python 进程禁用 NVIDIA 库在支持的 FP32 运算中使用 TF32 加速。混合精度 engine 仍按已构建的 FP16/FP32 图执行。当前用于对照的 engine 构建和运行均设置为 0；此前设置不一致时，Myelin 在创建 execution context 时直接报错。实际后端由所选文件中的 `policy.backend` 决定，启动后在 Spark 和 ROS 两端核对同一条 `READY session=… policy=act backend=…`。[NVIDIA cuBLAS 文档](https://docs.nvidia.com/cuda/cublas/index.html) · [上下文创建错误](trt_fp16_r1/context_failure.log)
+
+## 闭环观察与原计划回归清单
+
+实验中，默认随机 reset（初始状态和 seed 均为 null）时，PyTorch 和 TensorRT 都出现过成功局。最近一次 TensorRT 快照为任务 0、初始状态 1、seed 0；该目录 CSV 末尾记录了 227 步成功、随后第 2 至 5 局各 500 步失败。固定起点有助于配对，但各局的在线动作到达时序仍可能不同。CSV 跨实验追加，配置快照会更新，因此不能按整个目录计算按后端区分的成功率。[LIBERO 记录](../../../runs/closed_loop_trt_init00/libero.csv) · [配置快照](../../../runs/closed_loop_trt_init00/config.libero.yaml)
+
+原计划的 “Run microbenchmark and closed-loop regression” 属于 Task 5 的运行时验收。当前进度如下：
+
+| 项目 | 状态 | 比较口径 |
+|---|---|---|
+| 管线延迟 P50/P95/P99 | 已完成，可复用上表 | 两个后端各预热 100 次、测量 1000 次；6.45× 使用同轮禁用 TF32 的 PyTorch P50 作分母 |
+| 在线内存 | 待补 | 分别单独启动两种实际服务，同一工具、相同预热与负载，记录预热后的驻留量、推理峰值及统计范围；Spark 使用统一内存，注明进程或系统口径 |
+| 10 个固定初始状态 | 待补 | 同一任务取状态 0–9，每个状态用同一 seed、相同动作周期和 chunk 执行策略，各后端各跑一局，共 20 局；按后端和状态分目录，记录成功、步数、超时及丢弃情况 |
+
+可以先推进 SmolVLA，把后两项保留为部署回归。若要按原计划关闭 ACT 回归验收，仍需补齐两项。即使两端都达到 10/10，也只能报告这组起点上成功数持平，再单独报告延迟和内存差异。

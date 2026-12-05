@@ -53,6 +53,22 @@ class RuntimeConfigTests(unittest.TestCase):
             self.data['policy']['backend'] = backend
             self.assertEqual(self.load().robot_parameters()['backend_name'], backend)
 
+    def test_smolvla_closed_loop_config(self):
+        path = ROOT / 'config/closed_loop_smolvla.yaml'
+        alias = ROOT / 'spark_inference/edgevla_client/config' / path.name
+        self.assertEqual(load_runtime_config(alias).digest, load_runtime_config(path).digest)
+        self.data = yaml.safe_load(path.read_text())
+        self.assertEqual(self.load().robot_parameters()['policy_name'], 'smolvla')
+        del self.data['policy']['n_action_steps']
+        self.load()
+        for invalid in (True, 0, 201):
+            self.data['policy']['n_action_steps'] = invalid
+            with self.assertRaises(ValueError):
+                self.load()
+        self.data['policy'].update(backend='tensorrt', engine_path='bad.plan', n_action_steps=10)
+        with self.assertRaisesRegex(ValueError, 'Unsupported policy/backend'):
+            self.load()
+
     def test_optional_reset_settings(self):
         settings = self.data['libero']
         for key, invalid in [('seed', 2**32), ('init_state_id', -1)]:

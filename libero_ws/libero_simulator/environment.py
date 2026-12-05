@@ -9,11 +9,12 @@ import hashlib
 import torch
 import random
 class LiberoSimulator:
-    def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256):
+    def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256, smolvla_observation=False):
         self.benchmark_dict = benchmark.get_benchmark_dict()
         self.task_suite = self.benchmark_dict[task_suite_name]()
         self.env = None
         self.task_id = None
+        self.smolvla_observation = smolvla_observation
         self.show_gui = show_gui
         self.camera_height = camera_height
         self.camera_width = camera_width
@@ -23,6 +24,7 @@ class LiberoSimulator:
         """初始化任务环境"""
         self.task_id = task_id
         task = self.task_suite.get_task(task_id)
+        self.task_instruction = task.language
         
         # 拼接完整的 bddl 文件路径
         task_bddl_file = os.path.join(self.bddl_folder, task.problem_folder, task.bddl_file)
@@ -80,6 +82,11 @@ class LiberoSimulator:
         image_main = obs["agentview_image"][::-1,:,:] 
         image_wrist = obs["robot0_eye_in_hand_image"][::-1, :, :]
         
+        if self.smolvla_observation:
+            # LeRobot LIBERO policy inputs rotate both raw views by 180 degrees.
+            image_main = image_main[:, ::-1]
+            image_wrist = image_wrist[:, ::-1]
+
         if self.show_gui:
             img_bgr = cv2.cvtColor(image_main, cv2.COLOR_RGB2BGR)
             cv2.imshow("LIBERO AgentView", img_bgr)
@@ -91,17 +98,18 @@ class LiberoSimulator:
         # (1) 位置 (3维)
         pos = obs["robot0_eef_pos"]
         
-        # (2) 姿态 (4维四元数 -> 3维欧拉角)
+        # ACT 使用 XYZ 欧拉角，SmolVLA 使用 LIBERO 的轴角向量。
         quat = obs["robot0_eef_quat"]
-        euler = R.from_quat(quat).as_euler('xyz', degrees=False)
+        rotation = R.from_quat(quat)
+        orientation = rotation.as_rotvec() if self.smolvla_observation else rotation.as_euler('xyz')
         
         # (3) 夹爪状态 (2维，左右手指分别的 qpos)
         gripper_qpos = obs["robot0_gripper_qpos"]
         
-        # 拼装成真正的 8 维: 3(pos) + 3(euler) + 2(gripper_qpos)
+        # 8 维状态：位置、姿态和两个夹爪关节位置。
         state = np.concatenate([
             pos,
-            euler,
+            orientation,
             gripper_qpos
         ]).astype(np.float32)
         

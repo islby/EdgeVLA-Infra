@@ -17,25 +17,39 @@ def run_server(cfg, on_observation=None):
     csv_filename = cfg.metrics_path("spark")
     metrics_buffer = []
 
-    policy = ACTPolicyWrapper(settings["checkpoint"], device=device)
-    if settings["backend"] == "tensorrt":
-        from edgevla_client.benchmarking.trt_forward import ACTTensorRTForward
+    if settings["name"] == "smolvla":
+        from edgevla_client.policies.smolvla_policy import SmolVLAPolicyWrapper
 
-        print(f"Loading TensorRT engine: {cfg.engine_path}", flush=True)
-        policy.load(forward_model=ACTTensorRTForward(cfg.engine_path, device))
-    else:
+        policy = SmolVLAPolicyWrapper(settings["checkpoint"], device, settings.get("n_action_steps"),
+                                      cfg.data["robot"]["max_chunk_horizon"])
         policy.load()
+    else:
+        policy = ACTPolicyWrapper(settings["checkpoint"], device=device)
+        if settings["backend"] == "tensorrt":
+            from edgevla_client.benchmarking.trt_forward import ACTTensorRTForward
+
+            print(f"Loading TensorRT engine: {cfg.engine_path}", flush=True)
+            policy.load(forward_model=ACTTensorRTForward(cfg.engine_path, device))
+        else:
+            policy.load()
     codec = ProtocolCodec()
+
+    def prepare(sample):
+        inputs = codec.prepare_for_model(sample, device=device)
+        if settings["name"] == "smolvla":
+            inputs["task"] = sample.task_instruction
+        return inputs
+
     if settings["warmup_count"]:
         camera = cfg.data["libero"]["camera"]
         shape = (camera["height"], camera["width"], 3)
         sample = DecodedObservation(
-            observation_id=0, timestamp_ns=0, task_instruction="",
+            observation_id=0, timestamp_ns=0, task_instruction="open the middle drawer of the cabinet",
             images={name: np.zeros(shape, dtype=np.uint8) for name in ("camera_main", "camera_wrist")},
             robot_state=np.zeros(8, dtype=np.float32),
         )
         for _ in range(settings["warmup_count"]):
-            inputs = codec.prepare_for_model(sample, device=device)
+            inputs = prepare(sample)
             policy.predict_action_chunk(inputs)
         if use_cuda:
             torch.cuda.synchronize(device)
@@ -57,6 +71,7 @@ def run_server(cfg, on_observation=None):
         action_step_ns=cfg.action_step_ns,
     )
     server.start()
+    last_task = None
 
     try:
         while server.is_running:
@@ -77,7 +92,10 @@ def run_server(cfg, on_observation=None):
                 # 开始计时 (纯粹测模型推理)
                 t_start = time.perf_counter()
                 
-                model_inputs = codec.prepare_for_model(obs, device=device)
+                if settings["name"] == "smolvla" and obs.task_instruction != last_task:
+                    last_task = obs.task_instruction
+                    print(f"SmolVLA task={last_task!r}", flush=True)
+                model_inputs = prepare(obs)
                 actions = policy.predict_action_chunk(model_inputs)
                 
                 # 强制等待 GPU 计算完成，否则测出来的只是 CPU 下发的耗时

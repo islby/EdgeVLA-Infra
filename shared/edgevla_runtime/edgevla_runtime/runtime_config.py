@@ -125,6 +125,8 @@ def load_runtime_config(path):
     policy = data.get('policy') if isinstance(data, dict) else None
     if isinstance(policy, dict) and ('engine_path' in policy or policy.get('backend') == 'tensorrt'):
         schema = {**SCHEMA, 'policy': {**SCHEMA['policy'], 'engine_path': str}}
+    if isinstance(policy, dict) and policy.get('name') == 'smolvla' and 'n_action_steps' in policy:
+        schema = {**schema, 'policy': {**schema['policy'], 'n_action_steps': (int, 1, None)}}
     libero = data.get('libero') if isinstance(data, dict) else None
     if isinstance(libero, dict):
         reset_rules = {}
@@ -138,8 +140,12 @@ def load_runtime_config(path):
         raise ValueError('Spark readiness and policy ports must be distinct')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', data['experiment']['name']):
         raise ValueError('experiment.name: use a simple directory name')
-    if data['policy']['name'] != 'act' or policy['backend'] not in ('pytorch', 'tensorrt'):
-        raise ValueError('Expected policy.name=act and policy.backend=pytorch or tensorrt')
+    if (policy['name'], policy['backend']) not in {
+        ('act', 'pytorch'), ('act', 'tensorrt'), ('smolvla', 'pytorch'),
+    }:
+        raise ValueError(f"Unsupported policy/backend: {policy['name']}/{policy['backend']}")
+    if policy.get('n_action_steps', 1) > data['robot']['max_chunk_horizon']:
+        raise ValueError('policy.n_action_steps exceeds robot.max_chunk_horizon')
     if policy['backend'] == 'tensorrt' and not re.fullmatch(r'cuda(:[0-9]+)?', policy['device']):
         raise ValueError('TensorRT requires a CUDA policy.device')
     ipc = data['transport']['ipc']
