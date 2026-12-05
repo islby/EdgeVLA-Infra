@@ -14,7 +14,7 @@ transport:
     observations: ipc:///tmp/libero_to_cpp.ipc
 policy:
   name: act
-  backend: tensorrt
+  backend: pytorch
   engine_path: ../spark_inference/runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan
   device: cuda
   checkpoint: AmberHyunKIM/act_libero_goal_task0
@@ -25,7 +25,7 @@ libero:
   task_suite: libero_goal
   task_id: 0
   max_steps: 500
-  num_episodes: 1
+  num_episodes: 5
   show_gui: true
   camera:
     height: 256

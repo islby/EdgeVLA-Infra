@@ -125,6 +125,13 @@ def load_runtime_config(path):
     policy = data.get('policy') if isinstance(data, dict) else None
     if isinstance(policy, dict) and ('engine_path' in policy or policy.get('backend') == 'tensorrt'):
         schema = {**SCHEMA, 'policy': {**SCHEMA['policy'], 'engine_path': str}}
+    libero = data.get('libero') if isinstance(data, dict) else None
+    if isinstance(libero, dict):
+        reset_rules = {}
+        for key, upper in (('init_state_id', None), ('seed', 2**32 - 1)):
+            if key in libero:
+                reset_rules[key] = type(None) if libero[key] is None else (int, 0, upper)
+        schema = {**schema, 'libero': {**schema['libero'], **reset_rules}}
     _validate(data, schema)
     spark = data['transport']['spark']
     if spark['ready_port'] == spark['port']:

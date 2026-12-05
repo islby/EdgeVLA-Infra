@@ -38,7 +38,11 @@ def main():
         task_suite_name=settings["task_suite"], show_gui=False,
         camera_height=camera["height"], camera_width=camera["width"],
     )
-    reset_kwargs = dict(task_id=settings["task_id"], init_state_id=args.init_state_id, seed=args.seed)
+    reset_kwargs = {
+        "task_id": settings["task_id"],
+        "init_state_id": settings.get("init_state_id") if args.init_state_id is None else args.init_state_id,
+        "seed": settings.get("seed") if args.seed is None else args.seed,
+    }
     print(f"LIBERO reset 参数: {reset_kwargs}")
     obs_dict = simulator.reset(**reset_kwargs)
     executor = get_executor(model_type, 7, settings["executor"]["temporal_ensemble_k"])

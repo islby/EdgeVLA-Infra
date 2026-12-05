@@ -53,6 +53,19 @@ class RuntimeConfigTests(unittest.TestCase):
             self.data['policy']['backend'] = backend
             self.assertEqual(self.load().robot_parameters()['backend_name'], backend)
 
+    def test_optional_reset_settings(self):
+        settings = self.data['libero']
+        for key, invalid in [('seed', 2**32), ('init_state_id', -1)]:
+            for value in (None, 0, 1):
+                settings[key] = value
+                self.assertEqual(self.load().data['libero'][key], value)
+            for value in (invalid, True, '0'):
+                settings[key] = value
+                with self.assertRaises(ValueError):
+                    self.load()
+            del settings[key]
+            self.load()
+
     def test_invalid_config(self):
         cases = [('timing', 'action_hz', 0), ('timing', 'action_hz', float('nan')),
                  ('timing', 'action_hz', True), ('policy', 'backend', 'tensorrt'),
