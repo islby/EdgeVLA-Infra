@@ -113,11 +113,15 @@ class LiberoSimulator:
             gripper_qpos
         ]).astype(np.float32)
         
-        return {
+        observation = {
             "image_main": image_main, 
             "image_wrist": image_wrist, 
             "state": state
         }
+
+        if self.smolvla_observation:
+            observation["joint_positions"] = np.asarray(obs["robot0_joint_pos"]).copy()
+        return observation
 
     def step(self, action):
         """执行一步动作 (7维 EEF 增量)"""

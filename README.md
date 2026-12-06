@@ -20,7 +20,7 @@ Ubuntu 上的 LIBERO 采集双相机图像、机器人状态和任务指令。RO
 
 **动作校验与超时。** 桥接要求每步 7 维、步数在 `1..robot.max_chunk_horizon` 内、元素数与形状相符、数值有限，且 `action_step_ns` 与配置一致。ROS 定时器检查两端看门狗。Spark 回复超时时，每次超时事件请求网络线程发送一次单步全零动作。LIBERO 观测超时时记录限频告警。
 
-**执行与重新规划。** 何时发送下一帧由 LIBERO runner 决定。ACT 可以在执行已有动作时发送新观测，并融合重叠的动作块。当前 SmolVLA 顺序执行返回的动作前缀，队列为空时请求下一块，等待回复期间跳过仿真步进。两种方式共用上述通道，C++ 桥接收到观测即可在有效会话内转发，无须等待上一块执行完成。[LIBERO 控制循环](libero_ws/libero_simulator/simulator_runner.py)
+**执行与重新规划。** 何时发送下一帧由 LIBERO runner 决定。ACT 可以在执行已有动作时发送新观测，并融合重叠的动作块。SmolVLA 在动作队列低于阈值时提前请求，等待期间继续消费已有动作，按实际执行步数对齐并合并回复。两种方式共用上述通道，C++ 桥接收到观测即可在有效会话内转发，无须等待上一块执行完成。[LIBERO 控制循环](libero_ws/libero_simulator/simulator_runner.py)
 
 ## Ubuntu + DGX Spark 运行手册
 
@@ -91,9 +91,11 @@ SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。�
 
 ### SmolVLA PyTorch 闭环
 
-三个终端均使用 `CFG="$PWD/config/closed_loop_smolvla.yaml"`，启动顺序和命令与上节相同。Spark 环境需要 LeRobot 的 SmolVLA 依赖，并能读取 checkpoint 和配套 tokenizer。Spark 加载 `lerobot/smolvla_libero` 后打印模型预测长度和本轮执行步数。首轮配置使用 `libero_goal` task 0、初态 1、seed 0，运行一个 episode。检查 READY 中的 `policy=smolvla backend=pytorch` 和 Spark 首帧的英文任务指令。
+三个终端均使用 `CFG="$PWD/config/closed_loop_smolvla.yaml"`，启动顺序和命令与上节相同。Spark 环境需要 LeRobot 的 SmolVLA 依赖，并能读取 checkpoint 和配套 tokenizer。Spark 加载 `lerobot/smolvla_libero` 后打印模型预测长度和本轮执行步数。任务、初态和 seed 由本次 YAML 决定。检查 READY 中的 `policy=smolvla backend=pytorch` 和 Spark 首帧的英文任务指令。
 
-`policy.n_action_steps: 10` 表示 Spark 返回预测块的前 10 步，LIBERO 顺序执行完再请求新观测。等待回复时仿真暂停。省略该字段会使用 checkpoint 默认值。每步间隔由 `timing.action_hz` 决定。各端日志位于本机的 `runs/closed_loop_smolvla_r1/`。
+`policy.n_action_steps: 10` 表示 Spark 返回 10 步动作。Ubuntu 每个控制周期检查剩余步数与最近收到的完整动作块长度之比。默认 `refill_fraction: 0.7`，10 步块剩 6 步时首次低于阈值。如果当前机械臂关节位置与上次请求的欧氏距离小于 `joint_distance_threshold`，会跳过近似重复观测。空队列会绕过相似度过滤。每次只跟踪一个请求，等待期间继续执行已有动作；队列耗尽时暂停仿真步进。每步间隔由 `timing.action_hz` 决定。[SmolVLA 论文 §3.3](https://arxiv.org/html/2506.01844v1#S3.SS3)
+
+收到匹配回复后，Ubuntu 按请求后已执行的仿真步数跳过新块的过期前缀，对同一步的旧、新动作取等权平均，并追加新块尾部。日志中的 `elapsed_steps` 是推理往返期间实际执行的步数，`overlap` 是参与融合的步数。关节距离阈值 0.001 和等权平均是本项目的实现选择。异步实验日志默认写入 `runs/closed_loop_smolvla_async_r1/`。
 
 ### ACT 双输出 TensorRT 闭环（与 PyTorch 配对）
 

@@ -129,6 +129,14 @@ def load_runtime_config(path):
         schema = {**schema, 'policy': {**schema['policy'], 'n_action_steps': (int, 1, None)}}
     libero = data.get('libero') if isinstance(data, dict) else None
     if isinstance(libero, dict):
+        executor = libero.get('executor')
+        if isinstance(executor, dict) and isinstance(policy, dict) and policy.get('name') == 'smolvla':
+            executor.setdefault('refill_fraction', 0.7)
+            executor.setdefault('joint_distance_threshold', 0.001)
+            rules = {'refill_fraction': (float, 0, 1), 'joint_distance_threshold': (float, 0, None)}
+            if 'temporal_ensemble_k' in executor:  # Older SmolVLA YAML shared the ACT executor schema.
+                rules.update(SCHEMA['libero']['executor'])
+            schema = {**schema, 'libero': {**schema['libero'], 'executor': rules}}
         reset_rules = {}
         for key, upper in (('init_state_id', None), ('seed', 2**32 - 1)):
             if key in libero:
@@ -144,6 +152,8 @@ def load_runtime_config(path):
         ('act', 'pytorch'), ('act', 'tensorrt'), ('smolvla', 'pytorch'),
     }:
         raise ValueError(f"Unsupported policy/backend: {policy['name']}/{policy['backend']}")
+    if policy['name'] == 'smolvla' and libero['executor']['refill_fraction'] == 0:
+        raise ValueError('SmolVLA refill_fraction must be positive')
     if policy.get('n_action_steps', 1) > data['robot']['max_chunk_horizon']:
         raise ValueError('policy.n_action_steps exceeds robot.max_chunk_horizon')
     if policy['backend'] == 'tensorrt' and not re.fullmatch(r'cuda(:[0-9]+)?', policy['device']):
