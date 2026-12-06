@@ -1,7 +1,7 @@
 schema_version: 1
 
 experiment:
-  name: closed_loop_smolvla_async_r1
+  name: smolvla_async_goal1_init1_seed0_r1
 
 timing:
   action_hz: 10.0
