@@ -1,0 +1,40 @@
+{
+  "task_suite": "libero_goal",
+  "task_id": 0,
+  "init_state_id": 0,
+  "seed": 0,
+  "environment_instruction": "open the middle drawer of the cabinet",
+  "agent_goal": "Put the black bowl in the middle drawer of the cabinet.",
+  "method": "SmolVLA camera orientation, same reset, only middle drawer slide qpos changed; sim.forward, forced observable refresh, no physics step.",
+  "joint": "wooden_cabinet_1_middle_level",
+  "bowl_xyz_m": [
+    -0.08704877479846271,
+    0.004302187199802385,
+    0.97
+  ],
+  "robot_state": [
+    -0.21858227252960205,
+    0.01290804147720337,
+    1.171299934387207,
+    3.1195404529571533,
+    0.09767135232686996,
+    -0.084995798766613,
+    0.020833000540733337,
+    -0.020833000540733337
+  ],
+  "jpeg_quality": 80,
+  "samples": [
+    {
+      "sample": "sample_a",
+      "drawer": "closed",
+      "drawer_qpos_m": 0.0,
+      "expected_skill": "open_middle_drawer"
+    },
+    {
+      "sample": "sample_b",
+      "drawer": "open",
+      "drawer_qpos_m": -0.15,
+      "expected_skill": "place_black_bowl_in_middle_drawer"
+    }
+  ]
+}

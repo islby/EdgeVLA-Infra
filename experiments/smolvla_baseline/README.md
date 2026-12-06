@@ -37,3 +37,5 @@ Ubuntu 在 10 步队列剩余少于 7 步且关节位置变化达到阈值时发
 ## 向 Task 7 交接
 
 System 1 已能独立完成从任务文本和双相机观测到动作执行、结束和 reset 的闭环。Task 7 将在端口 5556 增加事件驱动的 AgentClient，首先用模拟服务验证超时期间控制循环可继续运行，以及旧 episode 或旧 attempt 的回复会被拒绝。当前协议已定义请求、决策及枚举；决策与发起请求的关联规则仍需落实。Task 8 再接入 Qwen 和受限状态机。[现有 Agent 协议](../../robotlab_ws/protocol/proto/agent.proto)
+
+后续实现将 Agent 与 READY 合并到 5554 控制端口。接口与验证结果见 [Task 7 实验记录](../../runs/task7/README.md)。
