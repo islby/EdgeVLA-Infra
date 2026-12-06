@@ -77,6 +77,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_agent_2eproto::offsets[] PROTO
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentRequest, remaining_actions_),
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentRequest, action_step_ns_),
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentRequest, images_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentRequest, active_skill_id_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -86,10 +87,12 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_agent_2eproto::offsets[] PROTO
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, command_),
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, reason_),
   PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, confidence_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, skill_id_),
+  PROTOBUF_FIELD_OFFSET(::edgevla::v1::AgentDecision, request_id_),
 };
 static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, sizeof(::edgevla::v1::AgentRequest)},
-  { 13, -1, sizeof(::edgevla::v1::AgentDecision)},
+  { 14, -1, sizeof(::edgevla::v1::AgentDecision)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -99,22 +102,24 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
 
 const char descriptor_table_protodef_agent_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\013agent.proto\022\nedgevla.v1\032\014common.proto\032"
-  "\021observation.proto\"\201\002\n\014AgentRequest\022\"\n\006h"
+  "\021observation.proto\"\232\002\n\014AgentRequest\022\"\n\006h"
   "eader\030\001 \001(\0132\022.edgevla.v1.Header\022\022\n\nepiso"
   "de_id\030\002 \001(\005\022\030\n\020task_instruction\030\003 \001(\t\0223\n"
   "\017execution_state\030\004 \001(\0162\032.edgevla.v1.Exec"
   "utionState\022\017\n\007attempt\030\005 \001(\005\022\031\n\021remaining"
   "_actions\030\006 \001(\005\022\026\n\016action_step_ns\030\007 \001(\004\022&"
-  "\n\006images\030\010 \003(\0132\026.edgevla.v1.ImageFrame\"\202"
-  "\001\n\rAgentDecision\022\"\n\006header\030\001 \001(\0132\022.edgev"
-  "la.v1.Header\022)\n\007command\030\002 \001(\0162\030.edgevla."
-  "v1.AgentCommand\022\016\n\006reason\030\003 \001(\t\022\022\n\nconfi"
-  "dence\030\004 \001(\002*V\n\014AgentCommand\022\027\n\023COMMAND_U"
-  "NSPECIFIED\020\000\022\t\n\005START\020\001\022\014\n\010CONTINUE\020\002\022\t\n"
-  "\005RETRY\020\003\022\t\n\005ABORT\020\004*p\n\016ExecutionState\022\025\n"
-  "\021STATE_UNSPECIFIED\020\000\022\010\n\004IDLE\020\001\022\013\n\007RUNNIN"
-  "G\020\002\022\013\n\007SUCCESS\020\003\022\013\n\007TIMEOUT\020\004\022\013\n\007STALLED"
-  "\020\005\022\t\n\005FAULT\020\006b\006proto3"
+  "\n\006images\030\010 \003(\0132\026.edgevla.v1.ImageFrame\022\027"
+  "\n\017active_skill_id\030\t \001(\t\"\250\001\n\rAgentDecisio"
+  "n\022\"\n\006header\030\001 \001(\0132\022.edgevla.v1.Header\022)\n"
+  "\007command\030\002 \001(\0162\030.edgevla.v1.AgentCommand"
+  "\022\016\n\006reason\030\003 \001(\t\022\022\n\nconfidence\030\004 \001(\002\022\020\n\010"
+  "skill_id\030\005 \001(\t\022\022\n\nrequest_id\030\006 \001(\004*V\n\014Ag"
+  "entCommand\022\027\n\023COMMAND_UNSPECIFIED\020\000\022\t\n\005S"
+  "TART\020\001\022\014\n\010CONTINUE\020\002\022\t\n\005RETRY\020\003\022\t\n\005ABORT"
+  "\020\004*p\n\016ExecutionState\022\025\n\021STATE_UNSPECIFIE"
+  "D\020\000\022\010\n\004IDLE\020\001\022\013\n\007RUNNING\020\002\022\013\n\007SUCCESS\020\003\022"
+  "\013\n\007TIMEOUT\020\004\022\013\n\007STALLED\020\005\022\t\n\005FAULT\020\006b\006pr"
+  "oto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_agent_2eproto_deps[2] = {
   &::descriptor_table_common_2eproto,
@@ -126,7 +131,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_age
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_agent_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_agent_2eproto = {
-  false, false, descriptor_table_protodef_agent_2eproto, "agent.proto", 661,
+  false, false, descriptor_table_protodef_agent_2eproto, "agent.proto", 724,
   &descriptor_table_agent_2eproto_once, descriptor_table_agent_2eproto_sccs, descriptor_table_agent_2eproto_deps, 2, 2,
   schemas, file_default_instances, TableStruct_agent_2eproto::offsets,
   file_level_metadata_agent_2eproto, 2, file_level_enum_descriptors_agent_2eproto, file_level_service_descriptors_agent_2eproto,
@@ -213,6 +218,11 @@ AgentRequest::AgentRequest(const AgentRequest& from)
     task_instruction_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_task_instruction(),
       GetArena());
   }
+  active_skill_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_active_skill_id().empty()) {
+    active_skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_active_skill_id(),
+      GetArena());
+  }
   if (from._internal_has_header()) {
     header_ = new ::edgevla::v1::Header(*from.header_);
   } else {
@@ -227,6 +237,7 @@ AgentRequest::AgentRequest(const AgentRequest& from)
 void AgentRequest::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_AgentRequest_agent_2eproto.base);
   task_instruction_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  active_skill_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&header_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&action_step_ns_) -
       reinterpret_cast<char*>(&header_)) + sizeof(action_step_ns_));
@@ -241,6 +252,7 @@ AgentRequest::~AgentRequest() {
 void AgentRequest::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
   task_instruction_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  active_skill_id_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete header_;
 }
 
@@ -267,6 +279,7 @@ void AgentRequest::Clear() {
 
   images_.Clear();
   task_instruction_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  active_skill_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   if (GetArena() == nullptr && header_ != nullptr) {
     delete header_;
   }
@@ -347,6 +360,15 @@ const char* AgentRequest::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_I
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<66>(ptr));
+        } else goto handle_unusual;
+        continue;
+      // string active_skill_id = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 74)) {
+          auto str = _internal_mutable_active_skill_id();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "edgevla.v1.AgentRequest.active_skill_id"));
+          CHK_(ptr);
         } else goto handle_unusual;
         continue;
       default: {
@@ -434,6 +456,16 @@ failure:
       InternalWriteMessage(8, this->_internal_images(i), target, stream);
   }
 
+  // string active_skill_id = 9;
+  if (this->active_skill_id().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_active_skill_id().data(), static_cast<int>(this->_internal_active_skill_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "edgevla.v1.AgentRequest.active_skill_id");
+    target = stream->WriteStringMaybeAliased(
+        9, this->_internal_active_skill_id(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -462,6 +494,13 @@ size_t AgentRequest::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_task_instruction());
+  }
+
+  // string active_skill_id = 9;
+  if (this->active_skill_id().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_active_skill_id());
   }
 
   // .edgevla.v1.Header header = 1;
@@ -540,6 +579,9 @@ void AgentRequest::MergeFrom(const AgentRequest& from) {
   if (from.task_instruction().size() > 0) {
     _internal_set_task_instruction(from._internal_task_instruction());
   }
+  if (from.active_skill_id().size() > 0) {
+    _internal_set_active_skill_id(from._internal_active_skill_id());
+  }
   if (from.has_header()) {
     _internal_mutable_header()->::edgevla::v1::Header::MergeFrom(from._internal_header());
   }
@@ -583,6 +625,7 @@ void AgentRequest::InternalSwap(AgentRequest* other) {
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   images_.InternalSwap(&other->images_);
   task_instruction_.Swap(&other->task_instruction_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  active_skill_id_.Swap(&other->active_skill_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(AgentRequest, action_step_ns_)
       + sizeof(AgentRequest::action_step_ns_)
@@ -631,23 +674,29 @@ AgentDecision::AgentDecision(const AgentDecision& from)
     reason_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_reason(),
       GetArena());
   }
+  skill_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (!from._internal_skill_id().empty()) {
+    skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_skill_id(),
+      GetArena());
+  }
   if (from._internal_has_header()) {
     header_ = new ::edgevla::v1::Header(*from.header_);
   } else {
     header_ = nullptr;
   }
   ::memcpy(&command_, &from.command_,
-    static_cast<size_t>(reinterpret_cast<char*>(&confidence_) -
-    reinterpret_cast<char*>(&command_)) + sizeof(confidence_));
+    static_cast<size_t>(reinterpret_cast<char*>(&request_id_) -
+    reinterpret_cast<char*>(&command_)) + sizeof(request_id_));
   // @@protoc_insertion_point(copy_constructor:edgevla.v1.AgentDecision)
 }
 
 void AgentDecision::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_AgentDecision_agent_2eproto.base);
   reason_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  skill_id_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&header_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&confidence_) -
-      reinterpret_cast<char*>(&header_)) + sizeof(confidence_));
+      reinterpret_cast<char*>(&request_id_) -
+      reinterpret_cast<char*>(&header_)) + sizeof(request_id_));
 }
 
 AgentDecision::~AgentDecision() {
@@ -659,6 +708,7 @@ AgentDecision::~AgentDecision() {
 void AgentDecision::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
   reason_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  skill_id_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (this != internal_default_instance()) delete header_;
 }
 
@@ -684,13 +734,14 @@ void AgentDecision::Clear() {
   (void) cached_has_bits;
 
   reason_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  skill_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   if (GetArena() == nullptr && header_ != nullptr) {
     delete header_;
   }
   header_ = nullptr;
   ::memset(&command_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&confidence_) -
-      reinterpret_cast<char*>(&command_)) + sizeof(confidence_));
+      reinterpret_cast<char*>(&request_id_) -
+      reinterpret_cast<char*>(&command_)) + sizeof(request_id_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -731,6 +782,22 @@ const char* AgentDecision::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 37)) {
           confidence_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
           ptr += sizeof(float);
+        } else goto handle_unusual;
+        continue;
+      // string skill_id = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 42)) {
+          auto str = _internal_mutable_skill_id();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "edgevla.v1.AgentDecision.skill_id"));
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // uint64 request_id = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 48)) {
+          request_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else goto handle_unusual;
         continue;
       default: {
@@ -792,6 +859,22 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteFloatToArray(4, this->_internal_confidence(), target);
   }
 
+  // string skill_id = 5;
+  if (this->skill_id().size() > 0) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_skill_id().data(), static_cast<int>(this->_internal_skill_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "edgevla.v1.AgentDecision.skill_id");
+    target = stream->WriteStringMaybeAliased(
+        5, this->_internal_skill_id(), target);
+  }
+
+  // uint64 request_id = 6;
+  if (this->request_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(6, this->_internal_request_id(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -815,6 +898,13 @@ size_t AgentDecision::ByteSizeLong() const {
         this->_internal_reason());
   }
 
+  // string skill_id = 5;
+  if (this->skill_id().size() > 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_skill_id());
+  }
+
   // .edgevla.v1.Header header = 1;
   if (this->has_header()) {
     total_size += 1 +
@@ -831,6 +921,13 @@ size_t AgentDecision::ByteSizeLong() const {
   // float confidence = 4;
   if (!(this->confidence() <= 0 && this->confidence() >= 0)) {
     total_size += 1 + 4;
+  }
+
+  // uint64 request_id = 6;
+  if (this->request_id() != 0) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
+        this->_internal_request_id());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -867,6 +964,9 @@ void AgentDecision::MergeFrom(const AgentDecision& from) {
   if (from.reason().size() > 0) {
     _internal_set_reason(from._internal_reason());
   }
+  if (from.skill_id().size() > 0) {
+    _internal_set_skill_id(from._internal_skill_id());
+  }
   if (from.has_header()) {
     _internal_mutable_header()->::edgevla::v1::Header::MergeFrom(from._internal_header());
   }
@@ -875,6 +975,9 @@ void AgentDecision::MergeFrom(const AgentDecision& from) {
   }
   if (!(from.confidence() <= 0 && from.confidence() >= 0)) {
     _internal_set_confidence(from._internal_confidence());
+  }
+  if (from.request_id() != 0) {
+    _internal_set_request_id(from._internal_request_id());
   }
 }
 
@@ -900,9 +1003,10 @@ void AgentDecision::InternalSwap(AgentDecision* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   reason_.Swap(&other->reason_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  skill_id_.Swap(&other->skill_id_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(AgentDecision, confidence_)
-      + sizeof(AgentDecision::confidence_)
+      PROTOBUF_FIELD_OFFSET(AgentDecision, request_id_)
+      + sizeof(AgentDecision::request_id_)
       - PROTOBUF_FIELD_OFFSET(AgentDecision, header_)>(
           reinterpret_cast<char*>(&header_),
           reinterpret_cast<char*>(&other->header_));

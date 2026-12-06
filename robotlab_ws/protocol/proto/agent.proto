@@ -37,6 +37,7 @@ message AgentRequest {
     int32 remaining_actions = 6;     // 动作队列还剩多少步 
     uint64 action_step_ns = 7;
     repeated ImageFrame images = 8;  // 附带当前画面 (复用 observation.proto 的 ImageFrame)
+    string active_skill_id = 9;
 }
 
 // Spark 发给 Ubuntu 的 Agent 决策
@@ -45,4 +46,6 @@ message AgentDecision {
     AgentCommand command = 2;
     string reason = 3;               // 为什么做这个决定
     float confidence = 4;
+    string skill_id = 5;     // Required for START.
+    uint64 request_id = 6;   // AgentRequest.header.message_id.
 }

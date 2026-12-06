@@ -26,19 +26,19 @@ from . import common_pb2 as common__pb2
 from . import observation_pb2 as observation__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0b\x61gent.proto\x12\nedgevla.v1\x1a\x0c\x63ommon.proto\x1a\x11observation.proto\"\x81\x02\n\x0c\x41gentRequest\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12\x12\n\nepisode_id\x18\x02 \x01(\x05\x12\x18\n\x10task_instruction\x18\x03 \x01(\t\x12\x33\n\x0f\x65xecution_state\x18\x04 \x01(\x0e\x32\x1a.edgevla.v1.ExecutionState\x12\x0f\n\x07\x61ttempt\x18\x05 \x01(\x05\x12\x19\n\x11remaining_actions\x18\x06 \x01(\x05\x12\x16\n\x0e\x61\x63tion_step_ns\x18\x07 \x01(\x04\x12&\n\x06images\x18\x08 \x03(\x0b\x32\x16.edgevla.v1.ImageFrame\"\x82\x01\n\rAgentDecision\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12)\n\x07\x63ommand\x18\x02 \x01(\x0e\x32\x18.edgevla.v1.AgentCommand\x12\x0e\n\x06reason\x18\x03 \x01(\t\x12\x12\n\nconfidence\x18\x04 \x01(\x02*V\n\x0c\x41gentCommand\x12\x17\n\x13\x43OMMAND_UNSPECIFIED\x10\x00\x12\t\n\x05START\x10\x01\x12\x0c\n\x08\x43ONTINUE\x10\x02\x12\t\n\x05RETRY\x10\x03\x12\t\n\x05\x41\x42ORT\x10\x04*p\n\x0e\x45xecutionState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x08\n\x04IDLE\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\x0b\n\x07SUCCESS\x10\x03\x12\x0b\n\x07TIMEOUT\x10\x04\x12\x0b\n\x07STALLED\x10\x05\x12\t\n\x05\x46\x41ULT\x10\x06\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x0b\x61gent.proto\x12\nedgevla.v1\x1a\x0c\x63ommon.proto\x1a\x11observation.proto\"\x9a\x02\n\x0c\x41gentRequest\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12\x12\n\nepisode_id\x18\x02 \x01(\x05\x12\x18\n\x10task_instruction\x18\x03 \x01(\t\x12\x33\n\x0f\x65xecution_state\x18\x04 \x01(\x0e\x32\x1a.edgevla.v1.ExecutionState\x12\x0f\n\x07\x61ttempt\x18\x05 \x01(\x05\x12\x19\n\x11remaining_actions\x18\x06 \x01(\x05\x12\x16\n\x0e\x61\x63tion_step_ns\x18\x07 \x01(\x04\x12&\n\x06images\x18\x08 \x03(\x0b\x32\x16.edgevla.v1.ImageFrame\x12\x17\n\x0f\x61\x63tive_skill_id\x18\t \x01(\t\"\xa8\x01\n\rAgentDecision\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12)\n\x07\x63ommand\x18\x02 \x01(\x0e\x32\x18.edgevla.v1.AgentCommand\x12\x0e\n\x06reason\x18\x03 \x01(\t\x12\x12\n\nconfidence\x18\x04 \x01(\x02\x12\x10\n\x08skill_id\x18\x05 \x01(\t\x12\x12\n\nrequest_id\x18\x06 \x01(\x04*V\n\x0c\x41gentCommand\x12\x17\n\x13\x43OMMAND_UNSPECIFIED\x10\x00\x12\t\n\x05START\x10\x01\x12\x0c\n\x08\x43ONTINUE\x10\x02\x12\t\n\x05RETRY\x10\x03\x12\t\n\x05\x41\x42ORT\x10\x04*p\n\x0e\x45xecutionState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x08\n\x04IDLE\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\x0b\n\x07SUCCESS\x10\x03\x12\x0b\n\x07TIMEOUT\x10\x04\x12\x0b\n\x07STALLED\x10\x05\x12\t\n\x05\x46\x41ULT\x10\x06\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'agent_pb2', _globals)
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
-  _globals['_AGENTCOMMAND']._serialized_start=453
-  _globals['_AGENTCOMMAND']._serialized_end=539
-  _globals['_EXECUTIONSTATE']._serialized_start=541
-  _globals['_EXECUTIONSTATE']._serialized_end=653
+  _globals['_AGENTCOMMAND']._serialized_start=516
+  _globals['_AGENTCOMMAND']._serialized_end=602
+  _globals['_EXECUTIONSTATE']._serialized_start=604
+  _globals['_EXECUTIONSTATE']._serialized_end=716
   _globals['_AGENTREQUEST']._serialized_start=61
-  _globals['_AGENTREQUEST']._serialized_end=318
-  _globals['_AGENTDECISION']._serialized_start=321
-  _globals['_AGENTDECISION']._serialized_end=451
+  _globals['_AGENTREQUEST']._serialized_end=343
+  _globals['_AGENTDECISION']._serialized_start=346
+  _globals['_AGENTDECISION']._serialized_end=514
 # @@protoc_insertion_point(module_scope)

@@ -6,6 +6,8 @@ import os
 import argparse
 import csv
 from edgevla_runtime import load_runtime_config
+from libero_simulator.agent_client import AgentClient, SKILLS
+from libero_simulator.proto.observation_pb2 import RobotObservation
 from libero_simulator.async_metrics import AsyncEpisodeMetrics
 from libero_simulator.environment import LiberoSimulator
 from libero_simulator.observation import ObservationSerializer
@@ -27,6 +29,8 @@ def main():
     parser.add_argument("--config", required=True, help="Path to the shared runtime.yaml")
     parser.add_argument("--init-state-id", type=int, help="LIBERO initial state index for every episode")
     parser.add_argument("--seed", type=int, help="Random seed used at every environment reset")
+    parser.add_argument("--rule-agent", action="store_true", help="Wait for a rule Agent START before each SmolVLA episode")
+    parser.add_argument("--agent-timeout-s", type=float, default=5.0)
     args = parser.parse_args()
     cfg = load_runtime_config(args.config)
     cfg.prepare_run("libero")
@@ -34,6 +38,8 @@ def main():
     camera = settings["camera"]
     model_type = cfg.data["policy"]["name"]
     is_smolvla = model_type == "smolvla"
+    if args.rule_agent and (not is_smolvla or not 0 < args.agent_timeout_s < float("inf")):
+        parser.error("--rule-agent requires SmolVLA and a positive finite decision timeout")
     exp_name = cfg.data["experiment"]["name"]
 
     # The C++ bridge owns bind(); this client must not unlink live IPC sockets.
@@ -79,9 +85,15 @@ def main():
     last_step_time = time.monotonic()
     obs_id = 0
 
+    agent = None
+    skill_id = None
+    if args.rule_agent:
+        spark = cfg.data["transport"]["spark"]
+        agent = AgentClient(context, f"tcp://{spark['host']}:{spark['ready_port']}", args.agent_timeout_s)
+
     def encode_observation():
         return ObservationSerializer.serialize(
-            obs_dict, obs_id, time.monotonic_ns(), task_instruction=simulator.task_instruction,
+            obs_dict, obs_id, time.monotonic_ns(), task_instruction=SKILLS[skill_id] if skill_id else simulator.task_instruction,
             jpeg_quality=camera["jpeg_quality"],
         )
 
@@ -141,6 +153,16 @@ def main():
                         executor.push_chunk(actions)
                         print(f"✅ [Ep {episode_count+1} | Step {step_count}] 采用最新 Chunk, ID: {chunk.header.message_id}")
 
+                if agent is not None and skill_id is None:
+                    if agent.deadline is None:
+                        observation = RobotObservation.FromString(encode_observation())
+                        agent.request_start(episode_count + 1, observation, cfg.action_step_ns)
+                        print(f"[Agent] waiting for START request={agent.request_id}", flush=True)
+                    skill_id = agent.poll_start()
+                    if skill_id is None:
+                        continue
+                    print(f"[Agent] START request={agent.request_id} skill={skill_id}", flush=True)
+
                 if is_smolvla:
                     joints = obs_dict["joint_positions"]
                     if executor.needs_observation(joints):
@@ -198,6 +220,7 @@ def main():
                         print(f"🎉 实验跑满 {settings['num_episodes']} 局，准备退出！")
                         break 
                         
+                    skill_id = None
                     obs_dict = simulator.reset(**reset_kwargs)
                     executor.clear()
                     pending_payload = None
@@ -235,6 +258,8 @@ def main():
             metrics.save(csv_filename.parent, step_count, "interrupted", time.monotonic())
         print("\n收到强制中断信号 (Ctrl+C)...")
     finally:
+        if agent is not None:
+            agent.close()
         csv_file.close()
         action_sub.close(linger=0)
         obs_pub.close(linger=0)

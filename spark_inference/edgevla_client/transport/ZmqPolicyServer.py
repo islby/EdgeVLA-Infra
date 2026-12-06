@@ -1,19 +1,35 @@
+from concurrent.futures import ThreadPoolExecutor
+import logging
 import threading
 import uuid
 
 import zmq
 from google.protobuf.message import DecodeError
 
-from edgevla_client.transport import control_pb2
+from edgevla_client.transport import agent_pb2, control_pb2
+
+
+def drawer_rule(request):
+    decision = agent_pb2.AgentDecision(request_id=request.header.message_id)
+    if (request.execution_state == agent_pb2.IDLE and not request.active_skill_id
+            and request.task_instruction.strip().lower() == "open the middle drawer of the cabinet"):
+        decision.command = agent_pb2.START
+        decision.skill_id = "open_middle_drawer"
+    else:
+        decision.command = agent_pb2.ABORT
+        decision.reason = "Unsupported goal or skill state"
+    return decision
 
 
 class ZmqPolicyServer:
     """Serve READY and policy traffic on separate sockets so inference cannot delay readiness probes."""
 
-    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns):
+    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule):
         self.context = zmq.Context()
         self.socket = self.context.socket(zmq.ROUTER)
-        self.control = self.context.socket(zmq.REP)
+        self.control = self.context.socket(zmq.ROUTER)
+        self.agent_handler = agent_handler
+        self.agent_enabled = policy_name == "smolvla"
         self.is_running = False
         self._stopping = threading.Event()
         self._control_thread = None
@@ -30,7 +46,7 @@ class ZmqPolicyServer:
             raise
 
     def start(self):
-        self._control_thread = threading.Thread(target=self._serve_hello, name="ready-rep")
+        self._control_thread = threading.Thread(target=self._serve_control, name="control-router")
         self._control_thread.start()
         self.is_running = True
         ready = control_pb2.Ready.FromString(self.ready)
@@ -45,22 +61,51 @@ class ZmqPolicyServer:
         self.control.close(linger=0)
         self.context.term()
 
-    def _serve_hello(self):
-        while not self._stopping.is_set():
-            if self.control.poll(100):
-                self._answer_hello()
-
-    def _answer_hello(self):
-        frames = self.control.recv_multipart()
-        hello = control_pb2.Hello()
-        if len(frames) == 1:
-            try:
-                hello.ParseFromString(frames[0])
-            except DecodeError:
-                hello.Clear()
-        # REP must reply even to malformed requests. An empty Ready fails validation.
-        valid = hello.protocol_version == 1 and bool(hello.client_name)
-        self.control.send(self.ready if valid else b"")
+    def _serve_control(self):
+        # This thread owns all control socket I/O, including delayed replies.
+        pending = None
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            while not self._stopping.is_set():
+                if pending is not None:
+                    future, route, request_id = pending
+                    if future.done():
+                        try:
+                            decision = future.result()
+                        except Exception:
+                            logging.exception("Agent decision failed")
+                            decision = agent_pb2.AgentDecision(command=agent_pb2.ABORT,
+                                                               reason="Agent decision failed")
+                        decision.request_id = request_id
+                        self.control.send_multipart(route + [decision.SerializeToString()])
+                        pending = None
+                if not self.control.poll(10 if pending else 100):
+                    continue
+                frames = self.control.recv_multipart()
+                # REQ may include a binary correlation ID before the empty delimiter.
+                try:
+                    split = frames.index(b"", 1) + 1
+                except ValueError:
+                    continue
+                envelope, body = frames[:split], frames[split:]
+                reply = b""
+                try:
+                    if len(body) == 1:
+                        hello = control_pb2.Hello.FromString(body[0])
+                        if hello.protocol_version == 1 and hello.client_name:
+                            reply = self.ready
+                    elif len(body) == 2 and body[0] == b"agent.v1":
+                        request = agent_pb2.AgentRequest.FromString(body[1])
+                        request_id = request.header.message_id
+                        if (self.agent_enabled and pending is None and request_id
+                                and request.header.protocol_version == 1):
+                            future = worker.submit(self.agent_handler, request)
+                            pending = future, envelope, request_id
+                            continue
+                        reply = agent_pb2.AgentDecision(request_id=request_id, command=agent_pb2.ABORT,
+                                                        reason="Agent busy, disabled or invalid request").SerializeToString()
+                except DecodeError:
+                    pass
+                self.control.send_multipart(envelope + [reply])
 
     def receive_latest_observation(self):
         while True:

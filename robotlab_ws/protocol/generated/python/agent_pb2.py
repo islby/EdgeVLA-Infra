@@ -22,7 +22,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\x0b\x61gent.proto\x12\nedgevla.v1\x1a\x0c\x63ommon.proto\x1a\x11observation.proto\"\x81\x02\n\x0c\x41gentRequest\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12\x12\n\nepisode_id\x18\x02 \x01(\x05\x12\x18\n\x10task_instruction\x18\x03 \x01(\t\x12\x33\n\x0f\x65xecution_state\x18\x04 \x01(\x0e\x32\x1a.edgevla.v1.ExecutionState\x12\x0f\n\x07\x61ttempt\x18\x05 \x01(\x05\x12\x19\n\x11remaining_actions\x18\x06 \x01(\x05\x12\x16\n\x0e\x61\x63tion_step_ns\x18\x07 \x01(\x04\x12&\n\x06images\x18\x08 \x03(\x0b\x32\x16.edgevla.v1.ImageFrame\"\x82\x01\n\rAgentDecision\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12)\n\x07\x63ommand\x18\x02 \x01(\x0e\x32\x18.edgevla.v1.AgentCommand\x12\x0e\n\x06reason\x18\x03 \x01(\t\x12\x12\n\nconfidence\x18\x04 \x01(\x02*V\n\x0c\x41gentCommand\x12\x17\n\x13\x43OMMAND_UNSPECIFIED\x10\x00\x12\t\n\x05START\x10\x01\x12\x0c\n\x08\x43ONTINUE\x10\x02\x12\t\n\x05RETRY\x10\x03\x12\t\n\x05\x41\x42ORT\x10\x04*p\n\x0e\x45xecutionState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x08\n\x04IDLE\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\x0b\n\x07SUCCESS\x10\x03\x12\x0b\n\x07TIMEOUT\x10\x04\x12\x0b\n\x07STALLED\x10\x05\x12\t\n\x05\x46\x41ULT\x10\x06\x62\x06proto3'
+  serialized_pb=b'\n\x0b\x61gent.proto\x12\nedgevla.v1\x1a\x0c\x63ommon.proto\x1a\x11observation.proto\"\x9a\x02\n\x0c\x41gentRequest\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12\x12\n\nepisode_id\x18\x02 \x01(\x05\x12\x18\n\x10task_instruction\x18\x03 \x01(\t\x12\x33\n\x0f\x65xecution_state\x18\x04 \x01(\x0e\x32\x1a.edgevla.v1.ExecutionState\x12\x0f\n\x07\x61ttempt\x18\x05 \x01(\x05\x12\x19\n\x11remaining_actions\x18\x06 \x01(\x05\x12\x16\n\x0e\x61\x63tion_step_ns\x18\x07 \x01(\x04\x12&\n\x06images\x18\x08 \x03(\x0b\x32\x16.edgevla.v1.ImageFrame\x12\x17\n\x0f\x61\x63tive_skill_id\x18\t \x01(\t\"\xa8\x01\n\rAgentDecision\x12\"\n\x06header\x18\x01 \x01(\x0b\x32\x12.edgevla.v1.Header\x12)\n\x07\x63ommand\x18\x02 \x01(\x0e\x32\x18.edgevla.v1.AgentCommand\x12\x0e\n\x06reason\x18\x03 \x01(\t\x12\x12\n\nconfidence\x18\x04 \x01(\x02\x12\x10\n\x08skill_id\x18\x05 \x01(\t\x12\x12\n\nrequest_id\x18\x06 \x01(\x04*V\n\x0c\x41gentCommand\x12\x17\n\x13\x43OMMAND_UNSPECIFIED\x10\x00\x12\t\n\x05START\x10\x01\x12\x0c\n\x08\x43ONTINUE\x10\x02\x12\t\n\x05RETRY\x10\x03\x12\t\n\x05\x41\x42ORT\x10\x04*p\n\x0e\x45xecutionState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x08\n\x04IDLE\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\x0b\n\x07SUCCESS\x10\x03\x12\x0b\n\x07TIMEOUT\x10\x04\x12\x0b\n\x07STALLED\x10\x05\x12\t\n\x05\x46\x41ULT\x10\x06\x62\x06proto3'
   ,
   dependencies=[common__pb2.DESCRIPTOR,observation__pb2.DESCRIPTOR,])
 
@@ -61,8 +61,8 @@ _AGENTCOMMAND = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=453,
-  serialized_end=539,
+  serialized_start=516,
+  serialized_end=602,
 )
 _sym_db.RegisterEnumDescriptor(_AGENTCOMMAND)
 
@@ -112,8 +112,8 @@ _EXECUTIONSTATE = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=541,
-  serialized_end=653,
+  serialized_start=604,
+  serialized_end=716,
 )
 _sym_db.RegisterEnumDescriptor(_EXECUTIONSTATE)
 
@@ -197,6 +197,13 @@ _AGENTREQUEST = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='active_skill_id', full_name='edgevla.v1.AgentRequest.active_skill_id', index=8,
+      number=9, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
   ],
   extensions=[
   ],
@@ -210,7 +217,7 @@ _AGENTREQUEST = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=61,
-  serialized_end=318,
+  serialized_end=343,
 )
 
 
@@ -250,6 +257,20 @@ _AGENTDECISION = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='skill_id', full_name='edgevla.v1.AgentDecision.skill_id', index=4,
+      number=5, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='request_id', full_name='edgevla.v1.AgentDecision.request_id', index=5,
+      number=6, type=4, cpp_type=4, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
   ],
   extensions=[
   ],
@@ -262,8 +283,8 @@ _AGENTDECISION = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=321,
-  serialized_end=451,
+  serialized_start=346,
+  serialized_end=514,
 )
 
 _AGENTREQUEST.fields_by_name['header'].message_type = common__pb2._HEADER

@@ -39,7 +39,7 @@ python -m edgevla_client.main --config "$PWD/config/runtime.yaml"
 ## READY 握手
 
 两台机器同步代码与 YAML 后，重新构建并加载 Ubuntu 工作区。启动顺序任意。控制通道为
-`transport.spark.ready_port`（5554，REQ/REP），数据通道为 `port`（5555，DEALER/ROUTER）。
+`transport.spark.ready_port`（5554，REQ/ROUTER，同时可用于规则 Agent 决策），数据通道为 `port`（5555，DEALER/ROUTER）。
 默认启动预热 1 次，可按模型和实验调整。模型加载、预热、数据 socket 绑定全部完成后，
 Spark 才响应 Hello。Ubuntu 每 500 ms 探测一次，校验 Ready 中的 session、policy、backend
 和动作周期，成功后打印 `READY session=...`。两端日志中的 session 应一致。

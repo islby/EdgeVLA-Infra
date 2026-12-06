@@ -249,6 +249,7 @@ class AgentRequest PROTOBUF_FINAL :
   enum : int {
     kImagesFieldNumber = 8,
     kTaskInstructionFieldNumber = 3,
+    kActiveSkillIdFieldNumber = 9,
     kHeaderFieldNumber = 1,
     kEpisodeIdFieldNumber = 2,
     kExecutionStateFieldNumber = 4,
@@ -297,6 +298,31 @@ class AgentRequest PROTOBUF_FINAL :
   const std::string& _internal_task_instruction() const;
   void _internal_set_task_instruction(const std::string& value);
   std::string* _internal_mutable_task_instruction();
+  public:
+
+  // string active_skill_id = 9;
+  void clear_active_skill_id();
+  const std::string& active_skill_id() const;
+  void set_active_skill_id(const std::string& value);
+  void set_active_skill_id(std::string&& value);
+  void set_active_skill_id(const char* value);
+  void set_active_skill_id(const char* value, size_t size);
+  std::string* mutable_active_skill_id();
+  std::string* release_active_skill_id();
+  void set_allocated_active_skill_id(std::string* active_skill_id);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_active_skill_id();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_active_skill_id(
+      std::string* active_skill_id);
+  private:
+  const std::string& _internal_active_skill_id() const;
+  void _internal_set_active_skill_id(const std::string& value);
+  std::string* _internal_mutable_active_skill_id();
   public:
 
   // .edgevla.v1.Header header = 1;
@@ -371,6 +397,7 @@ class AgentRequest PROTOBUF_FINAL :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::edgevla::v1::ImageFrame > images_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr task_instruction_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr active_skill_id_;
   ::edgevla::v1::Header* header_;
   ::PROTOBUF_NAMESPACE_ID::int32 episode_id_;
   int execution_state_;
@@ -496,9 +523,11 @@ class AgentDecision PROTOBUF_FINAL :
 
   enum : int {
     kReasonFieldNumber = 3,
+    kSkillIdFieldNumber = 5,
     kHeaderFieldNumber = 1,
     kCommandFieldNumber = 2,
     kConfidenceFieldNumber = 4,
+    kRequestIdFieldNumber = 6,
   };
   // string reason = 3;
   void clear_reason();
@@ -523,6 +552,31 @@ class AgentDecision PROTOBUF_FINAL :
   const std::string& _internal_reason() const;
   void _internal_set_reason(const std::string& value);
   std::string* _internal_mutable_reason();
+  public:
+
+  // string skill_id = 5;
+  void clear_skill_id();
+  const std::string& skill_id() const;
+  void set_skill_id(const std::string& value);
+  void set_skill_id(std::string&& value);
+  void set_skill_id(const char* value);
+  void set_skill_id(const char* value, size_t size);
+  std::string* mutable_skill_id();
+  std::string* release_skill_id();
+  void set_allocated_skill_id(std::string* skill_id);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_skill_id();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_skill_id(
+      std::string* skill_id);
+  private:
+  const std::string& _internal_skill_id() const;
+  void _internal_set_skill_id(const std::string& value);
+  std::string* _internal_mutable_skill_id();
   public:
 
   // .edgevla.v1.Header header = 1;
@@ -561,6 +615,15 @@ class AgentDecision PROTOBUF_FINAL :
   void _internal_set_confidence(float value);
   public:
 
+  // uint64 request_id = 6;
+  void clear_request_id();
+  ::PROTOBUF_NAMESPACE_ID::uint64 request_id() const;
+  void set_request_id(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_request_id() const;
+  void _internal_set_request_id(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:edgevla.v1.AgentDecision)
  private:
   class _Internal;
@@ -569,9 +632,11 @@ class AgentDecision PROTOBUF_FINAL :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr reason_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr skill_id_;
   ::edgevla::v1::Header* header_;
   int command_;
   float confidence_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 request_id_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   friend struct ::TableStruct_agent_2eproto;
 };
@@ -878,6 +943,87 @@ AgentRequest::images() const {
   return images_;
 }
 
+// string active_skill_id = 9;
+inline void AgentRequest::clear_active_skill_id() {
+  active_skill_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& AgentRequest::active_skill_id() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.AgentRequest.active_skill_id)
+  return _internal_active_skill_id();
+}
+inline void AgentRequest::set_active_skill_id(const std::string& value) {
+  _internal_set_active_skill_id(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.AgentRequest.active_skill_id)
+}
+inline std::string* AgentRequest::mutable_active_skill_id() {
+  // @@protoc_insertion_point(field_mutable:edgevla.v1.AgentRequest.active_skill_id)
+  return _internal_mutable_active_skill_id();
+}
+inline const std::string& AgentRequest::_internal_active_skill_id() const {
+  return active_skill_id_.Get();
+}
+inline void AgentRequest::_internal_set_active_skill_id(const std::string& value) {
+  
+  active_skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void AgentRequest::set_active_skill_id(std::string&& value) {
+  
+  active_skill_id_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:edgevla.v1.AgentRequest.active_skill_id)
+}
+inline void AgentRequest::set_active_skill_id(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  active_skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:edgevla.v1.AgentRequest.active_skill_id)
+}
+inline void AgentRequest::set_active_skill_id(const char* value,
+    size_t size) {
+  
+  active_skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:edgevla.v1.AgentRequest.active_skill_id)
+}
+inline std::string* AgentRequest::_internal_mutable_active_skill_id() {
+  
+  return active_skill_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* AgentRequest::release_active_skill_id() {
+  // @@protoc_insertion_point(field_release:edgevla.v1.AgentRequest.active_skill_id)
+  return active_skill_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void AgentRequest::set_allocated_active_skill_id(std::string* active_skill_id) {
+  if (active_skill_id != nullptr) {
+    
+  } else {
+    
+  }
+  active_skill_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), active_skill_id,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:edgevla.v1.AgentRequest.active_skill_id)
+}
+inline std::string* AgentRequest::unsafe_arena_release_active_skill_id() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:edgevla.v1.AgentRequest.active_skill_id)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return active_skill_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void AgentRequest::unsafe_arena_set_allocated_active_skill_id(
+    std::string* active_skill_id) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (active_skill_id != nullptr) {
+    
+  } else {
+    
+  }
+  active_skill_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      active_skill_id, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:edgevla.v1.AgentRequest.active_skill_id)
+}
+
 // -------------------------------------------------------------------
 
 // AgentDecision
@@ -1076,6 +1222,107 @@ inline void AgentDecision::_internal_set_confidence(float value) {
 inline void AgentDecision::set_confidence(float value) {
   _internal_set_confidence(value);
   // @@protoc_insertion_point(field_set:edgevla.v1.AgentDecision.confidence)
+}
+
+// string skill_id = 5;
+inline void AgentDecision::clear_skill_id() {
+  skill_id_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline const std::string& AgentDecision::skill_id() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.AgentDecision.skill_id)
+  return _internal_skill_id();
+}
+inline void AgentDecision::set_skill_id(const std::string& value) {
+  _internal_set_skill_id(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.AgentDecision.skill_id)
+}
+inline std::string* AgentDecision::mutable_skill_id() {
+  // @@protoc_insertion_point(field_mutable:edgevla.v1.AgentDecision.skill_id)
+  return _internal_mutable_skill_id();
+}
+inline const std::string& AgentDecision::_internal_skill_id() const {
+  return skill_id_.Get();
+}
+inline void AgentDecision::_internal_set_skill_id(const std::string& value) {
+  
+  skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void AgentDecision::set_skill_id(std::string&& value) {
+  
+  skill_id_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:edgevla.v1.AgentDecision.skill_id)
+}
+inline void AgentDecision::set_skill_id(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  
+  skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:edgevla.v1.AgentDecision.skill_id)
+}
+inline void AgentDecision::set_skill_id(const char* value,
+    size_t size) {
+  
+  skill_id_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:edgevla.v1.AgentDecision.skill_id)
+}
+inline std::string* AgentDecision::_internal_mutable_skill_id() {
+  
+  return skill_id_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* AgentDecision::release_skill_id() {
+  // @@protoc_insertion_point(field_release:edgevla.v1.AgentDecision.skill_id)
+  return skill_id_.Release(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void AgentDecision::set_allocated_skill_id(std::string* skill_id) {
+  if (skill_id != nullptr) {
+    
+  } else {
+    
+  }
+  skill_id_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), skill_id,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:edgevla.v1.AgentDecision.skill_id)
+}
+inline std::string* AgentDecision::unsafe_arena_release_skill_id() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:edgevla.v1.AgentDecision.skill_id)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  
+  return skill_id_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void AgentDecision::unsafe_arena_set_allocated_skill_id(
+    std::string* skill_id) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (skill_id != nullptr) {
+    
+  } else {
+    
+  }
+  skill_id_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      skill_id, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:edgevla.v1.AgentDecision.skill_id)
+}
+
+// uint64 request_id = 6;
+inline void AgentDecision::clear_request_id() {
+  request_id_ = PROTOBUF_ULONGLONG(0);
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 AgentDecision::_internal_request_id() const {
+  return request_id_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 AgentDecision::request_id() const {
+  // @@protoc_insertion_point(field_get:edgevla.v1.AgentDecision.request_id)
+  return _internal_request_id();
+}
+inline void AgentDecision::_internal_set_request_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  
+  request_id_ = value;
+}
+inline void AgentDecision::set_request_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_request_id(value);
+  // @@protoc_insertion_point(field_set:edgevla.v1.AgentDecision.request_id)
 }
 
 #ifdef __GNUC__
