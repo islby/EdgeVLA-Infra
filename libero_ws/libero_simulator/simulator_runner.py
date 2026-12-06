@@ -6,6 +6,7 @@ import os
 import argparse
 import csv
 from edgevla_runtime import load_runtime_config
+from libero_simulator.async_metrics import AsyncEpisodeMetrics
 from libero_simulator.environment import LiberoSimulator
 from libero_simulator.observation import ObservationSerializer
 from libero_simulator.proto.action_chunk_pb2 import ActionChunk
@@ -88,6 +89,7 @@ def main():
     retry_at = 0.0
     first_obs = True          # 启动时立刻发一次第一帧，点燃整个闭环
     episode_count = 0
+    metrics = AsyncEpisodeMetrics(1) if is_smolvla else None
     step_count = 0
     episode_start_time = time.time()
     try:
@@ -118,6 +120,7 @@ def main():
                         chunk = candidate
 
                 if watchdog_hold:
+                    metrics.record_empty_tick(current_time)
                     executor.clear()
                     pending_payload = None
                     continue
@@ -130,6 +133,7 @@ def main():
                     actions = np.asarray(chunk.actions).reshape(chunk.horizon, chunk.action_dim)
                     if is_smolvla:
                         elapsed, overlap = executor.merge_reply(actions, step_count)
+                        metrics.record_reply(chunk.header.message_id, step_count, elapsed, overlap)
                         pending_payload = None
                         print(f"[Ep {episode_count+1} | Step {step_count}] reply={chunk.header.message_id} "
                               f"elapsed_steps={elapsed} overlap={overlap} remaining={len(executor.actions)}")
@@ -153,7 +157,10 @@ def main():
 
                 action = executor.get_next_action()
                 if action is None:
+                    metrics.record_empty_tick(current_time)
                     continue
+                if metrics is not None:
+                    metrics.record_action_tick(current_time)
 
                 try:
                     obs, reward, done, info = simulator.step(action)
@@ -181,6 +188,9 @@ def main():
                     # 记录数据
                     csv_writer.writerow([episode_count+1, step_count, success, reward, round(wall_time, 2)])
                     csv_file.flush()
+                    if metrics is not None:
+                        metrics.save(csv_filename.parent, step_count, "finished", current_time)
+                        metrics = None
                     
                     # 准备进入下一局
                     episode_count += 1
@@ -192,6 +202,8 @@ def main():
                     executor.clear()
                     pending_payload = None
                     step_count = 0
+                    if is_smolvla:
+                        metrics = AsyncEpisodeMetrics(episode_count + 1)
                     episode_start_time = time.time()
                     
                     # 重置后发第一帧
@@ -219,6 +231,8 @@ def main():
                 time.sleep(0.001)
 
     except KeyboardInterrupt:
+        if metrics is not None:
+            metrics.save(csv_filename.parent, step_count, "interrupted", time.monotonic())
         print("\n收到强制中断信号 (Ctrl+C)...")
     finally:
         csv_file.close()

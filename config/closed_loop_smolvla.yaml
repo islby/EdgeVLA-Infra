@@ -29,7 +29,7 @@ spark:
 
 libero:
   task_suite: libero_goal
-  task_id: 3
+  task_id: 1
   init_state_id: 1
   seed: 0
   max_steps: 500

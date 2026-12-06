@@ -97,6 +97,15 @@ SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。�
 
 收到匹配回复后，Ubuntu 按请求后已执行的仿真步数跳过新块的过期前缀，对同一步的旧、新动作取等权平均，并追加新块尾部。日志中的 `elapsed_steps` 是推理往返期间实际执行的步数，`overlap` 是参与融合的步数。关节距离阈值 0.001 和等权平均是本项目的实现选择。异步实验日志默认写入 `runs/closed_loop_smolvla_async_r1/`。
 
+Ubuntu 在每局结束或 Ctrl+C 时，将 SmolVLA 指标追加到本次实验目录：
+
+| 文件 | 每行记录 |
+|---|---|
+| `libero_replies.csv` | 一个匹配回复。`elapsed_steps = reply_step - request_step` 是推理往返期间推进的仿真步数，`overlap` 是合并时重叠的动作步数。 |
+| `libero_waits.csv` | 一个 episode。`startup_wait_ms` 单列首次取不到动作到首次可执行动作的等待。`underflow_count` 和 `underflow_wait_ms` 记录之后连续空队列区间的次数和总墙钟毫秒数。Ctrl+C 会计入当前尚未结束的等待，并标记 `status=interrupted`。 |
+
+正常结束（含达到步数上限）记为 `finished`，任务成功与否查看同局的 `libero.csv`。等待时间使用 Ubuntu 控制循环的单调时钟，在恢复执行的控制周期结束计时。
+
 ### ACT 双输出 TensorRT 闭环（与 PyTorch 配对）
 
 两台机器使用仓库内的 [TensorRT 闭环配置](config/closed_loop_trt.yaml)，实验名为 `closed_loop_trt_init00`。以下是该配置的 `policy` 段中与 engine 选择相关的两项。路径相对 YAML 所在目录解析，只有 Spark 需要本机的 plan 文件。若 YAML 位于 `spark_inference/edgevla_client/config/`，对应相对路径为 `../../runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan`。
