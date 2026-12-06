@@ -1,70 +1,77 @@
-import torch
-from lerobot.policies.act.modeling_act import ACTPolicy
-from lerobot.policies.act.configuration_act import ACTConfig
+"""Download a LIBERO policy checkpoint and smoke-test its Spark inference path."""
+import argparse
+from pathlib import Path
 
-CHECKPOINT_ID = "AmberHyunKIM/act_libero_goal_task0"
 
-def check_checkpoint():
-    print(f"🔍 正在检查 Checkpoint: {CHECKPOINT_ID}")
-    try:
-        # 1. 加载 Policy
-        policy = ACTPolicy.from_pretrained(CHECKPOINT_ID)
-        print("✅ 模型加载成功！")
-    except Exception as e:
-        print(f"❌ 模型加载失败: {e}")
+def check_checkpoint(config=None, revision=None, download_only=False):
+    from edgevla_runtime import load_runtime_config
+
+    if config:
+        data = load_runtime_config(config).data
+        policy = data["policy"]
+        camera = data["libero"]["camera"]
+        max_horizon = data["robot"]["max_chunk_horizon"]
+    else:
+        import torch
+        # Preserve the original no-argument ACT check.
+        policy = {"name": "act", "checkpoint": "AmberHyunKIM/act_libero_goal_task0",
+                  "device": "cuda" if torch.cuda.is_available() else "cpu"}
+        camera = {"height": 256, "width": 256}
+
+    snapshot = Path(policy["checkpoint"]).expanduser()
+    if snapshot.is_dir():
+        if revision:
+            raise ValueError("--revision only applies to a Hugging Face repository")
+        snapshot = snapshot.resolve()
+    else:
+        from huggingface_hub import snapshot_download
+        snapshot = Path(snapshot_download(policy["checkpoint"], revision=revision))
+        print(f"Revision: {snapshot.name}")
+    print(f"Checkpoint: {policy['checkpoint']}\nSnapshot: {snapshot}", flush=True)
+    if download_only:
         return
 
-    # 2. 检查配置 (ACTConfig)
-    cfg: ACTConfig = policy.config
-    
-    print("\n--- 核心配置 (ACTConfig) ---")
-    print(f"  chunk_size: {cfg.chunk_size}")
-    print(f"  n_action_steps: {cfg.n_action_steps}")
-    
-    # 3. 检查输入特征 (关键！核对图像路数、State 维度)
-    print("\n--- 输入特征 (Input Features) ---")
-    input_features = cfg.input_features
-    for name, feature in input_features.items():
-        print(f"  {name}: {feature.type} {feature.shape}")
-    
-    # 4. 检查输出特征 (Action 维度)
-    print("\n--- 输出特征 (Output Features) ---")
-    output_features = cfg.output_features
-    for name, feature in output_features.items():
-        print(f"  {name}: {feature.type} {feature.shape}")
+    import numpy as np
+    from edgevla_client.transport.protocol_codec import DecodedObservation, ProtocolCodec
 
-    # 5. 跳过 Processor 检查（新版 LeRobot 改了架构）
-    print("\n--- Processor 配置 ---")
-    print("  (注：新版 LeRobot 的 Processor 可能通过 pipeline 管理，直接跑前向验证即可)")
+    device = policy["device"]
+    if policy["name"] == "smolvla":
+        from edgevla_client.policies.smolvla_policy import SmolVLAPolicyWrapper
+        wrapper = SmolVLAPolicyWrapper(str(snapshot), device, policy.get("n_action_steps"), max_horizon)
+    else:
+        from edgevla_client.policies.act_policy import ACTPolicyWrapper
+        wrapper = ACTPolicyWrapper(str(snapshot), device=device)
+    wrapper.load()
+    cfg = wrapper.model.config
+    print(f"policy={cfg.type} device={device} chunk_size={cfg.chunk_size} "
+          f"checkpoint.n_action_steps={cfg.n_action_steps}")
+    for features in (cfg.input_features, cfg.output_features):
+        for name, feature in features.items():
+            print(f"  {name}: {feature.type} {tuple(feature.shape)}")
 
-    # 6. 用假数据进行一次前向传播 (Quick Sanity Check)
-    print("\n--- 快速前向传播测试 (Dummy Forward Pass) ---")
-    policy.eval()
-    device = next(policy.parameters()).device
-    batch = {}
-    for name, feature in input_features.items():
-        # 创建一个符合 shape 的随机张量 (batch_size=1)
-        # 图像是 (3, 256, 256)，我们造一个 (1, 3, 256, 256) 的 Tensor
-        # state 是 (8,)，我们造一个 (1, 8) 的 Tensor
-        shape = (1, *feature.shape)
-        batch[name] = torch.randn(*shape).to(device=device)
-    
-    try:
-        with torch.no_grad():
-            # predict_action_chunk 会返回 [batch, chunk_size, action_dim] 的预测
-            action_chunk = policy.predict_action_chunk(batch)
-        print(f"  ✅ 前向传播成功！")
-        print(f"  输出 Action Chunk 的形状: {action_chunk.shape}")
-        
-        # 预期输出应该是 [1, 100, 7]
-        action_dim = output_features["action"].shape[0]
-        if action_chunk.shape == (1, cfg.chunk_size, action_dim):
-            print(f"  🎉 完美匹配！模型输出完全符合预期 ({action_chunk.shape})")
-        else:
-            print(f"  ⚠️ 形状与预期不完全匹配，预期: (1, {cfg.chunk_size}, {action_dim})")
-            
-    except Exception as e:
-        print(f"  ❌ 前向传播失败: {e}")
+    shape = (camera["height"], camera["width"], 3)
+    observation = DecodedObservation(
+        observation_id=0, timestamp_ns=0, task_instruction="open the middle drawer of the cabinet",
+        images={name: np.full(shape, value, dtype=np.uint8)
+                for name, value in (("camera_main", 32), ("camera_wrist", 192))},
+        robot_state=np.zeros(8, dtype=np.float32),
+    )
+    inputs = ProtocolCodec.prepare_for_model(observation, device=device)
+    if policy["name"] == "smolvla":
+        inputs["task"] = observation.task_instruction
+        horizon = wrapper.n_action_steps
+    else:
+        horizon = cfg.chunk_size
+    actions = wrapper.predict_action_chunk(inputs)
+    if actions.shape != (horizon, 7) or not np.isfinite(actions).all():
+        raise ValueError(f"Expected finite ({horizon}, 7) actions, got {actions.shape}")
+    print(f"PASS: synthetic observation -> finite CPU actions {actions.shape} {actions.dtype}")
+
 
 if __name__ == "__main__":
-    check_checkpoint()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", help="Runtime YAML (default: original ACT checkpoint)")
+    parser.add_argument("--revision", help="Hugging Face revision for a remote checkpoint")
+    parser.add_argument("--download-only", action="store_true", help="Resolve/cache checkpoint without inference")
+    args = parser.parse_args()
+    check_checkpoint(args.config, args.revision, args.download_only)
