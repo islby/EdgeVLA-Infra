@@ -91,6 +91,8 @@ SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。�
 
 ### SmolVLA PyTorch 闭环
 
+十个固定初态的成功数、RTT、动作覆盖及队列等待见 [Task 6 基线报告](experiments/smolvla_baseline/README.md)。
+
 三个终端均使用 `CFG="$PWD/config/closed_loop_smolvla.yaml"`，启动顺序和命令与上节相同。Spark 环境需要 LeRobot 的 SmolVLA 依赖，并能读取 checkpoint 和配套 tokenizer。Spark 加载 `lerobot/smolvla_libero` 后打印模型预测长度和本轮执行步数。任务、初态和 seed 由本次 YAML 决定。检查 READY 中的 `policy=smolvla backend=pytorch` 和 Spark 首帧的英文任务指令。
 
 `policy.n_action_steps: 10` 表示 Spark 返回 10 步动作。Ubuntu 每个控制周期检查剩余步数与最近收到的完整动作块长度之比。默认 `refill_fraction: 0.7`，10 步块剩 6 步时首次低于阈值。如果当前机械臂关节位置与上次请求的欧氏距离小于 `joint_distance_threshold`，会跳过近似重复观测。空队列会绕过相似度过滤。每次只跟踪一个请求，等待期间继续执行已有动作；队列耗尽时暂停仿真步进。每步间隔由 `timing.action_hz` 决定。[SmolVLA 论文 §3.3](https://arxiv.org/html/2506.01844v1#S3.SS3)
