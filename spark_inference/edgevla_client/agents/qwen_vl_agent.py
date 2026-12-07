@@ -1,0 +1,58 @@
+from pathlib import Path
+
+import torch
+from PIL import Image
+
+from .base_agent import BaseAgent, SkillDecision
+
+
+class QwenVLAgent(BaseAgent):
+    def __init__(self, checkpoint="Qwen/Qwen2.5-VL-3B-Instruct", revision=None, device="cuda"):
+        self.checkpoint = checkpoint
+        self.requested_revision = revision
+        self.revision = None
+        self.device = device
+        self.model = None
+        self.processor = None
+
+    def load(self):
+        from huggingface_hub import snapshot_download
+        from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+
+        snapshot = Path(snapshot_download(repo_id=self.checkpoint, revision=self.requested_revision))
+        self.revision = snapshot.name
+        self.processor = AutoProcessor.from_pretrained(snapshot, local_files_only=True)
+        self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            snapshot, torch_dtype="auto", local_files_only=True
+        ).to(self.device).eval()
+
+    def get_metadata(self):
+        return {"model": self.checkpoint, "revision": self.revision, "device": self.device,
+                "dtype": str(self.model.dtype), "do_sample": False, "max_new_tokens": 48}
+
+    @torch.inference_mode()
+    def decide(self, goal, images, candidates):
+        if self.model is None or self.processor is None:
+            raise RuntimeError("Call load() before decide()")
+        if not goal.strip() or not candidates:
+            raise ValueError("A goal and candidate skills are required")
+        content = []
+        views = []
+        for name in ("camera_main", "camera_wrist"):
+            content.extend([{"type": "text", "text": name}, {"type": "image"}])
+            views.append(Image.fromarray(images[name]))
+        content.append({"type": "text", "text": (
+            f"Goal: {goal}\nBased on the current views, select the next skill. "
+            "Return exactly one skill ID from the following list, without explanation.\n"
+            + "\n".join(candidates)
+        )})
+        prompt = self.processor.apply_chat_template(
+            [{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True
+        )
+        batch = self.processor(text=[prompt], images=views, return_tensors="pt").to(self.device)
+        ids = self.model.generate(**batch, do_sample=False, max_new_tokens=48)
+        completion = ids[:, batch["input_ids"].shape[1]:].cpu()
+        raw = self.processor.batch_decode(completion, skip_special_tokens=True,
+                                          clean_up_tokenization_spaces=False)[0]
+        skill = raw.strip()
+        return SkillDecision(raw, skill if skill in candidates else None)
