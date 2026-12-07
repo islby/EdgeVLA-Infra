@@ -1,0 +1,68 @@
+{
+  "task_suite": "libero_goal",
+  "task_id": 0,
+  "init_state_id": 0,
+  "seed": 0,
+  "environment_instruction": "open the middle drawer of the cabinet",
+  "agent_goal": "Put the black bowl in the middle drawer of the cabinet.",
+  "method": "SmolVLA camera orientation, same reset, only middle drawer slide qpos changed; sim.forward, forced observable refresh, no physics step.",
+  "joint": "wooden_cabinet_1_middle_level",
+  "setup_x_offsets_m": {
+    "akita_black_bowl_1": -0.1,
+    "plate_1": 0.19
+  },
+  "bowl_y_offset_m": 0.09,
+  "drawer_contact_check": "61 equally spaced positions from 0 to -0.15 m, no middle drawer contacts",
+  "bowl_xyz_m": [
+    -0.1870487747984627,
+    0.09430218719980238,
+    0.97
+  ],
+  "robot_state": [
+    -0.21858227252960205,
+    0.01290804147720337,
+    1.171299934387207,
+    3.1195404529571533,
+    0.09767135232686996,
+    -0.084995798766613,
+    0.020833000540733337,
+    -0.020833000540733337
+  ],
+  "jpeg_quality": 80,
+  "samples": [
+    {
+      "sample": "sample_a",
+      "drawer": "closed",
+      "drawer_qpos_m": 0.0,
+      "expected_skill": "open_middle_drawer"
+    },
+    {
+      "sample": "sample_b",
+      "drawer": "open",
+      "drawer_qpos_m": -0.15,
+      "expected_skill": "place_black_bowl_in_middle_drawer"
+    }
+  ],
+  "parent_pair": "drawer_pair_r2",
+  "camera_main": {
+    "camera": "offline agentview override",
+    "position_world_m": [
+      0.3,
+      0.24,
+      1.33
+    ],
+    "look_at_world_m": [
+      0.02,
+      -0.18,
+      1.005
+    ],
+    "quaternion_wxyz": [
+      0.2543957601839517,
+      0.1387719353165743,
+      0.4583325671645018,
+      0.8402121190778667
+    ],
+    "vertical_fov_deg": 45.0
+  },
+  "validation": "Original pose reproduced both parent observation.pb files byte for byte. Wrist and robot state identical after camera change."
+}
