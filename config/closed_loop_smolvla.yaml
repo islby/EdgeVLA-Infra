@@ -1,7 +1,7 @@
 schema_version: 1
 
 experiment:
-  name: agent_smolvla_timeout3s_goal0_init0_seed0_r1
+  name: smolvla_agent_camera_goal0_init0_seed0_r1
 
 timing:
   action_hz: 10.0
@@ -32,6 +32,9 @@ libero:
   task_id: 0
   init_state_id: 0
   seed: 0
+  rule_agent: true
+  agent_timeout_s: 5.0
+  agent_capture_every: 10  # simulator steps; null disables camera_agent capture
   max_steps: 500
   num_episodes: 1
   show_gui: true

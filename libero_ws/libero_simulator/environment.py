@@ -8,13 +8,26 @@ import os
 import hashlib
 import torch
 import random
+from xml.etree import ElementTree
+
+
+def _add_agent_camera(xml):
+    root = ElementTree.fromstring(xml)
+    # Fixed world pose from runs/task8/drawer_pair_oblique_r1/manifest.json.
+    ElementTree.SubElement(root.find("worldbody"), "camera", name="camera_agent",
+                           pos="0.30 0.24 1.33", fovy="45",
+                           quat="0.2543957601839517 0.1387719353165743 0.4583325671645018 0.8402121190778667")
+    return ElementTree.tostring(root, encoding="unicode")
+
+
 class LiberoSimulator:
-    def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256, smolvla_observation=False):
+    def __init__(self, task_suite_name="libero_goal", show_gui=False, camera_height=256, camera_width=256, smolvla_observation=False, agent_camera=False):
         self.benchmark_dict = benchmark.get_benchmark_dict()
         self.task_suite = self.benchmark_dict[task_suite_name]()
         self.env = None
         self.task_id = None
         self.smolvla_observation = smolvla_observation
+        self.agent_camera = agent_camera
         self.show_gui = show_gui
         self.camera_height = camera_height
         self.camera_width = camera_width
@@ -41,6 +54,8 @@ class LiberoSimulator:
             camera_widths=self.camera_width,
         )
         
+        if self.agent_camera:
+            self.env.env.set_xml_processor(_add_agent_camera)
         self.env.reset()
         if init_state_id is not None:
             # 当前 LIBERO 的本地初始状态文件保存的是 NumPy float64 数组。
@@ -122,6 +137,15 @@ class LiberoSimulator:
         if self.smolvla_observation:
             observation["joint_positions"] = np.asarray(obs["robot0_joint_pos"]).copy()
         return observation
+
+    def get_agent_observation(self):
+        """Render a native RGB frame and read the joint at the same simulation step."""
+        if not self.agent_camera or self.env is None:
+            raise RuntimeError("Enable the agent camera and reset before capturing")
+        sim = self.env.sim
+        address = sim.model.get_joint_qpos_addr("wooden_cabinet_1_middle_level")
+        frame = sim.render(camera_name="camera_agent", width=768, height=768)
+        return np.ascontiguousarray(frame[::-1, ::-1]), float(sim.data.qpos[address])
 
     def step(self, action):
         """执行一步动作 (7维 EEF 增量)"""

@@ -117,7 +117,7 @@ class RuntimeConfig:
         }
 
 
-def load_runtime_config(path):
+def load_runtime_config(path, *, libero_overrides=None):
     source = Path(path).expanduser().resolve(strict=True)
     with source.open() as stream:
         data = yaml.safe_load(stream)
@@ -129,6 +129,8 @@ def load_runtime_config(path):
         schema = {**schema, 'policy': {**schema['policy'], 'n_action_steps': (int, 1, None)}}
     libero = data.get('libero') if isinstance(data, dict) else None
     if isinstance(libero, dict):
+        if libero_overrides:
+            libero.update(libero_overrides)
         executor = libero.get('executor')
         if isinstance(executor, dict) and isinstance(policy, dict) and policy.get('name') == 'smolvla':
             executor.setdefault('refill_fraction', 0.7)
@@ -137,12 +139,18 @@ def load_runtime_config(path):
             if 'temporal_ensemble_k' in executor:  # Older SmolVLA YAML shared the ACT executor schema.
                 rules.update(SCHEMA['libero']['executor'])
             schema = {**schema, 'libero': {**schema['libero'], 'executor': rules}}
-        reset_rules = {}
+        optional_rules = {'rule_agent': bool, 'agent_timeout_s': (float, 0, None),
+                          'agent_capture_every': type(None) if libero.get('agent_capture_every') is None else (int, 1, None)}
+        reset_rules = {key: rule for key, rule in optional_rules.items() if key in libero}
         for key, upper in (('init_state_id', None), ('seed', 2**32 - 1)):
             if key in libero:
                 reset_rules[key] = type(None) if libero[key] is None else (int, 0, upper)
         schema = {**schema, 'libero': {**schema['libero'], **reset_rules}}
     _validate(data, schema)
+    if libero.get('rule_agent') and policy['name'] != 'smolvla':
+        raise ValueError('libero.rule_agent requires SmolVLA')
+    if libero.get('agent_timeout_s') == 0:
+        raise ValueError('libero.agent_timeout_s must be positive')
     spark = data['transport']['spark']
     if spark['ready_port'] == spark['port']:
         raise ValueError('Spark readiness and policy ports must be distinct')

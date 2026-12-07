@@ -6,6 +6,7 @@ import os
 import argparse
 import csv
 from edgevla_runtime import load_runtime_config
+from libero_simulator.agent_capture import AgentCapture
 from libero_simulator.agent_client import AgentClient, SKILLS
 from libero_simulator.proto.observation_pb2 import RobotObservation
 from libero_simulator.async_metrics import AsyncEpisodeMetrics
@@ -29,29 +30,31 @@ def main():
     parser.add_argument("--config", required=True, help="Path to the shared runtime.yaml")
     parser.add_argument("--init-state-id", type=int, help="LIBERO initial state index for every episode")
     parser.add_argument("--seed", type=int, help="Random seed used at every environment reset")
-    parser.add_argument("--rule-agent", action="store_true", help="Wait for a rule Agent START before each SmolVLA episode")
-    parser.add_argument("--agent-timeout-s", type=float, default=5.0)
+    parser.add_argument("--rule-agent", action=argparse.BooleanOptionalAction, default=None, help="Wait for a rule Agent START before each SmolVLA episode")
+    parser.add_argument("--agent-timeout-s", type=float)
+    parser.add_argument("--agent-capture-every", type=int, metavar="STEPS",
+                        help="Save camera_agent locally before motion, every N steps and at episode end")
     args = parser.parse_args()
-    cfg = load_runtime_config(args.config)
+    overrides = {key: value for key, value in vars(args).items() if key != "config" and value is not None}
+    cfg = load_runtime_config(args.config, libero_overrides=overrides)
     cfg.prepare_run("libero")
     settings = cfg.data["libero"]
     camera = settings["camera"]
     model_type = cfg.data["policy"]["name"]
     is_smolvla = model_type == "smolvla"
-    if args.rule_agent and (not is_smolvla or not 0 < args.agent_timeout_s < float("inf")):
-        parser.error("--rule-agent requires SmolVLA and a positive finite decision timeout")
+    capture_every = settings.get("agent_capture_every")
     exp_name = cfg.data["experiment"]["name"]
 
     # The C++ bridge owns bind(); this client must not unlink live IPC sockets.
     simulator = LiberoSimulator(
-        smolvla_observation=is_smolvla,
+        smolvla_observation=is_smolvla, agent_camera=capture_every is not None,
         task_suite_name=settings["task_suite"], show_gui=False,
         camera_height=camera["height"], camera_width=camera["width"],
     )
     reset_kwargs = {
         "task_id": settings["task_id"],
-        "init_state_id": settings.get("init_state_id") if args.init_state_id is None else args.init_state_id,
-        "seed": settings.get("seed") if args.seed is None else args.seed,
+        "init_state_id": settings.get("init_state_id"),
+        "seed": settings.get("seed"),
     }
     print(f"LIBERO reset 参数: {reset_kwargs}")
     obs_dict = simulator.reset(**reset_kwargs)
@@ -87,9 +90,9 @@ def main():
 
     agent = None
     skill_id = None
-    if args.rule_agent:
+    if settings.get("rule_agent", False):
         spark = cfg.data["transport"]["spark"]
-        agent = AgentClient(context, f"tcp://{spark['host']}:{spark['ready_port']}", args.agent_timeout_s)
+        agent = AgentClient(context, f"tcp://{spark['host']}:{spark['ready_port']}", settings.get("agent_timeout_s", 5.0))
 
     def encode_observation():
         return ObservationSerializer.serialize(
@@ -104,7 +107,12 @@ def main():
     metrics = AsyncEpisodeMetrics(1) if is_smolvla else None
     step_count = 0
     episode_start_time = time.time()
+    capture = None
     try:
+        if capture_every:
+            capture = AgentCapture(csv_filename.parent, capture_every)
+            print(f"camera_agent capture: {capture.directory}", flush=True)
+            capture.record(simulator, 1, 0)
         while episode_count < settings['num_episodes']:
             current_time = time.monotonic()
             
@@ -201,6 +209,11 @@ def main():
                 # ========================================================
                 is_timeout = (step_count >= settings['max_steps'])
                 
+                if capture is not None:
+                    terminal = None
+                    if done or is_timeout:
+                        terminal = "success" if reward >= 1.0 else ("terminated" if done else "timeout")
+                    capture.record(simulator, episode_count + 1, step_count, terminal)
                 if done or is_timeout:
                     success = 1 if reward >= 1.0 else 0
                     wall_time = time.time() - episode_start_time
@@ -222,6 +235,8 @@ def main():
                         
                     skill_id = None
                     obs_dict = simulator.reset(**reset_kwargs)
+                    if capture is not None:
+                        capture.record(simulator, episode_count + 1, 0)
                     executor.clear()
                     pending_payload = None
                     step_count = 0
