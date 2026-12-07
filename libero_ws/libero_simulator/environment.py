@@ -11,6 +11,16 @@ import random
 from xml.etree import ElementTree
 
 
+def _smolvla_axis_angle(quat):
+    """Match LeRobot's LIBERO encoding of an xyzw quaternion."""
+    quat = np.asarray(quat, dtype=np.float32)
+    w = np.clip(quat[3], -1.0, 1.0)
+    sin_half_angle = np.sqrt(max(0.0, 1.0 - w * w))
+    if sin_half_angle <= 1e-10:
+        return np.zeros(3, dtype=np.float32)
+    return quat[:3] * (2.0 * np.arccos(w) / sin_half_angle)
+
+
 def _add_agent_camera(xml):
     root = ElementTree.fromstring(xml)
     # Fixed world pose from runs/task8/drawer_pair_oblique_r1/manifest.json.
@@ -81,6 +91,10 @@ class LiberoSimulator:
                 f"task_id={task_id} init_state_id={init_state_id} "
                 f"state_sha256={digest}"
             )
+        if self.smolvla_observation:
+            # LeRobot lets gravity and the open gripper settle before policy step 0.
+            for _ in range(10):
+                self.env.step([0, 0, 0, 0, 0, 0, -1])
         if preopened_bowl_test:
             from libero_simulator.drawer_placement import INSTRUCTION, prepare_preopened_drawer
             prepare_preopened_drawer(self.env)
@@ -119,8 +133,10 @@ class LiberoSimulator:
         
         # ACT 使用 XYZ 欧拉角，SmolVLA 使用 LIBERO 的轴角向量。
         quat = obs["robot0_eef_quat"]
-        rotation = R.from_quat(quat)
-        orientation = rotation.as_rotvec() if self.smolvla_observation else rotation.as_euler('xyz')
+        if self.smolvla_observation:
+            orientation = _smolvla_axis_angle(quat)
+        else:
+            orientation = R.from_quat(quat).as_euler('xyz')
         
         # (3) 夹爪状态 (2维，左右手指分别的 qpos)
         gripper_qpos = obs["robot0_gripper_qpos"]
