@@ -1,0 +1,102 @@
+{
+  "1": {
+    "steps": 181,
+    "success": 1,
+    "opened": 58,
+    "phase": [
+      {
+        "episode": "1",
+        "capture_first": "70",
+        "capture_second": "80",
+        "reply_step": "84"
+      }
+    ],
+    "statuses": {
+      "ok": 20
+    },
+    "false_open": [],
+    "counts": {
+      "0_closed": 6,
+      "1_closed": 2,
+      "1_open": 12
+    },
+    "agent_rtt_p50_p95": [
+      404.16,
+      606.56
+    ],
+    "policy_rtt_p50_p95": [
+      113.83,
+      355.66
+    ],
+    "underflow_count": "0",
+    "underflow_ms": "0.0"
+  },
+  "0": {
+    "steps": 181,
+    "success": 1,
+    "opened": 56,
+    "phase": [
+      {
+        "episode": "1",
+        "capture_first": "70",
+        "capture_second": "80",
+        "reply_step": "84"
+      }
+    ],
+    "statuses": {
+      "ok": 20
+    },
+    "false_open": [],
+    "counts": {
+      "0_closed": 6,
+      "1_closed": 1,
+      "1_open": 13
+    },
+    "agent_rtt_p50_p95": [
+      417.0,
+      661.44
+    ],
+    "policy_rtt_p50_p95": [
+      118.71,
+      479.42
+    ],
+    "underflow_count": "0",
+    "underflow_ms": "0.0"
+  },
+  "2": {
+    "steps": 179,
+    "success": 1,
+    "opened": 56,
+    "phase": [
+      {
+        "episode": "1",
+        "capture_first": "70",
+        "capture_second": "80",
+        "reply_step": "84"
+      }
+    ],
+    "statuses": {
+      "ok": 19
+    },
+    "false_open": [],
+    "counts": {
+      "0_closed": 6,
+      "1_closed": 1,
+      "1_open": 12
+    },
+    "agent_rtt_p50_p95": [
+      405.08,
+      452.51
+    ],
+    "policy_rtt_p50_p95": [
+      122.67,
+      364.88
+    ],
+    "underflow_count": "0",
+    "underflow_ms": "0.0"
+  },
+  "init1_observer_off_rtt_p50_p95": [
+    106.07,
+    113.41
+  ]
+}
