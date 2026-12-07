@@ -21,21 +21,26 @@ STATE_QUESTION = ("Is the cabinet's middle drawer currently open or closed? "
                   "Answer exactly one word: open, closed, or uncertain.")
 
 
+def load_views(pair, name, view):
+    path = pair / name / "observation.pb"
+    obs = ProtocolCodec.decode_observation(path.read_bytes())
+    if obs is None:
+        raise ValueError(f"Invalid observation: {path}")
+    images = {camera: obs.images[camera] for camera in VIEWS[view]}
+    if view == "main-crop":
+        image = images["camera_main"]
+        if image.shape[:2] != (256, 256):
+            raise ValueError("The drawer_pair_r2 cabinet crop requires a 256x256 main view")
+        x0, y0, x1, y1 = CABINET_BOX_XYXY
+        images["camera_main"] = cv2.resize(image[y0:y1, x0:x1], (256, 256),
+                                           interpolation=cv2.INTER_LINEAR)
+    return obs, images
+
+
 def evaluate_pair(agent: QwenVLAgent, pair: Path, task="skill", view="both"):
     rows = []
     for name in ("sample_a", "sample_b"):
-        path = pair / name / "observation.pb"
-        obs = ProtocolCodec.decode_observation(path.read_bytes())
-        if obs is None:
-            raise ValueError(f"Invalid observation: {path}")
-        images = {camera: obs.images[camera] for camera in VIEWS[view]}
-        if view == "main-crop":
-            image = images["camera_main"]
-            if image.shape[:2] != (256, 256):
-                raise ValueError("The drawer_pair_r2 cabinet crop requires a 256x256 main view")
-            x0, y0, x1, y1 = CABINET_BOX_XYXY
-            images["camera_main"] = cv2.resize(image[y0:y1, x0:x1], (256, 256),
-                                               interpolation=cv2.INTER_LINEAR)
+        obs, images = load_views(pair, name, view)
         row = {"sample": name, "goal": obs.task_instruction}
         start = perf_counter_ns()
         if task == "drawer-state":
@@ -63,6 +68,29 @@ def evaluate_pair(agent: QwenVLAgent, pair: Path, task="skill", view="both"):
     return rows
 
 
+def compare_drawers(agent, pair):
+    question = "Which image shows a drawer pulled farther out from the cabinet? Answer only A or B."
+    names = ("sample_a", "sample_b")
+    crops = {name: load_views(pair, name, "main-crop")[1]["camera_main"] for name in names}
+    rows = []
+    for first, second in (names, names[::-1]):
+        start = perf_counter_ns()
+        raw, prompt = agent.answer_images(question, [("A", crops[first]), ("B", crops[second])])
+        elapsed = (perf_counter_ns() - start) / 1e6
+        letter = raw.strip().upper().rstrip(".!?").strip()
+        rows.append({"order": {"A": first, "B": second}, "prompt": prompt, "raw_output": raw,
+                     "predicted_letter": letter if letter in ("A", "B") else None, "decision_ms": elapsed})
+
+    manifest = json.loads((pair / "manifest.json").read_text())
+    states = {entry["sample"]: entry["drawer"] for entry in manifest["samples"]}
+    if {states[name] for name in names} != {"closed", "open"}:
+        raise ValueError("Drawer comparison requires one closed and one open sample")
+    for row in rows:
+        expected = next(letter for letter, name in row["order"].items() if states[name] == "open")
+        row.update(expected_letter=expected, passed=row["predicted_letter"] == expected)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pair", type=Path, required=True)
@@ -70,19 +98,29 @@ def main():
     parser.add_argument("--agent", choices=AGENTS, default="qwen")
     parser.add_argument("--revision", help="Hugging Face revision (default: current main)")
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--task", choices=("skill", "drawer-state"), default="skill")
-    parser.add_argument("--view", choices=VIEWS, default="both")
+    parser.add_argument("--task", choices=("skill", "drawer-state", "drawer-compare"), default="skill")
+    parser.add_argument("--view", choices=VIEWS)
     args = parser.parse_args()
+    comparison = args.task == "drawer-compare"
+    if args.view is None:
+        args.view = "main-crop" if comparison else "both"
+    if comparison and args.view != "main-crop":
+        parser.error("drawer-compare requires --view main-crop")
     if args.output.exists():
         parser.error(f"Report already exists: {args.output}")
     agent = AGENTS[args.agent](revision=args.revision, device=args.device)
     agent.load()
     metadata = agent.get_metadata()
     print(f"Loaded {metadata['model']} @ {metadata['revision']}", flush=True)
-    rows = evaluate_pair(agent, args.pair, args.task, args.view)
+    if comparison:
+        rows = compare_drawers(agent, args.pair)
+        candidates = ("A", "B")
+    else:
+        rows = evaluate_pair(agent, args.pair, args.task, args.view)
+        candidates = STATES if args.task == "drawer-state" else SKILLS
     passed = all(row["passed"] for row in rows)
     report = {"agent": metadata, "pair": str(args.pair), "task": args.task, "view": args.view,
-              "candidates": STATES if args.task == "drawer-state" else SKILLS,
+              "candidates": candidates,
               "timing": "response wall time including preprocessing, generation and text decoding; no warmup",
               "results": rows, "passed": passed}
     if args.view == "main-crop":
@@ -93,8 +131,12 @@ def main():
         json.dump(report, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
     for row in rows:
-        expected = row["expected_state"] if args.task == "drawer-state" else row["expected_skill"]
-        print(f"{row['sample']} raw={row['raw_output']!r} expected={expected} "
+        if comparison:
+            sample, expected = row["order"], row["expected_letter"]
+        else:
+            sample = row["sample"]
+            expected = row["expected_state"] if args.task == "drawer-state" else row["expected_skill"]
+        print(f"{sample} raw={row['raw_output']!r} expected={expected} "
               f"decision_ms={row['decision_ms']:.1f} passed={row['passed']}")
     print(f"Report: {args.output}")
     return 0 if passed else 1

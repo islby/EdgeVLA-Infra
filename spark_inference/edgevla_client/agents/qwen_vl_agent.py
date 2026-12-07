@@ -40,17 +40,19 @@ class QwenVLAgent(BaseAgent):
         skill = raw.strip()
         return SkillDecision(raw, skill if skill in candidates else None, prompt=prompt)
 
-    @torch.inference_mode()
     def answer(self, question, images):
+        named = [(name, images[name]) for name in ("camera_main", "camera_wrist") if name in images]
+        return self.answer_images(question, named)
+
+    @torch.inference_mode()
+    def answer_images(self, question, named_images):
         if self.model is None or self.processor is None:
             raise RuntimeError("Call load() before inference")
         content = []
         views = []
-        for name in ("camera_main", "camera_wrist"):
-            if name not in images:
-                continue
+        for name, image in named_images:
             content.extend([{"type": "text", "text": name}, {"type": "image"}])
-            views.append(Image.fromarray(images[name]))
+            views.append(Image.fromarray(image))
         if not views:
             raise ValueError("At least one named camera view is required")
         content.append({"type": "text", "text": question})

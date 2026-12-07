@@ -87,3 +87,23 @@ def test_main_crop_preserves_state_prompt_and_image_size(agent):
             {"type": "text", "text": "camera_main"}, {"type": "image"},
             {"type": "text", "text": STATE_QUESTION}]
         assert row["passed"]
+
+
+@pytest.mark.parametrize("answers,passed", [(["B.", "a"], [True, True]), (["B", "B"], [True, False])])
+def test_compare_drawers_swaps_pixels_only(agent, answers, passed):
+    from edgevla_client.scripts.evaluate_drawer_agent import compare_drawers
+    from PIL import Image
+
+    agent.processor.batch_decode.side_effect = [[answer] for answer in answers]
+    rows = compare_drawers(agent, PAIR)
+    assert [row["expected_letter"] for row in rows] == ["B", "A"]
+    assert [row["passed"] for row in rows] == passed
+    for row, call in zip(rows, agent.processor.call_args_list):
+        for image, name in zip(call.kwargs["images"], row["order"].values()):
+            np.testing.assert_array_equal(image, Image.open(PAIR / "main_crop" / f"{name}.png"))
+        assert len(call.kwargs["images"]) == 2
+    first, second = agent.processor.apply_chat_template.call_args_list
+    assert first == second
+    content = first.args[0][0]["content"]
+    assert [c["text"] for c in content[:-1] if c["type"] == "text"] == ["A", "B"]
+    assert "sample_" not in str(content)
