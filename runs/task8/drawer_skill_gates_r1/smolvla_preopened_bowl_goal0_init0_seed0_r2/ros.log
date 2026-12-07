@@ -1,0 +1,10 @@
+[INFO] [launch]: All log files can be found below /tmp/edgevla-placement-r2/ros/2026-12-07-21-25-34-528787-ISAC-1639130
+[INFO] [launch]: Default logging verbosity is set to INFO
+Runtime config: /tmp/edgevla-placement-r2/repeat.yaml | sha256=85d9a742fffbad7699b8ac95476aab58b64007867e0f7b6f25b488ac64368cdb | metrics=/tmp/edgevla-placement-r2/runs/smolvla_preopened_bowl_goal0_init0_seed0_r2/robot.csv
+[INFO] [traj_bridge_node-1]: process started with pid [1639133]
+[traj_bridge_node-1] [INFO] [1796649934.562875383] [traj_bridge]: traj_bridge configured; action period=100000000 ns
+[traj_bridge_node-1] [INFO] [1796649934.564152381] [traj_bridge]: Network thread connected to tcp://192.168.5.36:35687
+[traj_bridge_node-1] [INFO] [1796649934.564197186] [traj_bridge]: Waiting for READY on tcp://192.168.5.36:35686
+[traj_bridge_node-1] [INFO] [1796649935.080339665] [traj_bridge]: READY session=5a45f5fc14374d719e044d451c0e0a49 policy=smolvla backend=pytorch
+[traj_bridge_node-1] [INFO] [1796649989.931925677] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [traj_bridge_node-1]: process has finished cleanly [pid 1639133]

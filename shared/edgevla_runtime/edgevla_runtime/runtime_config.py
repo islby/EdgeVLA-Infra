@@ -139,7 +139,7 @@ def load_runtime_config(path, *, libero_overrides=None):
             if 'temporal_ensemble_k' in executor:  # Older SmolVLA YAML shared the ACT executor schema.
                 rules.update(SCHEMA['libero']['executor'])
             schema = {**schema, 'libero': {**schema['libero'], 'executor': rules}}
-        optional_rules = {'rule_agent': bool, 'agent_timeout_s': (float, 0, None),
+        optional_rules = {'preopened_bowl_test': bool, 'qwen_observer': bool, 'rule_agent': bool, 'agent_timeout_s': (float, 0, None),
                           'agent_capture_every': type(None) if libero.get('agent_capture_every') is None else (int, 1, None)}
         reset_rules = {key: rule for key, rule in optional_rules.items() if key in libero}
         for key, upper in (('init_state_id', None), ('seed', 2**32 - 1)):
@@ -147,6 +147,13 @@ def load_runtime_config(path, *, libero_overrides=None):
                 reset_rules[key] = type(None) if libero[key] is None else (int, 0, upper)
         schema = {**schema, 'libero': {**schema['libero'], **reset_rules}}
     _validate(data, schema)
+    if libero.get('preopened_bowl_test') and (
+        policy['name'] != 'smolvla' or libero['task_suite'] != 'libero_goal' or libero['task_id'] != 0
+        or libero.get('rule_agent') or libero.get('qwen_observer')
+    ):
+        raise ValueError('preopened_bowl_test requires libero_goal task 0, SmolVLA and both agents off')
+    if libero.get('qwen_observer') and (not libero.get('agent_capture_every') or policy['name'] != 'smolvla'):
+        raise ValueError('libero.qwen_observer requires SmolVLA and agent_capture_every')
     if libero.get('rule_agent') and policy['name'] != 'smolvla':
         raise ValueError('libero.rule_agent requires SmolVLA')
     if libero.get('agent_timeout_s') == 0:

@@ -1,0 +1,10 @@
+Runtime config: /tmp/edgevla-skill.lda9lLXw/trial.yaml | sha256=f3605de5e38903b1d6f89209f51d754ee4a5365fc38fee213afe0122d58d96cc | metrics=/tmp/edgevla-placement-r1/runs/smolvla_preopened_bowl_goal0_init0_seed0_r1/spark.csv
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5683.26it/s]
+Reducing the number of VLM layers to 16 ...
+SmolVLA checkpoint=lerobot/smolvla_libero chunk_size=50 n_action_steps=10
+实验配置: 注入延迟 = 0.0 ms | 数据将保存至: /tmp/edgevla-placement-r1/runs/smolvla_preopened_bowl_goal0_init0_seed0_r1/spark.csv
+READY session=3f00c9954862425e82f74330a8019385 policy=smolvla backend=pytorch
+SmolVLA task='put the black bowl in the middle drawer of the cabinet'
+✅ Obs_ID: 10 | policy pipeline: 109.2ms | 模拟总耗时: 109.2ms✅ Obs_ID: 20 | policy pipeline: 111.8ms | 模拟总耗时: 111.8ms✅ Obs_ID: 30 | policy pipeline: 114.4ms | 模拟总耗时: 114.4ms✅ Obs_ID: 40 | policy pipeline: 117.1ms | 模拟总耗时: 117.1ms✅ Obs_ID: 50 | policy pipeline: 113.4ms | 模拟总耗时: 113.4ms✅ Obs_ID: 60 | policy pipeline: 111.6ms | 模拟总耗时: 111.6ms✅ Obs_ID: 70 | policy pipeline: 109.3ms | 模拟总耗时: 109.3ms✅ Obs_ID: 80 | policy pipeline: 115.1ms | 模拟总耗时: 115.1ms✅ Obs_ID: 90 | policy pipeline: 111.3ms | 模拟总耗时: 111.3ms✅ Obs_ID: 100 | policy pipeline: 106.3ms | 模拟总耗时: 106.3ms✅ Obs_ID: 110 | policy pipeline: 113.8ms | 模拟总耗时: 113.8ms✅ Obs_ID: 120 | policy pipeline: 107.2ms | 模拟总耗时: 107.2ms

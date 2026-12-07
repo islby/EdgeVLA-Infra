@@ -5,7 +5,10 @@ import cv2
 import os
 import argparse
 import csv
+from pathlib import Path
+from tempfile import mkdtemp
 from edgevla_runtime import load_runtime_config
+from libero_simulator.drawer_observer import DrawerObserver
 from libero_simulator.agent_capture import AgentCapture
 from libero_simulator.agent_client import AgentClient, SKILLS
 from libero_simulator.proto.observation_pb2 import RobotObservation
@@ -53,6 +56,7 @@ def main():
     )
     reset_kwargs = {
         "task_id": settings["task_id"],
+        "preopened_bowl_test": settings.get("preopened_bowl_test", False),
         "init_state_id": settings.get("init_state_id"),
         "seed": settings.get("seed"),
     }
@@ -107,13 +111,27 @@ def main():
     metrics = AsyncEpisodeMetrics(1) if is_smolvla else None
     step_count = 0
     episode_start_time = time.time()
+    placement = None
+    observer = None
     capture = None
     try:
         if capture_every:
             capture = AgentCapture(csv_filename.parent, capture_every)
+            if settings.get("qwen_observer", False):
+                spark = cfg.data["transport"]["spark"]
+                endpoint = f"tcp://{spark['host']}:{spark['ready_port']}"
+                observer = DrawerObserver(context, endpoint, capture.directory, settings.get("agent_timeout_s", 5.0))
+                capture.observer = observer
             print(f"camera_agent capture: {capture.directory}", flush=True)
             capture.record(simulator, 1, 0)
+        if settings.get("preopened_bowl_test"):
+            from libero_simulator.drawer_placement import PlacementTrace
+            directory = capture.directory if capture else Path(mkdtemp(prefix="placement_", dir=csv_filename.parent))
+            placement = PlacementTrace(directory)
+            placement.record(simulator.env, 1, 0)
         while episode_count < settings['num_episodes']:
+            if observer is not None:
+                observer.poll(episode_count + 1, step_count)
             current_time = time.monotonic()
             
             # ========================================================
@@ -203,6 +221,8 @@ def main():
                         raise e
                 
                 step_count += 1
+                if placement is not None:
+                    placement.record(simulator.env, episode_count + 1, step_count)
 
                 # ========================================================
                 # 【核心改造】判断本局是否结束 (任务完成 OR 步数超限)
@@ -235,6 +255,8 @@ def main():
                         
                     skill_id = None
                     obs_dict = simulator.reset(**reset_kwargs)
+                    if placement is not None:
+                        placement.record(simulator.env, episode_count + 1, 0)
                     if capture is not None:
                         capture.record(simulator, episode_count + 1, 0)
                     executor.clear()
@@ -273,6 +295,10 @@ def main():
             metrics.save(csv_filename.parent, step_count, "interrupted", time.monotonic())
         print("\n收到强制中断信号 (Ctrl+C)...")
     finally:
+        if placement is not None:
+            placement.close()
+        if observer is not None:
+            observer.close(min(episode_count + 1, settings["num_episodes"]), step_count)
         if agent is not None:
             agent.close()
         csv_file.close()

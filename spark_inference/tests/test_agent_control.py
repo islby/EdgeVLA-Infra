@@ -44,3 +44,49 @@ def test_ready_during_pending_decision():
         release.set()
         server.stop()
         ctx.destroy(linger=0)
+
+
+def test_observation_does_not_block_start_or_ready():
+    import json
+    from edgevla_client.transport import observation_pb2
+    started, release = threading.Event(), threading.Event()
+
+    def observe(frame):
+        assert frame.camera_name == "camera_agent"
+        started.set()
+        assert release.wait(4)
+        return "open"
+
+    server = ZmqPolicyServer(bind_ip="127.0.0.1", port="*", ready_port="*",
+                             policy_name="smolvla", backend_name="pytorch",
+                             action_step_ns=100000000, observer=observe)
+    ctx = zmq.Context()
+    try:
+        endpoint = server.control.getsockopt_string(zmq.LAST_ENDPOINT)
+        observer = ctx.socket(zmq.REQ)
+        control = ctx.socket(zmq.REQ)
+        for socket in (observer, control):
+            socket.connect(endpoint)
+        server.start()
+        frame = observation_pb2.ImageFrame(camera_name="camera_agent", encoding="jpeg", data=b"test")
+        observer.send_multipart([b"observe.v1", b"52", frame.SerializeToString()])
+        assert started.wait(1)
+        control.send(control_pb2.Hello(client_name="bridge", protocol_version=1).SerializeToString())
+        assert control.poll(1000)
+        assert control_pb2.Ready.FromString(control.recv()).policy_name == "smolvla"
+        request = agent_pb2.AgentRequest(task_instruction="open the middle drawer of the cabinet",
+                                         execution_state=agent_pb2.IDLE)
+        request.header.message_id = 7
+        request.header.protocol_version = 1
+        control.send_multipart([b"agent.v1", request.SerializeToString()])
+        assert control.poll(1000)
+        assert agent_pb2.AgentDecision.FromString(control.recv()).command == agent_pb2.START
+        release.set()
+        assert observer.poll(1000)
+        result = json.loads(observer.recv())
+        assert (result["request_id"], result["raw"], result["status"]) == (52, "open", "ok")
+        assert result["decision_ms"] >= 0
+    finally:
+        release.set()
+        server.stop()
+        ctx.destroy(linger=0)

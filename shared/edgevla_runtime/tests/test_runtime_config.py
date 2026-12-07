@@ -79,10 +79,20 @@ class RuntimeConfigTests(unittest.TestCase):
         snapshot = yaml.safe_load((cfg.metrics_path('libero').parent / 'config.libero.yaml').read_text())
         self.assertEqual(snapshot['libero'], {**self.data['libero'], 'rule_agent': False, 'seed': 3})
         self.data['libero']['agent_capture_every'] = None
+        with self.assertRaisesRegex(ValueError, 'agent_capture_every'):
+            self.load()
+        self.data['libero']['qwen_observer'] = False
         self.load()
         for key, value in [('rule_agent', 'true'), ('agent_capture_every', 0),
                            ('agent_capture_every', True), ('agent_timeout_s', 0)]:
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                load_runtime_config(self.path, libero_overrides={key: value})
+
+    def test_direct_bowl_trial_cannot_dispatch_another_skill(self):
+        self.data = yaml.safe_load((ROOT / 'config/closed_loop_bowl_placement.yaml').read_text())
+        self.load()
+        for key, value in [('rule_agent', True), ('qwen_observer', True), ('task_id', 1)]:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'preopened_bowl_test'):
                 load_runtime_config(self.path, libero_overrides={key: value})
 
     def test_optional_reset_settings(self):

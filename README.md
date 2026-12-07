@@ -112,6 +112,12 @@ Ubuntu 在每局结束或 Ctrl+C 时，将 SmolVLA 指标追加到本次实验�
 
 正常结束（含达到步数上限）记为 `finished`，任务成功与否查看同局的 `libero.csv`。等待时间使用 Ubuntu 控制循环的单调时钟，在恢复执行的控制周期结束计时。
 
+#### Qwen 在线观察中间抽屉
+
+三端使用同一份 `config/closed_loop_smolvla.yaml`。`libero.qwen_observer: true` 让 Spark 加载 Qwen，Ubuntu 按 `libero.agent_capture_every` 将落盘的同一张 JPEG 发送到已有控制端口。SmolVLA 继续读取原来的双相机观测和任务指令。Qwen 的回答只写日志。首轮配对实验使用相同初态、seed 和采图间隔，两局分别设置 `qwen_observer: false` 和 `true`，各用独立的 `experiment.name`，每轮重启三端。
+
+Ubuntu 的 `camera_agent_*/qwen_observations.csv` 记录每次采图的请求 ID、原图文件名、采图及收到回复时的 episode/step、原始回答、Spark 处理 JPEG 到取得文本的 `decision_ms` 和 Ubuntu 从发送到取回结果的 `rtt_ms`。`status=ok` 表示拿到了回答；`busy`、`not_sent_busy`、`timeout`、`disabled` 和 `error` 单独计数。按文件名与同目录 `frames.csv` 合并后即可对照抽屉关节位置。最后一个 episode 的计时结束后，runner 最多等待剩余请求的超时时间收齐结果。对比两局的 `robot.csv` 中动作 RTT 的 P50/P95/P99，以及 `libero_waits.csv` 中的启动等待和运行中队列耗尽次数、总时长。
+
 ### ACT 双输出 TensorRT 闭环（与 PyTorch 配对）
 
 两台机器使用仓库内的 [TensorRT 闭环配置](config/closed_loop_trt.yaml)，实验名为 `closed_loop_trt_init00`。以下是该配置的 `policy` 段中与 engine 选择相关的两项。路径相对 YAML 所在目录解析，只有 Spark 需要本机的 plan 文件。若 YAML 位于 `spark_inference/edgevla_client/config/`，对应相对路径为 `../../runs/task4/trt_fp16_debug/act_task0_fp16_softmax_only.plan`。

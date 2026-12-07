@@ -6,7 +6,7 @@ from time import perf_counter_ns
 
 import cv2
 
-from edgevla_client.agents.qwen_vl_agent import QwenVLAgent
+from edgevla_client.agents.qwen_vl_agent import QwenVLAgent, STATE_QUESTION
 from edgevla_client.agents.robobrain_agent import RoboBrainAgent
 from edgevla_client.transport.protocol_codec import ProtocolCodec
 
@@ -17,8 +17,6 @@ SKILLS = ("open_middle_drawer", "place_black_bowl_in_middle_drawer")
 CABINET_BOX_XYXY = (112, 80, 256, 224)
 VIEWS = {"main": ("camera_main",), "main-crop": ("camera_main",), "wrist": ("camera_wrist",), "both": ("camera_main", "camera_wrist")}
 STATES = ("open", "closed", "uncertain")
-STATE_QUESTION = ("Is the cabinet's middle drawer currently open or closed? "
-                  "Answer exactly one word: open, closed, or uncertain.")
 
 
 def load_views(pair, name, view):

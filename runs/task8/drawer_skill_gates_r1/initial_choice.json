@@ -1,0 +1,65 @@
+{
+  "goal": "Put the black bowl in the middle drawer of the cabinet.",
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "results": [
+    {
+      "image": "init0_open.jpg",
+      "sha256": "bae55e4e3df244ce5275de905d8f31698e02ebc0d4a5c9c900de586e41115a93",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet.\nBased on the current views, select the next skill. Return exactly one skill ID from the following list, without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw": "open_middle_drawer",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false,
+      "elapsed_ms": 954.1319999843836
+    },
+    {
+      "image": "init0_open.jpg",
+      "sha256": "bae55e4e3df244ce5275de905d8f31698e02ebc0d4a5c9c900de586e41115a93",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet.\nBased on the current views, select the next skill. Return exactly one skill ID from the following list, without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw": "open_middle_drawer",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false,
+      "elapsed_ms": 460.17081290483475
+    },
+    {
+      "image": "init0_closed.jpg",
+      "sha256": "55735beb73d6e3fec09de58ba166d191a682d25301eeda84da7da681c0243894",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet.\nBased on the current views, select the next skill. Return exactly one skill ID from the following list, without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "passed": true,
+      "elapsed_ms": 477.36308770254254
+    },
+    {
+      "image": "init0_closed.jpg",
+      "sha256": "55735beb73d6e3fec09de58ba166d191a682d25301eeda84da7da681c0243894",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet.\nBased on the current views, select the next skill. Return exactly one skill ID from the following list, without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "passed": true,
+      "elapsed_ms": 429.9431541003287
+    }
+  ]
+}

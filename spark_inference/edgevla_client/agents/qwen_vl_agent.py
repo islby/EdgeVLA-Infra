@@ -6,6 +6,10 @@ from PIL import Image
 from .base_agent import BaseAgent, SkillDecision
 
 
+STATE_QUESTION = ("Is the cabinet's middle drawer currently open or closed? "
+                  "Answer exactly one word: open, closed, or uncertain.")
+
+
 class QwenVLAgent(BaseAgent):
     def __init__(self, checkpoint="Qwen/Qwen2.5-VL-3B-Instruct", revision=None, device="cuda"):
         self.checkpoint = checkpoint

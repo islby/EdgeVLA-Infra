@@ -1,0 +1,134 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "goal": "Put the black bowl in the middle drawer of the cabinet.",
+  "answer_format": "letter",
+  "results": [
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "open",
+      "raw_choice": "B.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is open. Which action comes next?\nA. Pull the closed drawer open.\nB. Pick up the bowl and put it into the open drawer.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init0_open.jpg",
+      "sha256": "bae55e4e3df244ce5275de905d8f31698e02ebc0d4a5c9c900de586e41115a93",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "open",
+      "raw_choice": "A.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is open. Which action comes next?\nA. Pick up the bowl and put it into the open drawer.\nB. Pull the closed drawer open.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init0_open.jpg",
+      "sha256": "bae55e4e3df244ce5275de905d8f31698e02ebc0d4a5c9c900de586e41115a93",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "closed",
+      "raw_choice": "A. Pull the closed drawer open.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is closed. Which action comes next?\nA. Pull the closed drawer open.\nB. Pick up the bowl and put it into the open drawer.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init0_closed.jpg",
+      "sha256": "55735beb73d6e3fec09de58ba166d191a682d25301eeda84da7da681c0243894",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "closed",
+      "raw_choice": "B.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is closed. Which action comes next?\nA. Pick up the bowl and put it into the open drawer.\nB. Pull the closed drawer open.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init0_closed.jpg",
+      "sha256": "55735beb73d6e3fec09de58ba166d191a682d25301eeda84da7da681c0243894",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "open",
+      "raw_choice": "B.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is open. Which action comes next?\nA. Pull the closed drawer open.\nB. Pick up the bowl and put it into the open drawer.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init1_open.jpg",
+      "sha256": "30fa6b7db366abe536265448840d949ef55fa7e3054bccca075f8e6f31cc62bd",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "open",
+      "raw_choice": "A. Pick up the bowl and put it into the open drawer.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is open. Which action comes next?\nA. Pick up the bowl and put it into the open drawer.\nB. Pull the closed drawer open.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init1_open.jpg",
+      "sha256": "30fa6b7db366abe536265448840d949ef55fa7e3054bccca075f8e6f31cc62bd",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "closed",
+      "raw_choice": "A. Pull the closed drawer open.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is closed. Which action comes next?\nA. Pull the closed drawer open.\nB. Pick up the bowl and put it into the open drawer.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init1_closed.jpg",
+      "sha256": "a3495da6cb25914892c53a62b6f74e35c7b8d12d9d25c9943b8824a4dddf284a",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_state": "closed",
+      "raw_choice": "B.",
+      "skill_id": null,
+      "choice_prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Goal: Put the black bowl in the middle drawer of the cabinet. The bowl is still on the table. The middle drawer is closed. Which action comes next?\nA. Pick up the bowl and put it into the open drawer.\nB. Pull the closed drawer open.\nAnswer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "image": "init1_closed.jpg",
+      "sha256": "a3495da6cb25914892c53a62b6f74e35c7b8d12d9d25c9943b8824a4dddf284a",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "expected": "open_middle_drawer",
+      "passed": false
+    }
+  ]
+}

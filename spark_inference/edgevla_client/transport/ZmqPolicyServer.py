@@ -1,4 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
+import json
+import time
 import logging
 import threading
 import uuid
@@ -6,7 +8,7 @@ import uuid
 import zmq
 from google.protobuf.message import DecodeError
 
-from edgevla_client.transport import agent_pb2, control_pb2
+from edgevla_client.transport import agent_pb2, control_pb2, observation_pb2
 
 
 def drawer_rule(request):
@@ -24,10 +26,11 @@ def drawer_rule(request):
 class ZmqPolicyServer:
     """Serve READY and policy traffic on separate sockets so inference cannot delay readiness probes."""
 
-    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule):
+    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule, observer=None):
         self.context = zmq.Context()
         self.socket = self.context.socket(zmq.ROUTER)
         self.control = self.context.socket(zmq.ROUTER)
+        self.observer = observer
         self.agent_handler = agent_handler
         self.agent_enabled = policy_name == "smolvla"
         self.is_running = False
@@ -61,10 +64,20 @@ class ZmqPolicyServer:
         self.control.close(linger=0)
         self.context.term()
 
+    def _observe(self, request_id, payload):
+        frame = observation_pb2.ImageFrame.FromString(payload)
+        if frame.camera_name != "camera_agent" or frame.encoding != "jpeg":
+            raise ValueError("Expected camera_agent JPEG")
+        start = time.perf_counter()
+        raw = self.observer(frame)
+        return {"request_id": request_id, "status": "ok", "raw": raw,
+                "decision_ms": (time.perf_counter() - start) * 1000}
+
     def _serve_control(self):
         # This thread owns all control socket I/O, including delayed replies.
         pending = None
-        with ThreadPoolExecutor(max_workers=1) as worker:
+        observations = {}
+        with ThreadPoolExecutor(max_workers=1) as worker, ThreadPoolExecutor(max_workers=1) as vision:
             while not self._stopping.is_set():
                 if pending is not None:
                     future, route, request_id = pending
@@ -78,7 +91,16 @@ class ZmqPolicyServer:
                         decision.request_id = request_id
                         self.control.send_multipart(route + [decision.SerializeToString()])
                         pending = None
-                if not self.control.poll(10 if pending else 100):
+                for future in list(observations):
+                    if future.done():
+                        route, request_id = observations.pop(future)
+                        try:
+                            result = future.result()
+                        except Exception:
+                            logging.exception("Drawer observation failed")
+                            result = {"request_id": request_id, "status": "error"}
+                        self.control.send_multipart(route + [json.dumps(result).encode()])
+                if not self.control.poll(10 if pending or observations else 100):
                     continue
                 frames = self.control.recv_multipart()
                 # REQ may include a binary correlation ID before the empty delimiter.
@@ -93,6 +115,14 @@ class ZmqPolicyServer:
                         hello = control_pb2.Hello.FromString(body[0])
                         if hello.protocol_version == 1 and hello.client_name:
                             reply = self.ready
+                    elif len(body) == 3 and body[0] == b"observe.v1":
+                        request_id = int(body[1])
+                        if self.observer is not None and len(observations) < 2:
+                            future = vision.submit(self._observe, request_id, body[2])
+                            observations[future] = envelope, request_id
+                            continue
+                        status = "disabled" if self.observer is None else "busy"
+                        reply = json.dumps({"request_id": request_id, "status": status}).encode()
                     elif len(body) == 2 and body[0] == b"agent.v1":
                         request = agent_pb2.AgentRequest.FromString(body[1])
                         request_id = request.header.message_id
@@ -103,7 +133,7 @@ class ZmqPolicyServer:
                             continue
                         reply = agent_pb2.AgentDecision(request_id=request_id, command=agent_pb2.ABORT,
                                                         reason="Agent busy, disabled or invalid request").SerializeToString()
-                except DecodeError:
+                except (DecodeError, ValueError):
                     pass
                 self.control.send_multipart(envelope + [reply])
 

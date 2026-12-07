@@ -33,7 +33,7 @@ class LiberoSimulator:
         self.camera_width = camera_width
         self.bddl_folder = get_libero_path("bddl_files") # 获取 bddl 文件根目录
 
-    def reset(self, task_id=0, init_state_id=None,seed=None):
+    def reset(self, task_id=0, init_state_id=None,seed=None, preopened_bowl_test=False):
         """初始化任务环境"""
         self.task_id = task_id
         task = self.task_suite.get_task(task_id)
@@ -81,6 +81,10 @@ class LiberoSimulator:
                 f"task_id={task_id} init_state_id={init_state_id} "
                 f"state_sha256={digest}"
             )
+        if preopened_bowl_test:
+            from libero_simulator.drawer_placement import INSTRUCTION, prepare_preopened_drawer
+            prepare_preopened_drawer(self.env)
+            self.task_instruction = INSTRUCTION
         # 闭环里重置后必须立刻拿到一帧图
         return self.get_observation()
 

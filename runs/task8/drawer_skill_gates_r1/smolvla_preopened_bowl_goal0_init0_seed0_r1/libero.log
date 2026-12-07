@@ -1,0 +1,276 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/robot/miniconda3/envs/libero/lib/python3.10/site-packages/robosuite/__init__.py:7: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+  ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/robot/miniconda3/envs/libero/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+/home/robot/miniconda3/envs/libero/lib/python3.10/site-packages/matplotlib/fontconfig_pattern.py:66: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+  ).setParseAction(self._family)
+/home/robot/miniconda3/envs/libero/lib/python3.10/site-packages/matplotlib/fontconfig_pattern.py:127: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  self._parser.parseString(pattern)
+/home/robot/miniconda3/envs/libero/lib/python3.10/site-packages/matplotlib/fontconfig_pattern.py:134: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  self._parser.resetCache()
+Runtime config: /tmp/edgevla-placement-r1/trial.yaml | sha256=f3605de5e38903b1d6f89209f51d754ee4a5365fc38fee213afe0122d58d96cc | metrics=/tmp/edgevla-placement-r1/runs/smolvla_preopened_bowl_goal0_init0_seed0_r1/libero.csv
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/robot/Desktop/USERS/lby/cpp/Embodied-AI-Infra-Journey/libero_ws/LIBERO/libero/datasets does not exist!
+LIBERO reset 参数: {'task_id': 0, 'preopened_bowl_test': True, 'init_state_id': 0, 'seed': 0}
+[Warning]: datasets path /home/robot/Desktop/USERS/lby/cpp/Embodied-AI-Infra-Journey/libero_ws/LIBERO/libero/datasets does not exist!
+task_id=0 init_state_id=0 state_sha256=5a8f40221c0b59dfaa1061b36a49d4b10b0b47ffb82a1ac0b10080a2aa466ec4
+🎮 LIBERO 实验启动 [smolvla_preopened_bowl_goal0_init0_seed0_r1] (模型: smolvla) | 目标局数: 1 | 单局最大步数: 500
+camera_agent capture: /tmp/edgevla-placement-r1/runs/smolvla_preopened_bowl_goal0_init0_seed0_r1/camera_agent_du48ceh2
+[Ep 1 | Step 0] request=1 remaining=0
+[Ep 1 | Step 0] reply=1 elapsed_steps=0 overlap=0 remaining=10
+[Ep 1 | Step 4] request=2 remaining=6
+[Ep 1 | Step 6] reply=2 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 8] request=3 remaining=6
+[Ep 1 | Step 10] reply=3 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 12] request=4 remaining=6
+[Ep 1 | Step 14] reply=4 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 16] request=5 remaining=6
+[Ep 1 | Step 18] reply=5 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 20] request=6 remaining=6
+[Ep 1 | Step 22] reply=6 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 24] request=7 remaining=6
+[Ep 1 | Step 26] reply=7 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 28] request=8 remaining=6
+[Ep 1 | Step 30] reply=8 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 32] request=9 remaining=6
+[Ep 1 | Step 34] reply=9 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 36] request=10 remaining=6
+[Ep 1 | Step 38] reply=10 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 40] request=11 remaining=6
+[Ep 1 | Step 42] reply=11 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 44] request=12 remaining=6
+[Ep 1 | Step 46] reply=12 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 48] request=13 remaining=6
+[Ep 1 | Step 50] reply=13 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 52] request=14 remaining=6
+[Ep 1 | Step 54] reply=14 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 56] request=15 remaining=6
+[Ep 1 | Step 58] reply=15 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 60] request=16 remaining=6
+[Ep 1 | Step 62] reply=16 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 64] request=17 remaining=6
+[Ep 1 | Step 66] reply=17 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 68] request=18 remaining=6
+[Ep 1 | Step 70] reply=18 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 72] request=19 remaining=6
+[Ep 1 | Step 74] reply=19 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 76] request=20 remaining=6
+[Ep 1 | Step 78] reply=20 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 80] request=21 remaining=6
+[Ep 1 | Step 82] reply=21 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 84] request=22 remaining=6
+[Ep 1 | Step 86] reply=22 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 88] request=23 remaining=6
+[Ep 1 | Step 90] reply=23 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 92] request=24 remaining=6
+[Ep 1 | Step 94] reply=24 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 96] request=25 remaining=6
+[Ep 1 | Step 98] reply=25 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 100] request=26 remaining=6
+[Ep 1 | Step 102] reply=26 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 104] request=27 remaining=6
+[Ep 1 | Step 106] reply=27 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 108] request=28 remaining=6
+[Ep 1 | Step 110] reply=28 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 112] request=29 remaining=6
+[Ep 1 | Step 114] reply=29 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 116] request=30 remaining=6
+[Ep 1 | Step 118] reply=30 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 120] request=31 remaining=6
+[Ep 1 | Step 122] reply=31 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 124] request=32 remaining=6
+[Ep 1 | Step 126] reply=32 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 128] request=33 remaining=6
+[Ep 1 | Step 130] reply=33 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 132] request=34 remaining=6
+[Ep 1 | Step 134] reply=34 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 136] request=35 remaining=6
+[Ep 1 | Step 138] reply=35 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 140] request=36 remaining=6
+[Ep 1 | Step 142] reply=36 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 144] request=37 remaining=6
+[Ep 1 | Step 146] reply=37 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 148] request=38 remaining=6
+[Ep 1 | Step 150] reply=38 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 152] request=39 remaining=6
+[Ep 1 | Step 154] reply=39 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 156] request=40 remaining=6
+[Ep 1 | Step 158] reply=40 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 160] request=41 remaining=6
+[Ep 1 | Step 162] reply=41 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 164] request=42 remaining=6
+[Ep 1 | Step 166] reply=42 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 168] request=43 remaining=6
+[Ep 1 | Step 170] reply=43 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 172] request=44 remaining=6
+[Ep 1 | Step 174] reply=44 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 176] request=45 remaining=6
+[Ep 1 | Step 178] reply=45 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 180] request=46 remaining=6
+[Ep 1 | Step 182] reply=46 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 184] request=47 remaining=6
+[Ep 1 | Step 186] reply=47 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 188] request=48 remaining=6
+[Ep 1 | Step 190] reply=48 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 192] request=49 remaining=6
+[Ep 1 | Step 194] reply=49 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 196] request=50 remaining=6
+[Ep 1 | Step 198] reply=50 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 200] request=51 remaining=6
+[Ep 1 | Step 202] reply=51 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 204] request=52 remaining=6
+[Ep 1 | Step 206] reply=52 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 208] request=53 remaining=6
+[Ep 1 | Step 210] reply=53 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 212] request=54 remaining=6
+[Ep 1 | Step 214] reply=54 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 216] request=55 remaining=6
+[Ep 1 | Step 218] reply=55 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 220] request=56 remaining=6
+[Ep 1 | Step 222] reply=56 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 224] request=57 remaining=6
+[Ep 1 | Step 226] reply=57 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 228] request=58 remaining=6
+[Ep 1 | Step 230] reply=58 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 232] request=59 remaining=6
+[Ep 1 | Step 234] reply=59 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 236] request=60 remaining=6
+[Ep 1 | Step 238] reply=60 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 240] request=61 remaining=6
+[Ep 1 | Step 242] reply=61 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 244] request=62 remaining=6
+[Ep 1 | Step 246] reply=62 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 248] request=63 remaining=6
+[Ep 1 | Step 250] reply=63 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 252] request=64 remaining=6
+[Ep 1 | Step 254] reply=64 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 256] request=65 remaining=6
+[Ep 1 | Step 258] reply=65 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 260] request=66 remaining=6
+[Ep 1 | Step 262] reply=66 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 264] request=67 remaining=6
+[Ep 1 | Step 266] reply=67 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 268] request=68 remaining=6
+[Ep 1 | Step 270] reply=68 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 272] request=69 remaining=6
+[Ep 1 | Step 274] reply=69 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 276] request=70 remaining=6
+[Ep 1 | Step 278] reply=70 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 280] request=71 remaining=6
+[Ep 1 | Step 282] reply=71 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 284] request=72 remaining=6
+[Ep 1 | Step 286] reply=72 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 288] request=73 remaining=6
+[Ep 1 | Step 290] reply=73 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 292] request=74 remaining=6
+[Ep 1 | Step 294] reply=74 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 296] request=75 remaining=6
+[Ep 1 | Step 298] reply=75 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 300] request=76 remaining=6
+[Ep 1 | Step 302] reply=76 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 304] request=77 remaining=6
+[Ep 1 | Step 306] reply=77 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 308] request=78 remaining=6
+[Ep 1 | Step 310] reply=78 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 312] request=79 remaining=6
+[Ep 1 | Step 314] reply=79 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 316] request=80 remaining=6
+[Ep 1 | Step 318] reply=80 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 320] request=81 remaining=6
+[Ep 1 | Step 322] reply=81 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 324] request=82 remaining=6
+[Ep 1 | Step 326] reply=82 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 328] request=83 remaining=6
+[Ep 1 | Step 330] reply=83 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 332] request=84 remaining=6
+[Ep 1 | Step 334] reply=84 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 336] request=85 remaining=6
+[Ep 1 | Step 338] reply=85 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 340] request=86 remaining=6
+[Ep 1 | Step 342] reply=86 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 344] request=87 remaining=6
+[Ep 1 | Step 346] reply=87 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 348] request=88 remaining=6
+[Ep 1 | Step 350] reply=88 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 352] request=89 remaining=6
+[Ep 1 | Step 354] reply=89 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 356] request=90 remaining=6
+[Ep 1 | Step 358] reply=90 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 360] request=91 remaining=6
+[Ep 1 | Step 362] reply=91 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 364] request=92 remaining=6
+[Ep 1 | Step 366] reply=92 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 368] request=93 remaining=6
+[Ep 1 | Step 370] reply=93 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 372] request=94 remaining=6
+[Ep 1 | Step 374] reply=94 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 376] request=95 remaining=6
+[Ep 1 | Step 378] reply=95 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 380] request=96 remaining=6
+[Ep 1 | Step 382] reply=96 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 384] request=97 remaining=6
+[Ep 1 | Step 386] reply=97 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 388] request=98 remaining=6
+[Ep 1 | Step 390] reply=98 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 392] request=99 remaining=6
+[Ep 1 | Step 394] reply=99 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 396] request=100 remaining=6
+[Ep 1 | Step 398] reply=100 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 400] request=101 remaining=6
+[Ep 1 | Step 402] reply=101 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 404] request=102 remaining=6
+[Ep 1 | Step 406] reply=102 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 408] request=103 remaining=6
+[Ep 1 | Step 410] reply=103 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 412] request=104 remaining=6
+[Ep 1 | Step 414] reply=104 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 416] request=105 remaining=6
+[Ep 1 | Step 418] reply=105 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 420] request=106 remaining=6
+[Ep 1 | Step 422] reply=106 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 424] request=107 remaining=6
+[Ep 1 | Step 426] reply=107 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 428] request=108 remaining=6
+[Ep 1 | Step 430] reply=108 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 432] request=109 remaining=6
+[Ep 1 | Step 434] reply=109 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 436] request=110 remaining=6
+[Ep 1 | Step 438] reply=110 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 440] request=111 remaining=6
+[Ep 1 | Step 442] reply=111 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 444] request=112 remaining=6
+[Ep 1 | Step 446] reply=112 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 448] request=113 remaining=6
+[Ep 1 | Step 450] reply=113 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 452] request=114 remaining=6
+[Ep 1 | Step 454] reply=114 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 456] request=115 remaining=6
+[Ep 1 | Step 458] reply=115 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 460] request=116 remaining=6
+[Ep 1 | Step 462] reply=116 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 464] request=117 remaining=6
+[Ep 1 | Step 466] reply=117 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 468] request=118 remaining=6
+[Ep 1 | Step 470] reply=118 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 472] request=119 remaining=6
+[Ep 1 | Step 474] reply=119 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 476] request=120 remaining=6
+[Ep 1 | Step 478] reply=120 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 480] request=121 remaining=6
+[Ep 1 | Step 482] reply=121 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 484] request=122 remaining=6
+[Ep 1 | Step 486] reply=122 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 488] request=123 remaining=6
+[Ep 1 | Step 490] reply=123 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 492] request=124 remaining=6
+[Ep 1 | Step 494] reply=124 elapsed_steps=2 overlap=4 remaining=8
+[Ep 1 | Step 496] request=125 remaining=6
+[Ep 1 | Step 498] reply=125 elapsed_steps=2 overlap=4 remaining=8
+
+🏁 Episode 1 结束 | 步数: 500 | 超时: True | 成功: False | 耗时: 50.5s
+🎉 实验跑满 1 局，准备退出！
+✅ 实验结束，数据已保存至 /tmp/edgevla-placement-r1/runs/smolvla_preopened_bowl_goal0_init0_seed0_r1/libero.csv
