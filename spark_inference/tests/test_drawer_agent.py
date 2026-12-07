@@ -68,3 +68,22 @@ def test_state_probe(agent, view, names):
         obs = ProtocolCodec.decode_observation((PAIR / row["sample"] / "observation.pb").read_bytes())
         for image, name in zip(call.kwargs["images"], names):
             np.testing.assert_array_equal(image, obs.images[name])
+
+
+def test_main_crop_preserves_state_prompt_and_image_size(agent):
+    import cv2
+    from edgevla_client.scripts.evaluate_drawer_agent import STATE_QUESTION
+
+    agent.processor.batch_decode.side_effect = [["closed"], ["open"]]
+    rows = evaluate_pair(agent, PAIR, task="drawer-state", view="main-crop")
+    for row, call, template in zip(rows, agent.processor.call_args_list,
+                                   agent.processor.apply_chat_template.call_args_list):
+        obs = ProtocolCodec.decode_observation((PAIR / row["sample"] / "observation.pb").read_bytes())
+        expected = cv2.resize(obs.images["camera_main"][80:224, 112:256], (256, 256),
+                              interpolation=cv2.INTER_LINEAR)
+        [image] = call.kwargs["images"]
+        np.testing.assert_array_equal(image, expected)
+        assert template.args[0][0]["content"] == [
+            {"type": "text", "text": "camera_main"}, {"type": "image"},
+            {"type": "text", "text": STATE_QUESTION}]
+        assert row["passed"]
