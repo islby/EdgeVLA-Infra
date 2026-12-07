@@ -1,0 +1,42 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "pair": "../runs/task8/drawer_pair_r2",
+  "task": "drawer-state",
+  "view": "main",
+  "candidates": [
+    "open",
+    "closed",
+    "uncertain"
+  ],
+  "timing": "response wall time including preprocessing, generation and text decoding; no warmup",
+  "results": [
+    {
+      "sample": "sample_a",
+      "goal": "Put the black bowl in the middle drawer of the cabinet.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "closed",
+      "predicted_state": "closed",
+      "decision_ms": 654.434514,
+      "expected_state": "closed",
+      "passed": true
+    },
+    {
+      "sample": "sample_b",
+      "goal": "Put the black bowl in the middle drawer of the cabinet.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "closed",
+      "predicted_state": "closed",
+      "decision_ms": 191.097029,
+      "expected_state": "open",
+      "passed": false
+    }
+  ],
+  "passed": false
+}
