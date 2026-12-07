@@ -12,8 +12,8 @@ from edgevla_client.transport.protocol_codec import ProtocolCodec
 PAIR = Path(__file__).resolve().parents[2] / "runs/task8/drawer_pair_r2"
 
 
-@pytest.mark.parametrize("second,accepted", [(SKILLS[1], True), ("maybe both", False)])
-def test_pair_scoring(second, accepted):
+@pytest.fixture
+def agent():
     agent = QwenVLAgent(device="cpu")
     agent.processor = Mock()
     agent.processor.apply_chat_template.side_effect = ["formatted prompt A", "formatted prompt B"]
@@ -23,6 +23,11 @@ def test_pair_scoring(second, accepted):
     batch.to.return_value = {"input_ids": prompt_ids}
     agent.processor.return_value = batch
     agent.model.generate.return_value = torch.tensor([[11, 12, 13]])
+    return agent
+
+
+@pytest.mark.parametrize("second,accepted", [(SKILLS[1], True), ("maybe both", False)])
+def test_pair_scoring(second, accepted, agent):
     agent.processor.batch_decode.side_effect = [[SKILLS[0]], [second]]
 
     rows = evaluate_pair(agent, PAIR)
@@ -43,3 +48,23 @@ def test_pair_scoring(second, accepted):
         prompt = str(template.args[0])
         assert obs.task_instruction in prompt and all(skill in prompt for skill in SKILLS)
         assert row["sample"] not in prompt
+
+@pytest.mark.parametrize("view,names", [("main", ["camera_main"]), ("wrist", ["camera_wrist"]),
+                                        ("both", ["camera_main", "camera_wrist"])])
+def test_state_probe(agent, view, names):
+    agent.processor.batch_decode.side_effect = [["closed"], ["closed"]]
+    rows = evaluate_pair(agent, PAIR, task="drawer-state", view=view)
+    assert [row["expected_state"] for row in rows] == ["closed", "open"]
+    assert [row["passed"] for row in rows] == [True, False]
+    for row, call, template in zip(rows, agent.processor.call_args_list,
+                                   agent.processor.apply_chat_template.call_args_list):
+        content = template.args[0][0]["content"]
+        assert [c["text"] for c in content[:-1] if c["type"] == "text"] == names
+        assert sum(c["type"] == "image" for c in content) == len(names)
+        assert content[-1]["text"].endswith("open, closed, or uncertain.")
+        assert row["goal"] not in content[-1]["text"]
+        assert row["prompt"] == call.kwargs["text"][0]
+        assert len(call.kwargs["images"]) == len(names)
+        obs = ProtocolCodec.decode_observation((PAIR / row["sample"] / "observation.pb").read_bytes())
+        for image, name in zip(call.kwargs["images"], names):
+            np.testing.assert_array_equal(image, obs.images[name])

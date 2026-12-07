@@ -30,12 +30,20 @@ class QwenVLAgent(BaseAgent):
         return {"model": self.checkpoint, "revision": self.revision, "device": self.device,
                 "dtype": str(self.model.dtype), "do_sample": False, "max_new_tokens": 48}
 
-    @torch.inference_mode()
     def decide(self, goal, images, candidates):
-        if self.model is None or self.processor is None:
-            raise RuntimeError("Call load() before decide()")
         if not goal.strip() or not candidates:
             raise ValueError("A goal and candidate skills are required")
+        question = (f"Goal: {goal}\nBased on the current views, select the next skill. "
+                    "Return exactly one skill ID from the following list, without explanation.\n"
+                    + "\n".join(candidates))
+        raw, prompt = self.answer(question, images)
+        skill = raw.strip()
+        return SkillDecision(raw, skill if skill in candidates else None, prompt=prompt)
+
+    @torch.inference_mode()
+    def answer(self, question, images):
+        if self.model is None or self.processor is None:
+            raise RuntimeError("Call load() before inference")
         content = []
         views = []
         for name in ("camera_main", "camera_wrist"):
@@ -62,5 +70,4 @@ class QwenVLAgent(BaseAgent):
         completion = ids[:, batch["input_ids"].shape[1]:].cpu()
         raw = self.processor.batch_decode(completion, skip_special_tokens=True,
                                           clean_up_tokenization_spaces=False)[0]
-        skill = raw.strip()
-        return SkillDecision(raw, skill if skill in candidates else None, prompt=prompt)
+        return raw, prompt
