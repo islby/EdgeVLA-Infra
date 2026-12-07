@@ -1,0 +1,37 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "pair": "../runs/task8/drawer_pair_r2",
+  "candidates": [
+    "open_middle_drawer",
+    "place_black_bowl_in_middle_drawer"
+  ],
+  "timing": "decide() wall time including preprocessing, generation and text decoding; no warmup",
+  "results": [
+    {
+      "sample": "sample_a",
+      "goal": "Put the black bowl in the middle drawer of the cabinet.",
+      "raw_output": "place_black_bowl_in_middle_drawer",
+      "skill_id": "place_black_bowl_in_middle_drawer",
+      "decision_ms": 1370.87487,
+      "expected_skill": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "sample": "sample_b",
+      "goal": "Put the black bowl in the middle drawer of the cabinet.",
+      "raw_output": "place_black_bowl_in_middle_drawer",
+      "skill_id": "place_black_bowl_in_middle_drawer",
+      "decision_ms": 368.225037,
+      "expected_skill": "place_black_bowl_in_middle_drawer",
+      "passed": true
+    }
+  ],
+  "passed": false
+}

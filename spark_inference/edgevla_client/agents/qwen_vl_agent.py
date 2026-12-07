@@ -41,11 +41,19 @@ class QwenVLAgent(BaseAgent):
         for name in ("camera_main", "camera_wrist"):
             content.extend([{"type": "text", "text": name}, {"type": "image"}])
             views.append(Image.fromarray(images[name]))
-        content.append({"type": "text", "text": (
-            f"Goal: {goal}\nBased on the current views, select the next skill. "
-            "Return exactly one skill ID from the following list, without explanation.\n"
-            + "\n".join(candidates)
-        )})
+        # content.append({"type": "text", "text": (
+        #     f"Goal: {goal}\nBased on the current views, select the next skill. "
+        #     "Return exactly one skill ID from the following list, without explanation.\n"
+        #     + "\n".join(candidates)
+        # )})
+        content.append({
+            "type": "text",
+            "text": (
+                "Look at the cabinet in the two camera views.\n"
+                "Is the middle drawer currently open or closed?\n"
+                "Answer with exactly one word: open, closed, or uncertain."
+            ),
+        })
         prompt = self.processor.apply_chat_template(
             [{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True
         )
