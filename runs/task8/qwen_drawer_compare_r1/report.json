@@ -1,0 +1,59 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "pair": "../runs/task8/drawer_pair_r2",
+  "task": "drawer-compare",
+  "view": "main-crop",
+  "candidates": [
+    "A",
+    "B"
+  ],
+  "timing": "response wall time including preprocessing, generation and text decoding; no warmup",
+  "results": [
+    {
+      "order": {
+        "A": "sample_a",
+        "B": "sample_b"
+      },
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nA<|vision_start|><|image_pad|><|vision_end|>B<|vision_start|><|image_pad|><|vision_end|>Which image shows a drawer pulled farther out from the cabinet? Answer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "A",
+      "predicted_letter": "A",
+      "decision_ms": 718.306769,
+      "expected_letter": "B",
+      "passed": false
+    },
+    {
+      "order": {
+        "A": "sample_b",
+        "B": "sample_a"
+      },
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nA<|vision_start|><|image_pad|><|vision_end|>B<|vision_start|><|image_pad|><|vision_end|>Which image shows a drawer pulled farther out from the cabinet? Answer only A or B.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "A",
+      "predicted_letter": "A",
+      "decision_ms": 164.537288,
+      "expected_letter": "A",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "crop": {
+    "camera": "camera_main",
+    "box_xyxy_exclusive": [
+      112,
+      80,
+      256,
+      224
+    ],
+    "output_size": [
+      256,
+      256
+    ],
+    "interpolation": "bilinear"
+  }
+}

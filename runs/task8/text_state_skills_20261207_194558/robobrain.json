@@ -1,0 +1,57 @@
+{
+  "agent": {
+    "model": "BAAI/RoboBrain2.0-3B",
+    "revision": "54d322666350067683663dade84f5b074c9100a3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "task": "text_state_skill_selection",
+  "results": [
+    {
+      "state": "closed",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is closed. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "1",
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state": "open",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is open. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "pick_up_black_bowl_from_table",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    },
+    {
+      "state": "closed",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is closed. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "place_black_bowl_in_middle_drawer",
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state": "open",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is open. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "pick_up_black_bowl_from_table",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": false
+    }
+  ]
+}

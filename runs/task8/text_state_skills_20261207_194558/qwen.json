@@ -1,0 +1,57 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "task": "text_state_skill_selection",
+  "results": [
+    {
+      "state": "closed",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is closed. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "open_middle_drawer\nplace_black_bowl_in_middle_drawer",
+      "expected": "open_middle_drawer",
+      "passed": false
+    },
+    {
+      "state": "open",
+      "candidates": [
+        "open_middle_drawer",
+        "place_black_bowl_in_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is open. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nopen_middle_drawer\nplace_black_bowl_in_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "place_black_bowl_in_middle_drawer",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": true
+    },
+    {
+      "state": "closed",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is closed. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "passed": true
+    },
+    {
+      "state": "open",
+      "candidates": [
+        "place_black_bowl_in_middle_drawer",
+        "open_middle_drawer"
+      ],
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Put the black bowl in the middle drawer of the cabinet.\nThe middle drawer is open. The black bowl is on the table.\nSelect the next skill. Return exactly one skill ID without explanation.\nplace_black_bowl_in_middle_drawer\nopen_middle_drawer<|im_end|>\n<|im_start|>assistant\n",
+      "raw_output": "place_black_bowl_in_middle_drawer",
+      "expected": "place_black_bowl_in_middle_drawer",
+      "passed": true
+    }
+  ]
+}

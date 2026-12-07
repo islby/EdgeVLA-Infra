@@ -1,0 +1,130 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "task": "drawer-state",
+  "view": "oblique main 768",
+  "control_init": 0,
+  "new_inits": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rows": [
+    {
+      "init": 1,
+      "expected": "open",
+      "sha256": "30fa6b7db366abe536265448840d949ef55fa7e3054bccca075f8e6f31cc62bd",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 2,
+      "expected": "open",
+      "sha256": "efc74e124266c9c8949c9cf4cdde19668a6beafe6587aa9009555a74d3fa23cc",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 5,
+      "expected": "closed",
+      "sha256": "b1d804cc88cec0d1aababd6b03e57573cbf1b2c5b3dba3e328e4d3bf8c8eb69d",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 1,
+      "expected": "closed",
+      "sha256": "a3495da6cb25914892c53a62b6f74e35c7b8d12d9d25c9943b8824a4dddf284a",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 5,
+      "expected": "open",
+      "sha256": "b8629e99da76645097de10c6f05dac97f9a2a9b19bc29d55107cee9926869c9b",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 4,
+      "expected": "open",
+      "sha256": "905ee1d04d4f9f9df8fcb865e2cc3043937725935bf9b089daa56f4ef8c66742",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 3,
+      "expected": "closed",
+      "sha256": "a57f66bc875360f0b53370eef28ffc5bbd931895e7ef0862aba41ad01f67fa2e",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 0,
+      "expected": "closed",
+      "sha256": "55735beb73d6e3fec09de58ba166d191a682d25301eeda84da7da681c0243894",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 3,
+      "expected": "open",
+      "sha256": "cfcf07d2aa68db5eeb281e4607dbc2d67268e6173833ccd2870e92af4e09edab",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 2,
+      "expected": "closed",
+      "sha256": "9c56cc7e1f6fb5f05f19bb2d18c4431eb0b8e37b767e2589aefb9df09ba05f71",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 4,
+      "expected": "closed",
+      "sha256": "5cb9b42b6ef3973535ddee2a7be1faedee4312a8f5fadba8a20d984d2e1fdaf3",
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    },
+    {
+      "init": 0,
+      "expected": "open",
+      "sha256": "bae55e4e3df244ce5275de905d8f31698e02ebc0d4a5c9c900de586e41115a93",
+      "vision_tokens": 729,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "agent": {
+    "model": "BAAI/RoboBrain2.0-3B",
+    "revision": "54d322666350067683663dade84f5b074c9100a3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "results": [
+    {
+      "condition": "native256",
+      "sample": "sample_a",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "vision_tokens": 81,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "condition": "native256",
+      "sample": "sample_b",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "vision_tokens": 81,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "condition": "upscaled768",
+      "sample": "sample_a",
+      "grid": [
+        [
+          1,
+          54,
+          54
+        ]
+      ],
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "condition": "upscaled768",
+      "sample": "sample_b",
+      "grid": [
+        [
+          1,
+          54,
+          54
+        ]
+      ],
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "condition": "native768",
+      "sample": "sample_a",
+      "grid": [
+        [
+          1,
+          54,
+          54
+        ]
+      ],
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "condition": "native768",
+      "sample": "sample_b",
+      "grid": [
+        [
+          1,
+          54,
+          54
+        ]
+      ],
+      "vision_tokens": 729,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    }
+  ]
+}

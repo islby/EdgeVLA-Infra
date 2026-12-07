@@ -1,0 +1,140 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "rows": [
+    {
+      "input": "image01",
+      "question": "What do you see in this image? Answer in one short sentence.",
+      "rgb_sha256": "bb86411ec68ebf80554137f03fa5905a6dae449723048f82879538df53d9cbee",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "5cbe733c8d137bfa85b72331306070f1c3cc34d9926a955228809657fd2ac1cd",
+      "vision_tokens": 81,
+      "raw": "A cat looking up.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>What do you see in this image? Answer in one short sentence.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "image02",
+      "question": "What do you see in this image? Answer in one short sentence.",
+      "rgb_sha256": "6acb070ba80a849034ebbaaf99ef4f71155e007a8bd65d36abe5e3b23d745486",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "1736b47af3e4e49702c29dd6a9d434c394a67d1d9da800e55330cdeabb642e68",
+      "vision_tokens": 81,
+      "raw": "A dog is standing on grass.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>What do you see in this image? Answer in one short sentence.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_a",
+      "question": "What do you see in this image? Answer in one short sentence.",
+      "rgb_sha256": "a9b28d87e098de5f62e201069833afe2da0a6e8812cd09c17c8c5d82fec11d42",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "28b758f2555077a35ad88da05840db41d3dc1f6f46a0b8128d3b5ce2fb1766da",
+      "vision_tokens": 81,
+      "raw": "a black drawer with two silver handles on the front of it.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>What do you see in this image? Answer in one short sentence.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_a",
+      "question": "Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.",
+      "rgb_sha256": "a9b28d87e098de5f62e201069833afe2da0a6e8812cd09c17c8c5d82fec11d42",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "28b758f2555077a35ad88da05840db41d3dc1f6f46a0b8128d3b5ce2fb1766da",
+      "vision_tokens": 81,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_a",
+      "question": "Is there an empty tray sticking out toward the viewer, or are all three drawer fronts flush? Answer 'tray sticking out' or 'all flush'.",
+      "rgb_sha256": "a9b28d87e098de5f62e201069833afe2da0a6e8812cd09c17c8c5d82fec11d42",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "28b758f2555077a35ad88da05840db41d3dc1f6f46a0b8128d3b5ce2fb1766da",
+      "vision_tokens": 81,
+      "raw": "tray sticking out",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is there an empty tray sticking out toward the viewer, or are all three drawer fronts flush? Answer 'tray sticking out' or 'all flush'.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_b",
+      "question": "What do you see in this image? Answer in one short sentence.",
+      "rgb_sha256": "f329a14c3870807100dc1ff6e0e75d1d5cd4bea40ef48c916dca53667346740f",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "16659e63c0fa211c1ec7fe469d5f01cf2726804869680c3c94a19f9c9d18bc82",
+      "vision_tokens": 81,
+      "raw": "a black drawer with a handle on it.",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>What do you see in this image? Answer in one short sentence.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_b",
+      "question": "Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.",
+      "rgb_sha256": "f329a14c3870807100dc1ff6e0e75d1d5cd4bea40ef48c916dca53667346740f",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "16659e63c0fa211c1ec7fe469d5f01cf2726804869680c3c94a19f9c9d18bc82",
+      "vision_tokens": 81,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's middle drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    {
+      "input": "sample_b",
+      "question": "Is there an empty tray sticking out toward the viewer, or are all three drawer fronts flush? Answer 'tray sticking out' or 'all flush'.",
+      "rgb_sha256": "f329a14c3870807100dc1ff6e0e75d1d5cd4bea40ef48c916dca53667346740f",
+      "grid": [
+        [
+          1,
+          18,
+          18
+        ]
+      ],
+      "pixel_sha256": "16659e63c0fa211c1ec7fe469d5f01cf2726804869680c3c94a19f9c9d18bc82",
+      "vision_tokens": 81,
+      "raw": "tray sticking out",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_main<|vision_start|><|image_pad|><|vision_end|>Is there an empty tray sticking out toward the viewer, or are all three drawer fronts flush? Answer 'tray sticking out' or 'all flush'.<|im_end|>\n<|im_start|>assistant\n"
+    }
+  ]
+}
