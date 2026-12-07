@@ -10,6 +10,7 @@ import numpy as np
 class SkillDecision:
     raw_output: str
     skill_id: Optional[str]
+    prompt: Optional[str] = None
 
 
 class BaseAgent(ABC):

@@ -55,4 +55,4 @@ class QwenVLAgent(BaseAgent):
         raw = self.processor.batch_decode(completion, skip_special_tokens=True,
                                           clean_up_tokenization_spaces=False)[0]
         skill = raw.strip()
-        return SkillDecision(raw, skill if skill in candidates else None)
+        return SkillDecision(raw, skill if skill in candidates else None, prompt=prompt)

@@ -16,6 +16,7 @@ PAIR = Path(__file__).resolve().parents[2] / "runs/task8/drawer_pair_r2"
 def test_pair_scoring(second, accepted):
     agent = QwenVLAgent(device="cpu")
     agent.processor = Mock()
+    agent.processor.apply_chat_template.side_effect = ["formatted prompt A", "formatted prompt B"]
     agent.model = Mock()
     prompt_ids = torch.tensor([[11, 12]])
     batch = Mock()
@@ -34,6 +35,7 @@ def test_pair_scoring(second, accepted):
     for row, call, template in zip(rows, agent.processor.call_args_list,
                                    agent.processor.apply_chat_template.call_args_list):
         obs = ProtocolCodec.decode_observation((PAIR / row["sample"] / "observation.pb").read_bytes())
+        assert row["prompt"] == call.kwargs["text"][0]
         images = call.kwargs["images"]
         assert len(images) == 2
         for img, name in zip(images, ("camera_main", "camera_wrist")):

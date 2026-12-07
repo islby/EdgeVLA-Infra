@@ -21,7 +21,8 @@ def evaluate_pair(agent: BaseAgent, pair: Path):
         start = perf_counter_ns()
         decision = agent.decide(obs.task_instruction, obs.images, SKILLS)
         elapsed_ms = (perf_counter_ns() - start) / 1e6
-        rows.append({"sample": name, "goal": obs.task_instruction, "raw_output": decision.raw_output,
+        rows.append({"sample": name, "goal": obs.task_instruction, "prompt": decision.prompt,
+                     "raw_output": decision.raw_output,
                      "skill_id": decision.skill_id, "decision_ms": elapsed_ms})
 
     manifest = json.loads((pair / "manifest.json").read_text())
