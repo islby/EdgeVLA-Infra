@@ -7,8 +7,10 @@ from time import perf_counter_ns
 import cv2
 
 from edgevla_client.agents.qwen_vl_agent import QwenVLAgent
+from edgevla_client.agents.robobrain_agent import RoboBrainAgent
 from edgevla_client.transport.protocol_codec import ProtocolCodec
 
+AGENTS = {"qwen": QwenVLAgent, "robobrain": RoboBrainAgent}
 SKILLS = ("open_middle_drawer", "place_black_bowl_in_middle_drawer")
 
 
@@ -65,6 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pair", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--agent", choices=AGENTS, default="qwen")
     parser.add_argument("--revision", help="Hugging Face revision (default: current main)")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--task", choices=("skill", "drawer-state"), default="skill")
@@ -72,7 +75,7 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Report already exists: {args.output}")
-    agent = QwenVLAgent(revision=args.revision, device=args.device)
+    agent = AGENTS[args.agent](revision=args.revision, device=args.device)
     agent.load()
     metadata = agent.get_metadata()
     print(f"Loaded {metadata['model']} @ {metadata['revision']}", flush=True)
