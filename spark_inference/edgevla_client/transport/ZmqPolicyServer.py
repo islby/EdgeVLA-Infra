@@ -64,12 +64,12 @@ class ZmqPolicyServer:
         self.control.close(linger=0)
         self.context.term()
 
-    def _observe(self, request_id, payload):
+    def _observe(self, request_id, payload, skill_id=None):
         frame = observation_pb2.ImageFrame.FromString(payload)
         if frame.camera_name != "camera_agent" or frame.encoding != "jpeg":
             raise ValueError("Expected camera_agent JPEG")
         start = time.perf_counter()
-        raw = self.observer(frame)
+        raw = self.observer(frame) if skill_id is None else self.observer(frame, skill_id)
         return {"request_id": request_id, "status": "ok", "raw": raw,
                 "decision_ms": (time.perf_counter() - start) * 1000}
 
@@ -115,10 +115,12 @@ class ZmqPolicyServer:
                         hello = control_pb2.Hello.FromString(body[0])
                         if hello.protocol_version == 1 and hello.client_name:
                             reply = self.ready
-                    elif len(body) == 3 and body[0] == b"observe.v1":
+                    elif ((len(body) == 3 and body[0] == b"observe.v1") or
+                          (len(body) == 4 and body[0] == b"observe.v2")):
                         request_id = int(body[1])
                         if self.observer is not None and len(observations) < 2:
-                            future = vision.submit(self._observe, request_id, body[2])
+                            future = vision.submit(self._observe, request_id, body[-1],
+                                                   body[2].decode() if len(body) == 4 else None)
                             observations[future] = envelope, request_id
                             continue
                         status = "disabled" if self.observer is None else "busy"

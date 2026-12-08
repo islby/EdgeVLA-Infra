@@ -2,10 +2,12 @@ import time
 
 import zmq
 
+from edgevla_runtime.skills import SKILLS
 from libero_simulator.proto import agent_pb2
 
 
-SKILLS = {"open_middle_drawer": "open the middle drawer of the cabinet"}
+class AgentAborted(RuntimeError):
+    pass
 
 
 class AgentClient:
@@ -43,6 +45,9 @@ class AgentClient:
         decision = agent_pb2.AgentDecision.FromString(payload)
         if decision.request_id != self.request_id:
             raise ValueError(f"Unexpected Agent reply {decision.request_id}, expected {self.request_id}")
+        self.reason = decision.reason
+        if decision.command == agent_pb2.ABORT:
+            raise AgentAborted(decision.reason)
         if decision.command != agent_pb2.START or decision.skill_id not in SKILLS:
             raise ValueError(f"Agent did not start a known skill: {decision}")
         self.deadline = None

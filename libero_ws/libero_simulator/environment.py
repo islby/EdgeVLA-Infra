@@ -38,6 +38,7 @@ class LiberoSimulator:
         self.task_id = None
         self.smolvla_observation = smolvla_observation
         self.agent_camera = agent_camera
+        self.observed_drawer = "middle"
         self.show_gui = show_gui
         self.camera_height = camera_height
         self.camera_width = camera_width
@@ -163,7 +164,7 @@ class LiberoSimulator:
         if not self.agent_camera or self.env is None:
             raise RuntimeError("Enable the agent camera and reset before capturing")
         sim = self.env.sim
-        address = sim.model.get_joint_qpos_addr("wooden_cabinet_1_middle_level")
+        address = sim.model.get_joint_qpos_addr(f"wooden_cabinet_1_{self.observed_drawer}_level")
         frame = sim.render(camera_name="camera_agent", width=768, height=768)
         return np.ascontiguousarray(frame[::-1, ::-1]), float(sim.data.qpos[address])
 

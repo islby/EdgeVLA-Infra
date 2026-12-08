@@ -1,0 +1,35 @@
+[
+  {
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "command": "START",
+    "skill": "open_top_drawer_and_put_bowl_inside",
+    "steps": "180",
+    "success": "1",
+    "phase": [
+      {
+        "episode_id": "1",
+        "skill_id": "open_top_drawer_and_put_bowl_inside",
+        "phase": "drawer_open",
+        "capture_first": "70",
+        "capture_second": "80",
+        "reply_step": "84"
+      }
+    ]
+  },
+  {
+    "goal": "拉开中间那层抽屉",
+    "command": "START",
+    "skill": "open_middle_drawer",
+    "steps": "137",
+    "success": "1",
+    "phase": []
+  },
+  {
+    "goal": "把碗送进微波炉",
+    "command": "ABORT",
+    "skill": "",
+    "steps": "0",
+    "success": "0",
+    "phase": []
+  }
+]

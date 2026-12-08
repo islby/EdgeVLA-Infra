@@ -93,6 +93,14 @@ python -m libero_simulator.simulator_runner --config "$CFG"
 
 SSH 无显示器时，在本轮配置里将 `libero.show_gui` 设为 `false`。轮数和单局步数分别由 `libero.num_episodes` 和 `libero.max_steps` 控制。
 
+### Qwen 选择技能并观察执行
+
+三个启动终端都设置 `CFG="$PWD/config/closed_loop_qwen_agent.yaml"`，沿用上面的启动命令。编辑 `libero.agent_goal` 设置用户原话，`libero.task_id` 单独选择仿真场景和成功条件。每次实验使用独立的 `experiment.name`。
+
+Ubuntu 开局发送用户目标、主相机和腕相机图像。Spark 上的 Qwen 从共享技能表选择一个技能，再单独核对拟执行动作、物体与目的地是否符合用户目标。核对通过后回复带理由的 START，未通过时回复 ABORT。Ubuntu 校验回复后将对应英文指令交给 SmolVLA，后续由动作队列异步执行。没有匹配技能时，ABORT 结束本轮运行。任务 0 可测试“拉开中间那层抽屉”，任务 3 可测试“把桌上的碗收进柜子最上面的抽屉”。
+
+执行期间，Qwen 按 `agent_capture_every` 读取第三视角，判断选中技能对应的抽屉开合。两张相邻采图均回答 open 时记录阶段事件，SmolVLA 继续当前技能。Ubuntu 的实验目录保存 `agent_decisions.csv` 和 `libero.csv`，其 `camera_agent_*` 子目录保存逐帧回答和触发时生成的 `phases.csv`。[示例配置](config/closed_loop_qwen_agent.yaml) · [共享技能表](shared/edgevla_runtime/edgevla_runtime/skills.py)
+
 ### SmolVLA PyTorch 闭环
 
 十个固定初态的成功数、RTT、动作覆盖及队列等待见 [Task 6 基线报告](experiments/smolvla_baseline/README.md)。

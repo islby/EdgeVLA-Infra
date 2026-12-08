@@ -1,0 +1,3 @@
+[Agent] request=1 goal='拉开中间那层抽屉' raw='open_middle_drawer'
+[Agent] request=1 skill=open_middle_drawer goal_match='Yes.'
+SmolVLA task='open the middle drawer of the cabinet'

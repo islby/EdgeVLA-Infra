@@ -21,6 +21,17 @@ class RuntimeConfigTests(unittest.TestCase):
         self.path.write_text(yaml.safe_dump(self.data))
         return load_runtime_config(self.path)
 
+    def test_qwen_goal_requires_its_observer_and_excludes_rule_agent(self):
+        path = ROOT / 'config/closed_loop_qwen_agent.yaml'
+        self.data = yaml.safe_load(path.read_text())
+        self.assertIn('碗', self.load().data['libero']['agent_goal'])
+        for update in ({'qwen_observer': False}, {'rule_agent': True}, {'agent_goal': ' '}):
+            with self.subTest(update=update):
+                self.data = yaml.safe_load(path.read_text())
+                self.data['libero'].update(update)
+                with self.assertRaises(ValueError):
+                    self.load()
+
     def test_derived_period_and_endpoints(self):
         self.data['timing']['action_hz'] = 20.0
         self.data['transport']['spark']['port'] = 6000

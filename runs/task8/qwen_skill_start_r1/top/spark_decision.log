@@ -1,0 +1,3 @@
+[Agent] request=1 goal='把桌上的碗收进柜子最上面的抽屉' raw='open_top_drawer_and_put_bowl_inside | 打开上抽屉并将碗放进去。'
+[Agent] request=1 skill=open_top_drawer_and_put_bowl_inside goal_match='Yes.'
+SmolVLA task='open the top drawer and put the bowl inside'

@@ -56,8 +56,10 @@ def run_server(cfg, on_observation=None):
         policy.reset()
 
     observer = None
+    server_options = {}
     if cfg.data["libero"].get("qwen_observer", False):
-        import cv2
+        from edgevla_runtime.skills import DRAWERS
+        from edgevla_client.agents.skill_planner import decode_rgb, select_skill
         from edgevla_client.agents.qwen_vl_agent import QwenVLAgent, STATE_QUESTION
 
         qwen = QwenVLAgent(revision="66285546d2b821cf421d4f5eb2576359d3770cd3", device=device)
@@ -65,14 +67,15 @@ def run_server(cfg, on_observation=None):
         print(f"Drawer observer loaded: {qwen.get_metadata()}", flush=True)
         vision_stream = torch.cuda.Stream(device=device) if use_cuda else None
 
-        def observer(frame):
-            bgr = cv2.imdecode(np.frombuffer(frame.data, dtype=np.uint8), cv2.IMREAD_COLOR)
-            if bgr is None or bgr.shape[:2] != (frame.height, frame.width):
-                raise ValueError("Invalid camera_agent JPEG dimensions")
-            rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-            # Match the text label used for this same camera in the offline evaluation.
+        if cfg.data["libero"].get("agent_goal"):
+            server_options["agent_handler"] = lambda request: select_skill(qwen, request)
+
+        def observer(frame, skill_id=None):
+            rgb = decode_rgb(frame)
+            question = STATE_QUESTION if skill_id is None else STATE_QUESTION.replace("middle", DRAWERS[skill_id])
+            label = "camera_main" if skill_id is None else "camera_agent"
             with torch.cuda.stream(vision_stream):
-                raw, _ = qwen.answer_images(STATE_QUESTION, [("camera_main", rgb)])
+                raw, _ = qwen.answer_images(question, [(label, rgb)])
             return raw
 
         if use_cuda:
@@ -91,7 +94,7 @@ def run_server(cfg, on_observation=None):
     server = ZmqPolicyServer(
         bind_ip=network["bind_host"], port=network["port"], ready_port=network["ready_port"],
         policy_name=settings["name"], backend_name=settings["backend"],
-        action_step_ns=cfg.action_step_ns, observer=observer,
+        action_step_ns=cfg.action_step_ns, observer=observer, **server_options,
     )
     server.start()
     last_task = None

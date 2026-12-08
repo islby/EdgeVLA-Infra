@@ -1,0 +1,2 @@
+episode,request_id,goal,command,skill_id,reason,instruction
+1,1,拉开中间那层抽屉,START,open_middle_drawer,open_middle_drawer: open the middle drawer of the cabinet,open the middle drawer of the cabinet

@@ -48,7 +48,9 @@ class QwenVLAgent(BaseAgent):
         named = [(name, images[name]) for name in ("camera_main", "camera_wrist") if name in images]
         return self.answer_images(question, named)
 
-    @torch.inference_mode()
+    def answer_text(self, question):
+        return self._generate([{"type": "text", "text": question}], [])
+
     def answer_images(self, question, named_images):
         if self.model is None or self.processor is None:
             raise RuntimeError("Call load() before inference")
@@ -60,10 +62,14 @@ class QwenVLAgent(BaseAgent):
         if not views:
             raise ValueError("At least one named camera view is required")
         content.append({"type": "text", "text": question})
+        return self._generate(content, views)
+
+    @torch.inference_mode()
+    def _generate(self, content, views):
         prompt = self.processor.apply_chat_template(
             [{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True
         )
-        batch = self.processor(text=[prompt], images=views, return_tensors="pt").to(self.device)
+        batch = self.processor(text=[prompt], images=views or None, return_tensors="pt").to(self.device)
         ids = self.model.generate(**batch, do_sample=False, max_new_tokens=48)
         completion = ids[:, batch["input_ids"].shape[1]:].cpu()
         raw = self.processor.batch_decode(completion, skip_special_tokens=True,

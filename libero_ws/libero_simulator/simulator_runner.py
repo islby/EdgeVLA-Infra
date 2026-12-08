@@ -10,7 +10,8 @@ from tempfile import mkdtemp
 from edgevla_runtime import load_runtime_config
 from libero_simulator.drawer_observer import DrawerObserver
 from libero_simulator.agent_capture import AgentCapture
-from libero_simulator.agent_client import AgentClient, SKILLS
+from edgevla_runtime.skills import DRAWERS
+from libero_simulator.agent_client import AgentAborted, AgentClient, SKILLS
 from libero_simulator.proto.observation_pb2 import RobotObservation
 from libero_simulator.async_metrics import AsyncEpisodeMetrics
 from libero_simulator.environment import LiberoSimulator
@@ -94,9 +95,18 @@ def main():
 
     agent = None
     skill_id = None
-    if settings.get("rule_agent", False):
+    goal = settings.get("agent_goal")
+    if goal or settings.get("rule_agent", False):
         spark = cfg.data["transport"]["spark"]
         agent = AgentClient(context, f"tcp://{spark['host']}:{spark['ready_port']}", settings.get("agent_timeout_s", 5.0))
+
+    def record_decision(command, selected_skill, reason):
+        with (csv_filename.parent / "agent_decisions.csv").open("a", newline="") as stream:
+            writer = csv.writer(stream)
+            if stream.tell() == 0:
+                writer.writerow(["episode", "request_id", "goal", "command", "skill_id", "reason", "instruction"])
+            writer.writerow([episode_count + 1, agent.request_id, goal or simulator.task_instruction,
+                             command, selected_skill, reason, SKILLS.get(selected_skill, "")])
 
     def encode_observation():
         return ObservationSerializer.serialize(
@@ -123,7 +133,8 @@ def main():
                 observer = DrawerObserver(context, endpoint, capture.directory, settings.get("agent_timeout_s", 5.0))
                 capture.observer = observer
             print(f"camera_agent capture: {capture.directory}", flush=True)
-            capture.record(simulator, 1, 0)
+            if not goal:
+                capture.record(simulator, 1, 0)
         if settings.get("preopened_bowl_test"):
             from libero_simulator.drawer_placement import PlacementTrace
             directory = capture.directory if capture else Path(mkdtemp(prefix="placement_", dir=csv_filename.parent))
@@ -182,11 +193,27 @@ def main():
                 if agent is not None and skill_id is None:
                     if agent.deadline is None:
                         observation = RobotObservation.FromString(encode_observation())
+                        if goal:
+                            observation.task_instruction = goal
                         agent.request_start(episode_count + 1, observation, cfg.action_step_ns)
                         print(f"[Agent] waiting for START request={agent.request_id}", flush=True)
-                    skill_id = agent.poll_start()
+                    try:
+                        skill_id = agent.poll_start()
+                    except AgentAborted as exc:
+                        record_decision("ABORT", "", str(exc))
+                        print(f"[Agent] ABORT goal={goal!r} reason={exc}", flush=True)
+                        csv_writer.writerow([episode_count + 1, 0, 0, 0.0, round(time.time() - episode_start_time, 2)])
+                        if metrics is not None:
+                            metrics.save(csv_filename.parent, 0, "agent_aborted", current_time)
+                        break
                     if skill_id is None:
                         continue
+                    record_decision("START", skill_id, agent.reason)
+                    if goal:
+                        simulator.observed_drawer = DRAWERS[skill_id]
+                        observer.start_skill(skill_id, capture_every)
+                        capture.record(simulator, episode_count + 1, 0)
+                        print(f"[Agent] goal={goal!r} reason={agent.reason!r} instruction={SKILLS[skill_id]!r}", flush=True)
                     print(f"[Agent] START request={agent.request_id} skill={skill_id}", flush=True)
 
                 if is_smolvla:
@@ -257,7 +284,7 @@ def main():
                     obs_dict = simulator.reset(**reset_kwargs)
                     if placement is not None:
                         placement.record(simulator.env, episode_count + 1, 0)
-                    if capture is not None:
+                    if capture is not None and not goal:
                         capture.record(simulator, episode_count + 1, 0)
                     executor.clear()
                     pending_payload = None

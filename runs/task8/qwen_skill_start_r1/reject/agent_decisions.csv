@@ -1,0 +1,2 @@
+episode,request_id,goal,command,skill_id,reason,instruction
+1,1,把碗送进微波炉,ABORT,,Goal check rejected proposed skill: open the top drawer and put the bowl inside,

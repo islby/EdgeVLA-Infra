@@ -13,12 +13,23 @@ class DrawerObserver:
         self.socket = context.socket(zmq.DEALER)
         self.socket.connect(endpoint)
         self.timeout_s = timeout_s
+        self.skill_id = None
+        self.interval = None
+        self.open_steps = set()
+        self.phase_confirmed = False
+        self.phase_path = directory / "phases.csv"
         self.sequence = 0
         self.pending = {}
         self.file = (directory / "qwen_observations.csv").open("x", newline="")
         self.writer = csv.writer(self.file)
         self.writer.writerow(["request_id", "episode_id", "capture_step", "image", "status",
                               "raw", "decision_ms", "rtt_ms", "reply_episode_id", "reply_step"])
+
+    def start_skill(self, skill_id, interval):
+        self.skill_id = skill_id
+        self.interval = interval
+        self.open_steps.clear()
+        self.phase_confirmed = False
 
     def submit(self, episode, step, name, jpeg, width, height):
         self.sequence += 1
@@ -30,7 +41,11 @@ class DrawerObserver:
         start = time.monotonic()
         if len(self.pending) < 2:
             try:
-                self.socket.send_multipart([b"", b"observe.v1", str(request_id).encode(), payload],
+                tag = b"observe.v2" if self.skill_id else b"observe.v1"
+                body = [b"", tag, str(request_id).encode()]
+                if self.skill_id:
+                    body.append(self.skill_id.encode())
+                self.socket.send_multipart(body + [payload],
                                            flags=zmq.NOBLOCK)
                 self.pending[request_id] = key, start
                 return
@@ -58,6 +73,19 @@ class DrawerObserver:
                 self.writer.writerow([*key, status, result.get("raw", ""), result.get("decision_ms", ""),
                                       (received - start) * 1000, episode, step])
                 self.file.flush()
+                if (self.skill_id and not self.phase_confirmed and episode == key[1] and
+                        status == "ok" and result.get("raw", "").strip().lower().rstrip(".") == "open"):
+                    capture = key[2]
+                    self.open_steps.add(capture)
+                    for first in (capture - self.interval, capture):
+                        if first in self.open_steps and first + self.interval in self.open_steps:
+                            self.phase_confirmed = True
+                            with self.phase_path.open("a", newline="") as stream:
+                                writer = csv.writer(stream)
+                                if stream.tell() == 0:
+                                    writer.writerow(["episode_id", "skill_id", "phase", "capture_first", "capture_second", "reply_step"])
+                                writer.writerow([episode, self.skill_id, "drawer_open", first, first + self.interval, step])
+                            break
         now = time.monotonic()
         for request_id, (key, start) in list(self.pending.items()):
             if now - start >= self.timeout_s:
