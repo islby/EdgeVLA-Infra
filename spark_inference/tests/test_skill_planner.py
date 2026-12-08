@@ -35,3 +35,26 @@ def test_selection_requires_known_skill_and_reason(raw, command, skill):
         model.answer_text.return_value = ("no", "check")
         rejected = select_skill(model, request)
         assert rejected.command == agent_pb2.ABORT and not rejected.skill_id
+
+
+def test_ordered_plan_requires_matching_completion():
+    from edgevla_client.agents.skill_planner import DrawerPlan
+    model = Mock()
+    model.answer_text.return_value = ("A,B", "prompt")
+    plan = DrawerPlan(model)
+    req = agent_pb2.AgentRequest(episode_id=1, attempt=1, task_instruction="先中层，再把碗收进上层",
+                                 execution_state=agent_pb2.IDLE)
+    req.header.message_id = 1
+    assert plan(req).skill_id == "open_middle_drawer"
+    req.execution_state = agent_pb2.SUCCESS
+    req.active_skill_id = "open_middle_drawer"
+    req.header.message_id = 2
+    req.episode_id = 2
+    assert plan(req).command == agent_pb2.ABORT
+    req.episode_id = 1
+    assert plan(req).skill_id == "open_top_drawer_and_put_bowl_inside"
+    assert plan(req).command == agent_pb2.ABORT
+    req.execution_state = agent_pb2.IDLE
+    req.active_skill_id = ""
+    model.answer_text.return_value = ("B,A", "prompt")
+    assert plan(req).command == agent_pb2.ABORT

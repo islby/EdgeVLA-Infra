@@ -57,7 +57,8 @@ def run_server(cfg, on_observation=None):
 
     observer = None
     server_options = {}
-    if cfg.data["libero"].get("qwen_observer", False):
+    guarded = cfg.data["libero"].get("guard_bowl_and_middle", False)
+    if guarded or cfg.data["libero"].get("qwen_observer", False):
         from edgevla_runtime.skills import DRAWERS
         from edgevla_client.agents.skill_planner import decode_rgb, select_skill
         from edgevla_client.agents.qwen_vl_agent import QwenVLAgent, STATE_QUESTION
@@ -67,8 +68,25 @@ def run_server(cfg, on_observation=None):
         print(f"Drawer observer loaded: {qwen.get_metadata()}", flush=True)
         vision_stream = torch.cuda.Stream(device=device) if use_cuda else None
 
+        if guarded:
+            import json
+
+            def supervise(request):
+                prompt = ("You supervise a robot skill. Telemetry comes from the simulator. FINISH if all "
+                          "conditions in the goal are true. Otherwise CONTINUE while the step deadline has "
+                          "not been reached. At or past the deadline, RETRY if a retry is available and "
+                          "ABORT if none remains. Return exactly one word: CONTINUE, FINISH, RETRY, or ABORT.")
+                answer, _ = qwen.answer_text(prompt + "\n" + json.dumps(request))
+                return answer
+
+            server_options["supervise"] = supervise
+
         if cfg.data["libero"].get("agent_goal"):
-            server_options["agent_handler"] = lambda request: select_skill(qwen, request)
+            if cfg.data["libero"].get("ordered_drawer_trial"):
+                from edgevla_client.agents.skill_planner import DrawerPlan
+                server_options["agent_handler"] = DrawerPlan(qwen)
+            else:
+                server_options["agent_handler"] = lambda request: select_skill(qwen, request)
 
         def observer(frame, skill_id=None):
             rgb = decode_rgb(frame)

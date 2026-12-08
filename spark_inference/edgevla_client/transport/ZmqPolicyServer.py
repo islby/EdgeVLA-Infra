@@ -26,10 +26,11 @@ def drawer_rule(request):
 class ZmqPolicyServer:
     """Serve READY and policy traffic on separate sockets so inference cannot delay readiness probes."""
 
-    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule, observer=None):
+    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule, observer=None, supervise=None):
         self.context = zmq.Context()
         self.socket = self.context.socket(zmq.ROUTER)
         self.control = self.context.socket(zmq.ROUTER)
+        self.supervise = supervise
         self.observer = observer
         self.agent_handler = agent_handler
         self.agent_enabled = policy_name == "smolvla"
@@ -77,8 +78,18 @@ class ZmqPolicyServer:
         # This thread owns all control socket I/O, including delayed replies.
         pending = None
         observations = {}
+        supervision = None
         with ThreadPoolExecutor(max_workers=1) as worker, ThreadPoolExecutor(max_workers=1) as vision:
             while not self._stopping.is_set():
+                if supervision is not None and supervision[0].done():
+                    future, route = supervision
+                    try:
+                        reply = future.result().encode()
+                    except Exception:
+                        logging.exception("Completion review failed")
+                        reply = b"ERROR"
+                    self.control.send_multipart(route + [reply])
+                    supervision = None
                 if pending is not None:
                     future, route, request_id = pending
                     if future.done():
@@ -100,7 +111,7 @@ class ZmqPolicyServer:
                             logging.exception("Drawer observation failed")
                             result = {"request_id": request_id, "status": "error"}
                         self.control.send_multipart(route + [json.dumps(result).encode()])
-                if not self.control.poll(10 if pending or observations else 100):
+                if not self.control.poll(10 if pending or observations or supervision else 100):
                     continue
                 frames = self.control.recv_multipart()
                 # REQ may include a binary correlation ID before the empty delimiter.
@@ -125,6 +136,11 @@ class ZmqPolicyServer:
                             continue
                         status = "disabled" if self.observer is None else "busy"
                         reply = json.dumps({"request_id": request_id, "status": status}).encode()
+                    elif len(body) == 2 and body[0] == b"supervise.v1":
+                        if self.supervise is not None and supervision is None:
+                            supervision = worker.submit(self.supervise, json.loads(body[1])), envelope
+                            continue
+                        reply = b"UNAVAILABLE"
                     elif len(body) == 2 and body[0] == b"agent.v1":
                         request = agent_pb2.AgentRequest.FromString(body[1])
                         request_id = request.header.message_id

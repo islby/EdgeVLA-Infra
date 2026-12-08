@@ -57,3 +57,40 @@ def select_skill(agent, request):
         decision.skill_id = label
     decision.reason = reason.strip() or "No explanation returned"
     return decision
+
+
+class DrawerPlan:
+    """Single-runner experiment. Issue each START after the previous milestone."""
+    middle = "open_middle_drawer"
+    top = "open_top_drawer_and_put_bowl_inside"
+
+    def __init__(self, agent):
+        self.agent = agent
+        self.pending = None
+
+    def __call__(self, request):
+        rid = request.header.message_id
+        key = (request.episode_id, request.attempt, request.task_instruction)
+        reply = agent_pb2.AgentDecision(request_id=rid, command=agent_pb2.ABORT)
+        if request.execution_state == agent_pb2.IDLE and not request.active_skill_id:
+            self.pending = None
+            question = (
+                "你是指令解析器。技能 A：打开中间的抽屉。技能 B：打开最上面的抽屉并把碗放进去。"
+                "逐句阅读用户原话，先发生的动作写在左边，后发生的动作写在右边。"
+                "只输出按时间顺序排列的技能字母，用英文逗号分隔。无法完成就输出 NONE。"
+                f"\n用户原话：{request.task_instruction}\n按执行顺序输出："
+            )
+            raw, _ = self.agent.answer_text(question)
+            reply.reason = f"Qwen plan: {raw.strip()}"
+            if raw.strip().replace(" ", "") == "A,B":
+                self.pending = (key, rid)
+                reply.command, reply.skill_id = agent_pb2.START, self.middle
+        elif (request.execution_state == agent_pb2.SUCCESS and request.active_skill_id == self.middle
+              and self.pending == (key, rid - 1)):
+            self.pending = None
+            reply.command, reply.skill_id = agent_pb2.START, self.top
+            reply.reason = "Middle drawer open confirmed by LIBERO; dispatch second planned skill"
+        else:
+            reply.reason = "No matching pending plan"
+        print(f"[Agent] request={rid} skill={reply.skill_id!r} reason={reply.reason!r}", flush=True)
+        return reply
