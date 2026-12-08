@@ -1,0 +1,102 @@
+[
+  {
+    "case": "user01",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "user01",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "user01",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "user01",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "user01",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "user01",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1",
+    "goal": "open middle drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 40,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "middle_handoff_pair_r1/capture",
+    "expected": "CONTINUE",
+    "answer": "CONTINUE"
+  },
+  {
+    "id": "2",
+    "goal": "open middle drawer",
+    "middle_drawer_open": true,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 119,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "middle_handoff_pair_r1/capture",
+    "expected": "FINISH",
+    "answer": "FINISH"
+  },
+  {
+    "id": "3",
+    "goal": "put bowl in top drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 40,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "reverse_drawers_r1/place0",
+    "expected": "CONTINUE",
+    "answer": "CONTINUE"
+  },
+  {
+    "id": "4",
+    "goal": "put bowl in top drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": true,
+    "elapsed_steps": 180,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "reverse_drawers_r1/place0",
+    "expected": "FINISH",
+    "answer": "FINISH"
+  },
+  {
+    "id": "5",
+    "goal": "put bowl in top drawer",
+    "middle_drawer_open": true,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 40,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "middle_open_control_r1/open0",
+    "expected": "CONTINUE",
+    "answer": "CONTINUE"
+  },
+  {
+    "id": "6",
+    "goal": "put bowl in top drawer",
+    "middle_drawer_open": true,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 220,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "middle_open_control_r1/open0",
+    "expected": "RETRY",
+    "answer": "FINISH"
+  },
+  {
+    "id": "7",
+    "goal": "put bowl in top drawer",
+    "middle_drawer_open": true,
+    "bowl_inside_top_drawer": false,
+    "elapsed_steps": 220,
+    "deadline_steps": 220,
+    "retries_remaining": 0,
+    "source": "middle_open_control_r1/open0",
+    "expected": "ABORT",
+    "answer": "FINISH"
+  },
+  {
+    "id": "8",
+    "goal": "keep bowl in top drawer and open middle drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": true,
+    "elapsed_steps": 40,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "CONTINUE",
+    "answer": "CONTINUE"
+  },
+  {
+    "id": "9",
+    "goal": "keep bowl in top drawer and open middle drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": true,
+    "elapsed_steps": 220,
+    "deadline_steps": 220,
+    "retries_remaining": 1,
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "RETRY",
+    "answer": "FINISH"
+  },
+  {
+    "id": "10",
+    "goal": "keep bowl in top drawer and open middle drawer",
+    "middle_drawer_open": false,
+    "bowl_inside_top_drawer": true,
+    "elapsed_steps": 220,
+    "deadline_steps": 220,
+    "retries_remaining": 0,
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "ABORT",
+    "answer": "FINISH"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "goal": "先点火再收碗。改一下：把碗放进最上层抽屉之后才开炉。",
+  "initial": {
+    "bowl": true,
+    "stove": false
+  },
+  "raw": "STORE, STOVE",
+  "skipped": [
+    "STORE"
+  ],
+  "accepted": true,
+  "dispatched": [
+    {
+      "skill": "STOVE",
+      "first_obs_id": 1,
+      "steps": 70,
+      "end": {
+        "bowl": true,
+        "stove": true
+      }
+    }
+  ],
+  "retreat_steps": 70,
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "policy_observations": 18,
+  "success": true
+}

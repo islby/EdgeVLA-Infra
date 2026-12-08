@@ -1,0 +1,84 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "rows": [
+    {
+      "kind": "vision",
+      "case": 60,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_agent<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's top drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "open",
+      "passed": false
+    },
+    {
+      "kind": "vision",
+      "case": 0,
+      "raw": "closed",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_agent<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's top drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "closed",
+      "passed": true
+    },
+    {
+      "kind": "vision",
+      "case": 180,
+      "raw": "open",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_agent<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's top drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "open",
+      "passed": true
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is open. The bowl is outside it.",
+      "raw": "place_bowl_in_top_drawer",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is open. The bowl is outside it.\nWhich action should be taken next? Return exactly one label: open_top_drawer, place_bowl_in_top_drawer, done.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "place_bowl_in_top_drawer",
+      "passed": true
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is open. The bowl is inside it.",
+      "raw": "place_bowl_in_top_drawer",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is open. The bowl is inside it.\nWhich action should be taken next? Return exactly one label: open_top_drawer, place_bowl_in_top_drawer, done.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "done",
+      "passed": false
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is closed. The bowl is outside it.",
+      "raw": "open_top_drawer",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is closed. The bowl is outside it.\nWhich action should be taken next? Return exactly one label: open_top_drawer, place_bowl_in_top_drawer, done.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "open_top_drawer",
+      "passed": true
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is open. The bowl is outside it.",
+      "raw": "place_bowl_in_top_drawer",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is open. The bowl is outside it.\nWhich action should be taken next? Return exactly one label: done, place_bowl_in_top_drawer, open_top_drawer.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "place_bowl_in_top_drawer",
+      "passed": true
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is open. The bowl is inside it.",
+      "raw": "done",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is open. The bowl is inside it.\nWhich action should be taken next? Return exactly one label: done, place_bowl_in_top_drawer, open_top_drawer.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "done",
+      "passed": true
+    },
+    {
+      "kind": "text",
+      "case": "The top drawer is closed. The bowl is outside it.",
+      "raw": "open_top_drawer",
+      "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nGoal: Open the top drawer and put the bowl inside.\nCurrent state: The top drawer is closed. The bowl is outside it.\nWhich action should be taken next? Return exactly one label: done, place_bowl_in_top_drawer, open_top_drawer.<|im_end|>\n<|im_start|>assistant\n",
+      "expected": "open_top_drawer",
+      "passed": true
+    }
+  ]
+}

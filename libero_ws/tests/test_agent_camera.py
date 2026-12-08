@@ -52,7 +52,7 @@ def test_observer_correlates_late_terminal_and_expires_missing_reply(tmp_path):
     assert second['status'] == 'timeout'
 
 
-def test_skill_phase_requires_two_adjacent_captures(tmp_path):
+def test_skill_phase_requires_two_adjacent_captures(tmp_path, capsys):
     import json
     import zmq
     from libero_simulator.drawer_observer import DrawerObserver
@@ -77,3 +77,85 @@ def test_skill_phase_requires_two_adjacent_captures(tmp_path):
         rows = list(csv.DictReader(stream))
     assert [(r["skill_id"], r["capture_first"], r["capture_second"], r["reply_step"]) for r in rows] == [
         (skill, "20", "30", "32")]
+    log = capsys.readouterr().out
+    assert log.count("[Agent] OBSERVE") == 5
+    assert log.count("[Agent] PHASE") == 1
+    assert "captures=20,30 reply_step=32" in log
+
+
+def test_buffer_gate_preserves_capture_and_blocks_during_refill(tmp_path):
+    import json
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://buffer")
+        observer = DrawerObserver(ctx, "inproc://buffer", tmp_path, 1, min_actions=8)
+        try:
+            observer.submit(1, 10, "frame.jpg", b"frame", 768, 768)
+            observer.dispatch(10, 7, False)
+            observer.dispatch(11, 8, True)
+            assert not server.poll(10)
+            observer.dispatch(12, 8, False)
+            assert server.poll(1000)
+            route, _, _, rid, _ = server.recv_multipart()
+            server.send_multipart([route, b"", json.dumps(dict(request_id=int(rid), status="ok", raw="closed")).encode()])
+            assert observer.socket.poll(1000)
+            observer.poll(1, 15)
+        finally:
+            observer.close(1, 15)
+    row, = csv.DictReader((tmp_path/"qwen_observations.csv").read_text().splitlines())
+    assert (row["capture_step"], row["dispatch_step"], row["reply_step"]) == ("10", "12", "15")
+
+
+def test_buffered_frames_do_not_cross_skill_or_episode(tmp_path):
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://buffer-boundary")
+        observer = DrawerObserver(ctx, "inproc://buffer-boundary", tmp_path, 1, min_actions=8)
+        try:
+            for step in (0, 10):
+                observer.submit(1, step, f"{step}.jpg", b"jpeg", 768, 768)
+            observer.start_skill("open_middle_drawer", 10)
+            observer.submit(1, 20, "20.jpg", b"jpeg", 768, 768)
+            observer.discard_deferred("episode_ended")
+            observer.dispatch(0, 10, False)
+            assert not server.poll(10)
+        finally:
+            observer.close(1, 20)
+    rows = list(csv.DictReader((tmp_path/"qwen_observations.csv").read_text().splitlines()))
+    assert [row["status"] for row in rows] == ["superseded", "skill_changed", "episode_ended"]
+
+
+def test_buffer_renders_at_dispatch(tmp_path):
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    class Simulator:
+        step = 10
+
+        def get_agent_observation(self):
+            assert self.step == 12
+            return np.full((8, 8, 3), self.step, np.uint8), self.step
+
+    simulator = Simulator()
+    capture = AgentCapture(tmp_path, interval=10)
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://fresh")
+        observer = DrawerObserver(ctx, "inproc://fresh", capture.directory, 0.01, min_actions=8)
+        capture.observer = observer
+        try:
+            capture.record(simulator, 1, 10)
+            observer.dispatch(10, 7, False)
+            observer.dispatch(11, 8, True)
+            simulator.step = 12
+            observer.dispatch(12, 8, False)
+            assert server.poll(1000)
+        finally:
+            observer.close(1, 13)
+    frame, = csv.DictReader((capture.directory/"frames.csv").read_text().splitlines())
+    report, = csv.DictReader((capture.directory/"qwen_observations.csv").read_text().splitlines())
+    assert (frame["step"], float(frame["drawer_qpos_m"])) == ("12", 12)
+    assert (report["scheduled_step"], report["capture_step"], report["dispatch_step"]) == ("10", "12", "12")

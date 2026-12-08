@@ -1,0 +1,37 @@
+{
+  "goal": "Put the bowl in the top drawer, then turn on the stove.",
+  "arm": "direct",
+  "init_state_id": 0,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": null,
+  "plan": [
+    "DIRECT"
+  ],
+  "dispatched": [
+    {
+      "skill": "DIRECT",
+      "first_obs_id": 1,
+      "steps": 500,
+      "end": {
+        "bowl": false,
+        "stove": false
+      }
+    }
+  ],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 500,
+  "policy_observations": 125,
+  "success": false
+}

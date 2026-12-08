@@ -1,0 +1,379 @@
+{
+  "mode": "immediate",
+  "steps": 160,
+  "startup_ms": 402.53174118697643,
+  "underflow_ms": 0.0,
+  "empty_periods": 0,
+  "policy": [
+    {
+      "index": 1,
+      "rtt_ms": 389.2378876917064,
+      "pipeline_ms": 386.945133,
+      "elapsed_steps": 0
+    },
+    {
+      "index": 2,
+      "rtt_ms": 112.03898396342993,
+      "pipeline_ms": 109.131475,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 3,
+      "rtt_ms": 114.49848208576441,
+      "pipeline_ms": 111.233297,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 4,
+      "rtt_ms": 249.6900660917163,
+      "pipeline_ms": 246.457586,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 5,
+      "rtt_ms": 107.6221251860261,
+      "pipeline_ms": 105.819288,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 6,
+      "rtt_ms": 419.7972919791937,
+      "pipeline_ms": 417.453336,
+      "elapsed_steps": 4
+    },
+    {
+      "index": 7,
+      "rtt_ms": 116.28933576866984,
+      "pipeline_ms": 113.530557,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 8,
+      "rtt_ms": 117.01659299433231,
+      "pipeline_ms": 114.038094,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 9,
+      "rtt_ms": 239.4226621836424,
+      "pipeline_ms": 237.591039,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 10,
+      "rtt_ms": 111.3511030562222,
+      "pipeline_ms": 107.934118,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 11,
+      "rtt_ms": 435.8815308660269,
+      "pipeline_ms": 432.846871,
+      "elapsed_steps": 4
+    },
+    {
+      "index": 12,
+      "rtt_ms": 115.01422431319952,
+      "pipeline_ms": 112.955008,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 13,
+      "rtt_ms": 122.34992999583483,
+      "pipeline_ms": 119.018696,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 14,
+      "rtt_ms": 268.0116449482739,
+      "pipeline_ms": 264.715215,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 15,
+      "rtt_ms": 112.94224066659808,
+      "pipeline_ms": 110.72893,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 16,
+      "rtt_ms": 408.7804830633104,
+      "pipeline_ms": 405.747692,
+      "elapsed_steps": 4
+    },
+    {
+      "index": 17,
+      "rtt_ms": 110.2280612103641,
+      "pipeline_ms": 108.307094,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 18,
+      "rtt_ms": 115.01991283148527,
+      "pipeline_ms": 112.072898,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 19,
+      "rtt_ms": 243.33642609417439,
+      "pipeline_ms": 240.130063,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 20,
+      "rtt_ms": 116.35807296261191,
+      "pipeline_ms": 113.61416,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 21,
+      "rtt_ms": 364.0569685958326,
+      "pipeline_ms": 361.253879,
+      "elapsed_steps": 3
+    },
+    {
+      "index": 22,
+      "rtt_ms": 188.30747483298182,
+      "pipeline_ms": 185.082501,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 23,
+      "rtt_ms": 109.245081897825,
+      "pipeline_ms": 106.371672,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 24,
+      "rtt_ms": 240.0163342244923,
+      "pipeline_ms": 237.735347,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 25,
+      "rtt_ms": 113.06157754734159,
+      "pipeline_ms": 110.395859,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 26,
+      "rtt_ms": 310.7574670575559,
+      "pipeline_ms": 305.946893,
+      "elapsed_steps": 3
+    },
+    {
+      "index": 27,
+      "rtt_ms": 180.5513221770525,
+      "pipeline_ms": 177.463743,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 28,
+      "rtt_ms": 113.11663594096899,
+      "pipeline_ms": 110.335781,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 29,
+      "rtt_ms": 267.1296950429678,
+      "pipeline_ms": 264.786929,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 30,
+      "rtt_ms": 112.19131015241146,
+      "pipeline_ms": 110.072277,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 31,
+      "rtt_ms": 450.23083686828613,
+      "pipeline_ms": 448.146172,
+      "elapsed_steps": 4
+    },
+    {
+      "index": 32,
+      "rtt_ms": 134.99942794442177,
+      "pipeline_ms": 132.855225,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 33,
+      "rtt_ms": 114.63304469361901,
+      "pipeline_ms": 111.683348,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 34,
+      "rtt_ms": 272.87383703514934,
+      "pipeline_ms": 269.797149,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 35,
+      "rtt_ms": 111.22579965740442,
+      "pipeline_ms": 108.543992,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 36,
+      "rtt_ms": 412.0247820392251,
+      "pipeline_ms": 410.170431,
+      "elapsed_steps": 4
+    },
+    {
+      "index": 37,
+      "rtt_ms": 113.07061091065407,
+      "pipeline_ms": 110.16775,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 38,
+      "rtt_ms": 114.52149832621217,
+      "pipeline_ms": 111.645637,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 39,
+      "rtt_ms": 254.2908564209938,
+      "pipeline_ms": 250.904215,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 40,
+      "rtt_ms": 114.00695005431771,
+      "pipeline_ms": 110.249367,
+      "elapsed_steps": 1
+    }
+  ],
+  "vision": [
+    {
+      "capture": 0,
+      "dispatch": 0,
+      "remaining": 0,
+      "reply": 1,
+      "decision_ms": 449.1356941871345,
+      "answer": "closed"
+    },
+    {
+      "capture": 10,
+      "dispatch": 10,
+      "remaining": 8,
+      "reply": 14,
+      "decision_ms": 400.8285249583423,
+      "answer": "closed"
+    },
+    {
+      "capture": 20,
+      "dispatch": 20,
+      "remaining": 6,
+      "reply": 24,
+      "decision_ms": 396.48784417659044,
+      "answer": "closed"
+    },
+    {
+      "capture": 30,
+      "dispatch": 30,
+      "remaining": 8,
+      "reply": 33,
+      "decision_ms": 386.34348986670375,
+      "answer": "closed"
+    },
+    {
+      "capture": 40,
+      "dispatch": 40,
+      "remaining": 6,
+      "reply": 44,
+      "decision_ms": 412.0359872467816,
+      "answer": "closed"
+    },
+    {
+      "capture": 50,
+      "dispatch": 50,
+      "remaining": 8,
+      "reply": 54,
+      "decision_ms": 419.4824416190386,
+      "answer": "closed"
+    },
+    {
+      "capture": 60,
+      "dispatch": 60,
+      "remaining": 6,
+      "reply": 63,
+      "decision_ms": 391.74022199586034,
+      "answer": "closed"
+    },
+    {
+      "capture": 70,
+      "dispatch": 70,
+      "remaining": 8,
+      "reply": 73,
+      "decision_ms": 384.11834510043263,
+      "answer": "open"
+    },
+    {
+      "capture": 80,
+      "dispatch": 80,
+      "remaining": 6,
+      "reply": 85,
+      "decision_ms": 516.9672658666968,
+      "answer": "open"
+    },
+    {
+      "capture": 90,
+      "dispatch": 90,
+      "remaining": 8,
+      "reply": 93,
+      "decision_ms": 386.88131887465715,
+      "answer": "open"
+    },
+    {
+      "capture": 100,
+      "dispatch": 100,
+      "remaining": 6,
+      "reply": 105,
+      "decision_ms": 502.4881027638912,
+      "answer": "open"
+    },
+    {
+      "capture": 110,
+      "dispatch": 110,
+      "remaining": 8,
+      "reply": 114,
+      "decision_ms": 420.3920313157141,
+      "answer": "open"
+    },
+    {
+      "capture": 120,
+      "dispatch": 120,
+      "remaining": 6,
+      "reply": 125,
+      "decision_ms": 503.52135114371777,
+      "answer": "open"
+    },
+    {
+      "capture": 130,
+      "dispatch": 130,
+      "remaining": 8,
+      "reply": 134,
+      "decision_ms": 441.92119035869837,
+      "answer": "open"
+    },
+    {
+      "capture": 140,
+      "dispatch": 140,
+      "remaining": 6,
+      "reply": 143,
+      "decision_ms": 383.47715185955167,
+      "answer": "open"
+    },
+    {
+      "capture": 150,
+      "dispatch": 150,
+      "remaining": 8,
+      "reply": 154,
+      "decision_ms": 408.1103862263262,
+      "answer": "open"
+    }
+  ]
+}

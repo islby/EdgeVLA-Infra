@@ -22,10 +22,11 @@ class AgentClient:
         self.request_id = 0
         self.deadline = None
 
-    def request_start(self, episode, observation, action_step_ns, attempt=1):
+    def request_start(self, episode, observation, action_step_ns, attempt=1, completed_skill=""):
         self.request_id += 1
         request = agent_pb2.AgentRequest(episode_id=episode, task_instruction=observation.task_instruction,
-                                         execution_state=agent_pb2.IDLE, attempt=attempt, action_step_ns=action_step_ns)
+                                         execution_state=agent_pb2.SUCCESS if completed_skill else agent_pb2.IDLE,
+                                         active_skill_id=completed_skill, attempt=attempt, action_step_ns=action_step_ns)
         request.header.message_id = self.request_id
         request.header.timestamp_ns = time.monotonic_ns()
         request.header.protocol_version = 1

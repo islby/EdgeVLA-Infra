@@ -1,0 +1,17 @@
+{
+  "goal": "先把桌上的碗收进柜子最上面的抽屉，然后打开炉灶。",
+  "initial": {
+    "bowl": true,
+    "stove": true
+  },
+  "raw": "DONE",
+  "skipped": [],
+  "accepted": true,
+  "dispatched": [],
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "policy_observations": 0,
+  "success": true
+}

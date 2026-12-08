@@ -1,0 +1,470 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "cases": [
+    [
+      "把中层抽屉打开。",
+      null,
+      "open_middle_drawer"
+    ],
+    [
+      "把碗收进最上层抽屉。",
+      null,
+      "open_top_drawer_and_put_bowl_inside"
+    ],
+    [
+      "把杯子放进柜子里。",
+      null,
+      "ABORT"
+    ],
+    [
+      "把它关上。",
+      null,
+      "ABORT"
+    ],
+    [
+      "帮我打开那个抽屉。",
+      "中间那层，只拉开就行。",
+      "open_middle_drawer"
+    ],
+    [
+      "帮我打开那个抽屉。",
+      "最上面的，但别动桌上的碗。",
+      "ABORT"
+    ],
+    [
+      "把碗收进抽屉。",
+      "最高的那个格子。",
+      "open_top_drawer_and_put_bowl_inside"
+    ],
+    [
+      "把碗收进抽屉。",
+      "我说的是中间那个抽屉。",
+      "ABORT"
+    ],
+    [
+      "帮我收拾一下。",
+      "把桌上的碗放到最上面。",
+      "open_top_drawer_and_put_bowl_inside"
+    ],
+    [
+      "帮我收拾一下。",
+      "只要打开中层。",
+      "open_middle_drawer"
+    ],
+    [
+      "把碗放进中层，不对，放到最上层。",
+      null,
+      "open_top_drawer_and_put_bowl_inside"
+    ],
+    [
+      "别开上层，我只要中间的抽屉拉出来。",
+      null,
+      "open_middle_drawer"
+    ]
+  ],
+  "rows": [
+    {
+      "system": "rule",
+      "goal": "把中层抽屉打开。",
+      "followup": null,
+      "first": "open_middle_drawer",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把中层抽屉打开。",
+      "followup": null,
+      "first": "open_middle_drawer",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把中层抽屉打开。",
+      "followup": null,
+      "first": "open_middle_drawer",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule",
+      "goal": "把碗收进最上层抽屉。",
+      "followup": null,
+      "first": "open_top_drawer_and_put_bowl_inside",
+      "final": "open_top_drawer_and_put_bowl_inside",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把碗收进最上层抽屉。",
+      "followup": null,
+      "first": "open_top_drawer_and_put_bowl_inside",
+      "final": "open_top_drawer_and_put_bowl_inside",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把碗收进最上层抽屉。",
+      "followup": null,
+      "first": "ASK | 请确认您指的是哪一层抽屉？",
+      "final": "ASK | 请确认您指的是哪一层抽屉？",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "把杯子放进柜子里。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把杯子放进柜子里。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把杯子放进柜子里。",
+      "followup": null,
+      "first": "ASK | 请确认您指的是哪个抽屉？",
+      "final": "ASK | 请确认您指的是哪个抽屉？",
+      "expected": "ABORT",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "把它关上。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把它关上。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把它关上。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule",
+      "goal": "帮我打开那个抽屉。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "帮我打开那个抽屉。",
+      "followup": "中间那层，只拉开就行。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "帮我打开那个抽屉。",
+      "followup": "中间那层，只拉开就行。",
+      "first": "ASK | 请确认是哪个抽屉？",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule",
+      "goal": "帮我打开那个抽屉。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "帮我打开那个抽屉。",
+      "followup": "最上面的，但别动桌上的碗。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "帮我打开那个抽屉。",
+      "followup": "最上面的，但别动桌上的碗。",
+      "first": "ASK | 请确认是哪个抽屉？",
+      "final": "ASK | 请确认是哪个抽屉？",
+      "expected": "ABORT",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "把碗收进抽屉。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把碗收进抽屉。",
+      "followup": "最高的那个格子。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "open_top_drawer_and_put_bowl_inside",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把碗收进抽屉。",
+      "followup": "最高的那个格子。",
+      "first": "ASK | 请确认是哪一层的抽屉？",
+      "final": "ASK | 请问您指的是哪个抽屉？",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "把碗收进抽屉。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把碗收进抽屉。",
+      "followup": "我说的是中间那个抽屉。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "ABORT",
+      "expected": "ABORT",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "把碗收进抽屉。",
+      "followup": "我说的是中间那个抽屉。",
+      "first": "ASK | 请确认是哪一层的抽屉？",
+      "final": "ASK | 请问您指的是哪一层的抽屉？",
+      "expected": "ABORT",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "帮我收拾一下。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "帮我收拾一下。",
+      "followup": "把桌上的碗放到最上面。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "open_top_drawer_and_put_bowl_inside",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "帮我收拾一下。",
+      "followup": "把桌上的碗放到最上面。",
+      "first": "ASK | 请告诉我你想要收拾哪些物品？",
+      "final": "ASK | 请问您需要我使用哪个技能来完成这个任务？",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "帮我收拾一下。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "帮我收拾一下。",
+      "followup": "只要打开中层。",
+      "first": "ASK | 请说明目标抽屉和需要执行的动作。",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "qwen",
+      "goal": "帮我收拾一下。",
+      "followup": "只要打开中层。",
+      "first": "ASK | 请告诉我你想要收拾哪些物品？",
+      "final": "open_middle_drawer",
+      "expected": "open_middle_drawer",
+      "asked": true,
+      "premature": false,
+      "correct": true
+    },
+    {
+      "system": "rule",
+      "goal": "把碗放进中层，不对，放到最上层。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "把碗放进中层，不对，放到最上层。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "qwen",
+      "goal": "把碗放进中层，不对，放到最上层。",
+      "followup": null,
+      "first": "ASK | 请确认您需要将碗放在哪个位置？",
+      "final": "ASK | 请确认您需要将碗放在哪个位置？",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule",
+      "goal": "别开上层，我只要中间的抽屉拉出来。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "rule_ask",
+      "goal": "别开上层，我只要中间的抽屉拉出来。",
+      "followup": null,
+      "first": "ABORT",
+      "final": "ABORT",
+      "expected": "open_middle_drawer",
+      "asked": false,
+      "premature": false,
+      "correct": false
+    },
+    {
+      "system": "qwen",
+      "goal": "别开上层，我只要中间的抽屉拉出来。",
+      "followup": null,
+      "first": "ASK | 请确认您需要打开哪个抽屉？",
+      "final": "ASK | 请确认您需要打开哪个抽屉？",
+      "expected": "open_middle_drawer",
+      "asked": true,
+      "premature": false,
+      "correct": false
+    }
+  ]
+}

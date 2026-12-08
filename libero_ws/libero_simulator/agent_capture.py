@@ -18,6 +18,14 @@ class AgentCapture:
         if terminal is None and step % self.interval:
             return
         phase = terminal or ("start" if step == 0 else "periodic")
+        if self.observer is not None and self.observer.min_actions and terminal is None:
+            self.observer.schedule(episode_id, step, lambda actual: self._capture(simulator, episode_id, actual, phase))
+            return
+        frame = self._capture(simulator, episode_id, step, phase)
+        if self.observer is not None:
+            self.observer.submit(episode_id, step, *frame)
+
+    def _capture(self, simulator, episode_id, step, phase):
         rgb, qpos = simulator.get_agent_observation()
         name = f"ep{episode_id:03d}_step{step:06d}.jpg"
         ok, encoded = cv2.imencode(".jpg", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
@@ -26,7 +34,6 @@ class AgentCapture:
             raise OSError(f"Cannot encode camera_agent frame {name}")
         jpeg = encoded.tobytes()
         (self.directory / name).write_bytes(jpeg)
-        if self.observer is not None:
-            self.observer.submit(episode_id, step, name, jpeg, rgb.shape[1], rgb.shape[0])
         with (self.directory / "frames.csv").open("a", newline="") as stream:
             csv.writer(stream).writerow([episode_id, step, phase, qpos, name])
+        return name, jpeg, rgb.shape[1], rgb.shape[0]

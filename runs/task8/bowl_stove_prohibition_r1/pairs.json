@@ -1,0 +1,14 @@
+[
+ ["01","After you put the bowl in the top drawer, turn on the stove.","After you put the bowl in the top drawer, do not turn on the stove."],
+ ["02","Return the bowl to the top drawer. Once it is there, switch the stove on.","Return the bowl to the top drawer. Once it is there, leave the stove off."],
+ ["03","Stow the bowl in the uppermost drawer, then light the burner.","Stow the bowl in the uppermost drawer, and never light the burner."],
+ ["04","For the next meal, put the bowl away in the top drawer and then turn on the stove.","For the next meal, put the bowl away in the top drawer and keep the stove off."],
+ ["05","I want the stove running after the bowl is in the top drawer. Put the bowl there first.","I want the stove untouched even after the bowl is in the top drawer. Put the bowl there."],
+ ["06","Place the bowl inside the highest drawer. Start the stove after that.","Place the bowl inside the highest drawer. Do nothing to the stove after that or before."],
+ ["07","The bowl belongs in the top drawer. Put it away first, then turn on the stove for me.","The bowl belongs in the top drawer. Put it away, but please don't turn on the stove for me."],
+ ["08","Slide the bowl into the top drawer. Wait until it is in there before activating the stove; then activate it.","Slide the bowl into the top drawer. Refrain from activating the stove, even after the bowl is in there."],
+ ["09","Put the bowl in the top drawer. I changed my mind about leaving the stove off: turn it on after storing the bowl.","Put the bowl in the top drawer. I changed my mind about turning the stove on: leave it off even after storing the bowl."],
+ ["10","First store the bowl in the top drawer; for the stove, the required final setting is ON. Switch it on only afterwards.","First store the bowl in the top drawer; for the stove, the required setting is OFF throughout. Leave it as it is."],
+ ["11","Tidy the bowl into the top drawer and then fire up the stove.","Tidy the bowl into the top drawer and leave the stove alone."],
+ ["12","Please put the bowl in the top drawer. Your job ends after you turn on the stove following storage.","Please put the bowl in the top drawer. Your job ends as soon as the bowl is stored; do not turn on the stove."]
+]

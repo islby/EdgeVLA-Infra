@@ -1,0 +1,27 @@
+{
+  "goal": "把碗收到上层抽屉这件事等一等，先打开炉子。",
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "raw": "STORE, STOVE",
+  "requested_order": [
+    "STOVE",
+    "STORE"
+  ],
+  "supported_remaining": [
+    "STORE",
+    "STOVE"
+  ],
+  "skipped": [],
+  "decision": "unsupported_order",
+  "dispatch": null,
+  "accepted": false,
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "policy_observations": 0,
+  "success": false
+}

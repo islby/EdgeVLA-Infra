@@ -5,6 +5,8 @@ import cv2
 import os
 import argparse
 import csv
+import json
+from libero_simulator.completion_guard import review
 from pathlib import Path
 from tempfile import mkdtemp
 from edgevla_runtime import load_runtime_config
@@ -95,6 +97,8 @@ def main():
 
     agent = None
     skill_id = None
+    ordered = settings.get("ordered_drawer_trial", False)
+    completed_skill = ""
     goal = settings.get("agent_goal")
     if goal or settings.get("rule_agent", False):
         spark = cfg.data["transport"]["spark"]
@@ -130,7 +134,8 @@ def main():
             if settings.get("qwen_observer", False):
                 spark = cfg.data["transport"]["spark"]
                 endpoint = f"tcp://{spark['host']}:{spark['ready_port']}"
-                observer = DrawerObserver(context, endpoint, capture.directory, settings.get("agent_timeout_s", 5.0))
+                observer = DrawerObserver(context, endpoint, capture.directory, settings.get("agent_timeout_s", 5.0),
+                                          min_actions=settings.get("qwen_min_actions", 0))
                 capture.observer = observer
             print(f"camera_agent capture: {capture.directory}", flush=True)
             if not goal:
@@ -195,24 +200,29 @@ def main():
                         observation = RobotObservation.FromString(encode_observation())
                         if goal:
                             observation.task_instruction = goal
-                        agent.request_start(episode_count + 1, observation, cfg.action_step_ns)
+                        agent.request_start(episode_count + 1, observation, cfg.action_step_ns, completed_skill=completed_skill)
                         print(f"[Agent] waiting for START request={agent.request_id}", flush=True)
                     try:
                         skill_id = agent.poll_start()
                     except AgentAborted as exc:
                         record_decision("ABORT", "", str(exc))
                         print(f"[Agent] ABORT goal={goal!r} reason={exc}", flush=True)
-                        csv_writer.writerow([episode_count + 1, 0, 0, 0.0, round(time.time() - episode_start_time, 2)])
+                        csv_writer.writerow([episode_count + 1, step_count, 0, 0.0, round(time.time() - episode_start_time, 2)])
                         if metrics is not None:
-                            metrics.save(csv_filename.parent, 0, "agent_aborted", current_time)
+                            metrics.save(csv_filename.parent, step_count, "agent_aborted", current_time)
                         break
                     if skill_id is None:
                         continue
+                    if ordered:
+                        expected = "open_top_drawer_and_put_bowl_inside" if completed_skill else "open_middle_drawer"
+                        if skill_id != expected:
+                            raise ValueError(f"Unexpected START {skill_id}, expected {expected}")
                     record_decision("START", skill_id, agent.reason)
                     if goal:
                         simulator.observed_drawer = DRAWERS[skill_id]
                         observer.start_skill(skill_id, capture_every)
-                        capture.record(simulator, episode_count + 1, 0)
+                        if step_count == 0:
+                            capture.record(simulator, episode_count + 1, 0)
                         print(f"[Agent] goal={goal!r} reason={agent.reason!r} instruction={SKILLS[skill_id]!r}", flush=True)
                     print(f"[Agent] START request={agent.request_id} skill={skill_id}", flush=True)
 
@@ -230,6 +240,8 @@ def main():
                         obs_pub.send(pending_payload)
                         retry_at = current_time + 1.0
 
+                if observer is not None:
+                    observer.dispatch(step_count, len(executor.actions), executor.pending_id is not None)
                 action = executor.get_next_action()
                 if action is None:
                     metrics.record_empty_tick(current_time)
@@ -256,13 +268,29 @@ def main():
                 # ========================================================
                 is_timeout = (step_count >= settings['max_steps'])
                 
+                if settings.get("guard_bowl_and_middle"):
+                    predicates = dict(middle_drawer_open=bool(simulator.env.env._eval_predicate(
+                        ["open", "wooden_cabinet_1_middle_region"])), bowl_inside_top_drawer=bool(simulator.env.check_success()))
+                    done = all(predicates.values())
+                    reward = float(done)
+                    if done or is_timeout:
+                        result = review(context, cfg.data["transport"]["spark"], settings.get("agent_timeout_s", 5),
+                                        episode_count + 1, step_count, settings["max_steps"], predicates)
+                        done = True
+                        reward = float(result["decision"] == "FINISH")
+                        with (csv_filename.parent / "completion_guard.jsonl").open("a") as stream:
+                            stream.write(json.dumps(result) + "\n")
+                        print(f"[Agent] proposal={result['proposal']} decision={result['decision']} "
+                              f"missing={result['missing']}", flush=True)
                 if capture is not None:
                     terminal = None
                     if done or is_timeout:
                         terminal = "success" if reward >= 1.0 else ("terminated" if done else "timeout")
                     capture.record(simulator, episode_count + 1, step_count, terminal)
                 if done or is_timeout:
-                    success = 1 if reward >= 1.0 else 0
+                    if observer is not None:
+                        observer.discard_deferred("episode_ended")
+                    success = int(reward >= 1.0 and (not ordered or bool(completed_skill)))
                     wall_time = time.time() - episode_start_time
                     
                     print(f"\n🏁 Episode {episode_count+1} 结束 | 步数: {step_count} | 超时: {is_timeout} | 成功: {bool(success)} | 耗时: {wall_time:.1f}s")
@@ -281,6 +309,7 @@ def main():
                         break 
                         
                     skill_id = None
+                    completed_skill = ""
                     obs_dict = simulator.reset(**reset_kwargs)
                     if placement is not None:
                         placement.record(simulator.env, episode_count + 1, 0)
@@ -304,6 +333,14 @@ def main():
                 # 步骤 4：如果没结束，正常获取新图并发送
                 # ----------------------------------------------------
                 obs_dict = simulator.get_observation()
+                if (ordered and skill_id == "open_middle_drawer" and
+                        simulator.env.env._eval_predicate(["open", "wooden_cabinet_1_middle_region"])):
+                    record_decision("SUCCESS", skill_id, f"LIBERO open predicate at step {step_count}")
+                    print(f"[Agent] SUCCESS step={step_count} skill={skill_id}", flush=True)
+                    completed_skill, skill_id = skill_id, None
+                    executor.clear()
+                    pending_payload = None
+                    continue
                 
                 if settings["show_gui"] and obs_dict and "image_main" in obs_dict:
                     img_bgr = cv2.cvtColor(obs_dict["image_main"], cv2.COLOR_RGB2BGR)

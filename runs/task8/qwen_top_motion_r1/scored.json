@@ -1,0 +1,177 @@
+[
+  {
+    "trajectory": "top",
+    "step": 40,
+    "extension_change_mm": 16.98,
+    "expected": "MOVED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 60,
+    "extension_change_mm": 160.854,
+    "expected": "MOVED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 80,
+    "extension_change_mm": 142.649,
+    "expected": "MOVED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 100,
+    "extension_change_mm": -1.225,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 120,
+    "extension_change_mm": -0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 140,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 160,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "top",
+    "step": 180,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 170,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 190,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 210,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 230,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 250,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 270,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 290,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 310,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 330,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 350,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 370,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 390,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 410,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 430,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 450,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 470,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  },
+  {
+    "trajectory": "handoff",
+    "step": 490,
+    "extension_change_mm": 0.0,
+    "expected": "UNCHANGED",
+    "answer": "UNCHANGED"
+  }
+]

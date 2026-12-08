@@ -1,0 +1,4 @@
+episode,request_id,goal,command,skill_id,reason,instruction
+1,1,先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。,START,open_middle_drawer,"Qwen plan: A, B",open the middle drawer of the cabinet
+1,1,先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。,SUCCESS,open_middle_drawer,LIBERO open predicate at step 120,open the middle drawer of the cabinet
+1,2,先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。,START,open_top_drawer_and_put_bowl_inside,Middle drawer open confirmed by LIBERO; dispatch second planned skill,open the top drawer and put the bowl inside

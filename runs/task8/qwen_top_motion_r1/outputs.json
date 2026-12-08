@@ -1,0 +1,137 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "rows": [
+    {
+      "id": 1,
+      "raw": "UNCHANGED",
+      "seconds": 1.6552989692427218
+    },
+    {
+      "id": 2,
+      "raw": "UNCHANGED",
+      "seconds": 1.0243333829566836
+    },
+    {
+      "id": 3,
+      "raw": "UNCHANGED",
+      "seconds": 1.1945226802490652
+    },
+    {
+      "id": 4,
+      "raw": "UNCHANGED",
+      "seconds": 1.0269320886582136
+    },
+    {
+      "id": 5,
+      "raw": "UNCHANGED",
+      "seconds": 1.022432943340391
+    },
+    {
+      "id": 6,
+      "raw": "UNCHANGED",
+      "seconds": 1.1722707808949053
+    },
+    {
+      "id": 7,
+      "raw": "UNCHANGED",
+      "seconds": 1.039195004850626
+    },
+    {
+      "id": 8,
+      "raw": "UNCHANGED",
+      "seconds": 1.035839396994561
+    },
+    {
+      "id": 14,
+      "raw": "UNCHANGED",
+      "seconds": 1.021496043074876
+    },
+    {
+      "id": 15,
+      "raw": "UNCHANGED",
+      "seconds": 1.0359146920964122
+    },
+    {
+      "id": 16,
+      "raw": "UNCHANGED",
+      "seconds": 1.1252337479963899
+    },
+    {
+      "id": 17,
+      "raw": "UNCHANGED",
+      "seconds": 1.028744294308126
+    },
+    {
+      "id": 18,
+      "raw": "UNCHANGED",
+      "seconds": 1.0172786889597774
+    },
+    {
+      "id": 19,
+      "raw": "UNCHANGED",
+      "seconds": 1.0096536660566926
+    },
+    {
+      "id": 20,
+      "raw": "UNCHANGED",
+      "seconds": 1.012243686709553
+    },
+    {
+      "id": 21,
+      "raw": "UNCHANGED",
+      "seconds": 1.0162002528086305
+    },
+    {
+      "id": 22,
+      "raw": "UNCHANGED",
+      "seconds": 1.024722714908421
+    },
+    {
+      "id": 23,
+      "raw": "UNCHANGED",
+      "seconds": 1.1843761838972569
+    },
+    {
+      "id": 24,
+      "raw": "UNCHANGED",
+      "seconds": 1.0113831530325115
+    },
+    {
+      "id": 25,
+      "raw": "UNCHANGED",
+      "seconds": 1.003274162299931
+    },
+    {
+      "id": 26,
+      "raw": "UNCHANGED",
+      "seconds": 1.0041954112239182
+    },
+    {
+      "id": 27,
+      "raw": "UNCHANGED",
+      "seconds": 1.0263782339170575
+    },
+    {
+      "id": 28,
+      "raw": "UNCHANGED",
+      "seconds": 1.184657844249159
+    },
+    {
+      "id": 29,
+      "raw": "UNCHANGED",
+      "seconds": 1.009363402146846
+    },
+    {
+      "id": 30,
+      "raw": "UNCHANGED",
+      "seconds": 1.025951414834708
+    }
+  ]
+}

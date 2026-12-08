@@ -1,0 +1,20 @@
+{
+  "top": {
+    "raw_stalled_steps": [],
+    "invalid_steps": [],
+    "windows": 8,
+    "first_alarm_step": null
+  },
+  "middle": {
+    "raw_stalled_steps": [],
+    "invalid_steps": [],
+    "windows": 5,
+    "first_alarm_step": null
+  },
+  "handoff": {
+    "raw_stalled_steps": [],
+    "invalid_steps": [],
+    "windows": 17,
+    "first_alarm_step": null
+  }
+}

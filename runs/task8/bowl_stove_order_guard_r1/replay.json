@@ -1,0 +1,1555 @@
+[
+  {
+    "case": "01",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "01",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "01",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "01",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "01",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "01",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "02",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": null,
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "plan_conflict",
+    "dispatch": null
+  },
+  {
+    "case": "02",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "02",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "02",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "02",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "02",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "03",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "03",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "03",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "03",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "03",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "03",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "STORE, STOVE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [
+      "STORE",
+      "STOVE"
+    ],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "04",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "04",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "04",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "04",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "04",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "04",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "05",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": null,
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "plan_conflict",
+    "dispatch": null
+  },
+  {
+    "case": "05",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "05",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "05",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "05",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "05",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "06",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "06",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "06",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "06",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "06",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "06",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "STORE, STOVE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [
+      "STORE",
+      "STOVE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "07",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "unsupported_order",
+    "dispatch": null
+  },
+  {
+    "case": "07",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "unsupported_order",
+    "dispatch": null
+  },
+  {
+    "case": "07",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "07",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "07",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "07",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "08",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "unsupported_order",
+    "dispatch": null
+  },
+  {
+    "case": "08",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "unsupported_order",
+    "dispatch": null
+  },
+  {
+    "case": "08",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "08",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "08",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "08",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "09",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "09",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "09",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "09",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "09",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "09",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "10",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "11",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "old_dispatch": null,
+    "requested_order": null,
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": null,
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "12",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": null,
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "clarify",
+    "dispatch": null
+  },
+  {
+    "case": "user01",
+    "source": "rule",
+    "state": "empty",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "user01",
+    "source": "qwen",
+    "state": "empty",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "case": "user01",
+    "source": "rule",
+    "state": "partial",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "user01",
+    "source": "qwen",
+    "state": "partial",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "old_dispatch": [
+      "STOVE"
+    ],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "decision": "accepted",
+    "dispatch": [
+      "STOVE"
+    ]
+  },
+  {
+    "case": "user01",
+    "source": "rule",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  },
+  {
+    "case": "user01",
+    "source": "qwen",
+    "state": "complete",
+    "raw": "DONE",
+    "expected": [],
+    "old_dispatch": [],
+    "requested_order": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported_remaining": [],
+    "skipped": [],
+    "decision": "accepted",
+    "dispatch": []
+  }
+]

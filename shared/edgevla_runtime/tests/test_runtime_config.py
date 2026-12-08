@@ -32,6 +32,15 @@ class RuntimeConfigTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.load()
 
+    def test_observer_action_threshold(self):
+        self.data = yaml.safe_load((ROOT / 'config/closed_loop_qwen_agent.yaml').read_text())
+        self.data['libero']['qwen_min_actions'] = 8
+        self.assertEqual(self.load().data['libero']['qwen_min_actions'], 8)
+        for invalid in (11, -1, True):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.data['libero']['qwen_min_actions'] = invalid
+                self.load()
+
     def test_derived_period_and_endpoints(self):
         self.data['timing']['action_hz'] = 20.0
         self.data['transport']['spark']['port'] = 6000

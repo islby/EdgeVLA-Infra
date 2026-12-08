@@ -1,0 +1,65 @@
+{
+  "immediate": {
+    "n": 45,
+    "rtt_ms": [
+      113.756,
+      359.21719999999993,
+      492.0348400000005
+    ],
+    "lag_p95": 4.099999999999998,
+    "status": {
+      "ok": 19
+    },
+    "wait": [
+      {
+        "episode": "1",
+        "total_steps": "180",
+        "status": "finished",
+        "startup_wait_ms": "768.383",
+        "underflow_count": "0",
+        "underflow_wait_ms": "0.0"
+      }
+    ],
+    "episode": [
+      {
+        "episode": "1",
+        "total_steps": "180",
+        "success": "1",
+        "final_reward": "1.0",
+        "wall_time": "20.0"
+      }
+    ]
+  },
+  "buffer": {
+    "n": 45,
+    "rtt_ms": [
+      118.878,
+      287.6848,
+      302.76412000000005
+    ],
+    "lag_p95": 7.0,
+    "status": {
+      "ok": 18,
+      "episode_ended": 1
+    },
+    "wait": [
+      {
+        "episode": "1",
+        "total_steps": "180",
+        "status": "finished",
+        "startup_wait_ms": "370.105",
+        "underflow_count": "0",
+        "underflow_wait_ms": "0.0"
+      }
+    ],
+    "episode": [
+      {
+        "episode": "1",
+        "total_steps": "180",
+        "success": "1",
+        "final_reward": "1.0",
+        "wall_time": "19.6"
+      }
+    ]
+  }
+}

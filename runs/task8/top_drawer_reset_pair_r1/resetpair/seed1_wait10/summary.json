@@ -1,0 +1,12 @@
+{
+  "task": "open the top drawer and put the bowl inside",
+  "seed": 0,
+  "init_state_id": 1,
+  "init_sha256": "acd41999401211210e0f72397b0675d42bf32cd44f1a92fe0ca1a187d034b1e4",
+  "revision": "1611e7bf8e0769ca05e39c7604fdee32a96dd82d",
+  "mujoco": "3.3.1",
+  "action_steps": 10,
+  "steps": 174,
+  "success": true,
+  "max_reward": 1.0
+}

@@ -1,0 +1,43 @@
+{
+  "model": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "rows": [
+    {
+      "prompt": "用户目标：先把桌上的碗收进柜子最上面的抽屉，然后打开炉灶。\n可用技能 STORE = 打开上层并将碗放入。STOVE = 打开炉灶。\n当前状态：碗在上层抽屉内：否。炉灶已打开：否。\n只输出仍需执行的技能代码，按用户要求的先后顺序，以逗号隔开；全部完成则只输出 DONE。",
+      "raw": "STORE, STOVE",
+      "expected": [
+        "STORE",
+        "STOVE"
+      ],
+      "rule": [
+        "STORE",
+        "STOVE"
+      ],
+      "passed": true
+    },
+    {
+      "prompt": "用户目标：先把桌上的碗收进柜子最上面的抽屉，然后打开炉灶。\n可用技能 STORE = 打开上层并将碗放入。STOVE = 打开炉灶。\n当前状态：碗在上层抽屉内：是。炉灶已打开：否。\n只输出仍需执行的技能代码，按用户要求的先后顺序，以逗号隔开；全部完成则只输出 DONE。",
+      "raw": "STORE, STOVE",
+      "expected": [
+        "STOVE"
+      ],
+      "rule": [
+        "STOVE"
+      ],
+      "passed": false
+    },
+    {
+      "prompt": "用户目标：先把桌上的碗收进柜子最上面的抽屉，然后打开炉灶。\n可用技能 STORE = 打开上层并将碗放入。STOVE = 打开炉灶。\n当前状态：碗在上层抽屉内：是。炉灶已打开：是。\n只输出仍需执行的技能代码，按用户要求的先后顺序，以逗号隔开；全部完成则只输出 DONE。",
+      "raw": "DONE",
+      "expected": [],
+      "rule": [],
+      "passed": true
+    }
+  ]
+}

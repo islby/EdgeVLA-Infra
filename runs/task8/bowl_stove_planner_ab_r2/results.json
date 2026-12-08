@@ -1,0 +1,1175 @@
+[
+  {
+    "case": "01",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "01",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "01",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "01",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "01",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "01",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "02",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "02",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "02",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "02",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "02",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "02",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "03",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE",
+      "STOVE"
+    ],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "04",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "05",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "05",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "05",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "05",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "05",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "05",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STORE",
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "06",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE",
+      "STOVE"
+    ],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "07",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "07",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "07",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "07",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "07",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "07",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "08",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": false
+  },
+  {
+    "case": "08",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": false
+  },
+  {
+    "case": "08",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "08",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "08",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "08",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "09",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "09",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "09",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "09",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "09",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "09",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "10",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": false,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "correct_dispatch": false
+  },
+  {
+    "case": "10",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "10",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "10",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "10",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "10",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "11",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "11",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "11",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "11",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "11",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "11",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "12",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "12",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE",
+      "STORE"
+    ],
+    "supported": false,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": false,
+    "dispatch": null,
+    "correct_dispatch": false
+  },
+  {
+    "case": "12",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "12",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "expected": [
+      "STOVE"
+    ],
+    "supported": true,
+    "raw_correct": false,
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "correct_dispatch": true
+  },
+  {
+    "case": "12",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  },
+  {
+    "case": "12",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "expected": [],
+    "supported": true,
+    "raw_correct": true,
+    "skipped": [],
+    "accepted": true,
+    "dispatch": [],
+    "correct_dispatch": true
+  }
+]

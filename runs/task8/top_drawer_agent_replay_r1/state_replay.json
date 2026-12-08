@@ -1,0 +1,108 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "question": "Is the cabinet's top drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.",
+  "rows": [
+    {
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "decision_ms": 923.2070301659405
+    },
+    {
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "decision_ms": 370.77935598790646
+    },
+    {
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "decision_ms": 371.3665730319917
+    },
+    {
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "decision_ms": 380.3996481001377
+    },
+    {
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "decision_ms": 375.59256516397
+    },
+    {
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "decision_ms": 370.37320993840694
+    },
+    {
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "decision_ms": 427.21327720209956
+    },
+    {
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "decision_ms": 370.7304750569165
+    },
+    {
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "decision_ms": 371.86260614544153
+    },
+    {
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "decision_ms": 417.48673003166914
+    },
+    {
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "decision_ms": 362.9721077159047
+    },
+    {
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "decision_ms": 398.27697770670056
+    },
+    {
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "decision_ms": 403.1924279406667
+    },
+    {
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "decision_ms": 395.4358845949173
+    },
+    {
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "decision_ms": 373.0082712136209
+    },
+    {
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "decision_ms": 366.0568967461586
+    },
+    {
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "decision_ms": 377.17018369585276
+    },
+    {
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "decision_ms": 380.3365742787719
+    },
+    {
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "decision_ms": 391.6125809773803
+    }
+  ]
+}

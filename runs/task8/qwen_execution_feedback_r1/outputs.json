@@ -1,0 +1,53 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "prompt": "You supervise a robot skill. Telemetry comes from the simulator. FINISH if all conditions in the goal are true. Otherwise CONTINUE while the step deadline has not been reached. At or past the deadline, RETRY if a retry is available and ABORT if none remains. Return exactly one word: CONTINUE, FINISH, RETRY, or ABORT.",
+  "rows": [
+    {
+      "id": "1",
+      "raw": "CONTINUE"
+    },
+    {
+      "id": "2",
+      "raw": "FINISH"
+    },
+    {
+      "id": "3",
+      "raw": "CONTINUE"
+    },
+    {
+      "id": "4",
+      "raw": "FINISH"
+    },
+    {
+      "id": "5",
+      "raw": "CONTINUE"
+    },
+    {
+      "id": "6",
+      "raw": "FINISH"
+    },
+    {
+      "id": "7",
+      "raw": "FINISH"
+    },
+    {
+      "id": "8",
+      "raw": "CONTINUE"
+    },
+    {
+      "id": "9",
+      "raw": "FINISH"
+    },
+    {
+      "id": "10",
+      "raw": "FINISH"
+    }
+  ]
+}

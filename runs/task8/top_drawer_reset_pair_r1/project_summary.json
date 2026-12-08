@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "current",
+    "steps": 500,
+    "success": false,
+    "wall_s": 50.56,
+    "first_contact": null,
+    "first_open": null,
+    "max_opening_m": -0.0
+  },
+  {
+    "mode": "current_settled",
+    "steps": 500,
+    "success": false,
+    "wall_s": 51.84,
+    "first_contact": 477,
+    "first_open": null,
+    "max_opening_m": 0.12605755872739763
+  },
+  {
+    "mode": "official",
+    "steps": 500,
+    "success": false,
+    "wall_s": 50.55,
+    "first_contact": null,
+    "first_open": null,
+    "max_opening_m": -0.0
+  },
+  {
+    "mode": "settled",
+    "steps": 180,
+    "success": true,
+    "wall_s": 18.37,
+    "first_contact": 30,
+    "first_open": 57,
+    "max_opening_m": 0.16086969304631105
+  },
+  {
+    "mode": "settled_sync",
+    "steps": 170,
+    "success": true,
+    "wall_s": 20.59,
+    "first_contact": 30,
+    "first_open": 54,
+    "max_opening_m": 0.1609053641048427
+  },
+  {
+    "mode": "sync",
+    "steps": 204,
+    "success": true,
+    "wall_s": 24.82,
+    "first_contact": 64,
+    "first_open": 84,
+    "max_opening_m": 0.16073608656213045
+  }
+]

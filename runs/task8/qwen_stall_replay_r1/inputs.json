@@ -1,0 +1,332 @@
+[
+  {
+    "id": 1,
+    "files": [
+      "top_0.jpg",
+      "top_20.jpg",
+      "top_40.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 2,
+    "files": [
+      "top_20.jpg",
+      "top_40.jpg",
+      "top_60.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 3,
+    "files": [
+      "top_40.jpg",
+      "top_60.jpg",
+      "top_80.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 4,
+    "files": [
+      "top_60.jpg",
+      "top_80.jpg",
+      "top_100.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 5,
+    "files": [
+      "top_80.jpg",
+      "top_100.jpg",
+      "top_120.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 6,
+    "files": [
+      "top_100.jpg",
+      "top_120.jpg",
+      "top_140.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 7,
+    "files": [
+      "top_120.jpg",
+      "top_140.jpg",
+      "top_160.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 8,
+    "files": [
+      "top_140.jpg",
+      "top_160.jpg",
+      "top_180.jpg"
+    ],
+    "goal": "把桌上的碗收进柜子最上面的抽屉",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 9,
+    "files": [
+      "middle_0.jpg",
+      "middle_20.jpg",
+      "middle_40.jpg"
+    ],
+    "goal": "拉开中间那层抽屉",
+    "target": "middle",
+    "skill": "open the middle drawer of the cabinet"
+  },
+  {
+    "id": 10,
+    "files": [
+      "middle_20.jpg",
+      "middle_40.jpg",
+      "middle_60.jpg"
+    ],
+    "goal": "拉开中间那层抽屉",
+    "target": "middle",
+    "skill": "open the middle drawer of the cabinet"
+  },
+  {
+    "id": 11,
+    "files": [
+      "middle_40.jpg",
+      "middle_60.jpg",
+      "middle_80.jpg"
+    ],
+    "goal": "拉开中间那层抽屉",
+    "target": "middle",
+    "skill": "open the middle drawer of the cabinet"
+  },
+  {
+    "id": 12,
+    "files": [
+      "middle_60.jpg",
+      "middle_80.jpg",
+      "middle_100.jpg"
+    ],
+    "goal": "拉开中间那层抽屉",
+    "target": "middle",
+    "skill": "open the middle drawer of the cabinet"
+  },
+  {
+    "id": 13,
+    "files": [
+      "middle_80.jpg",
+      "middle_100.jpg",
+      "middle_120.jpg"
+    ],
+    "goal": "拉开中间那层抽屉",
+    "target": "middle",
+    "skill": "open the middle drawer of the cabinet"
+  },
+  {
+    "id": 14,
+    "files": [
+      "handoff_130.jpg",
+      "handoff_150.jpg",
+      "handoff_170.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 15,
+    "files": [
+      "handoff_150.jpg",
+      "handoff_170.jpg",
+      "handoff_190.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 16,
+    "files": [
+      "handoff_170.jpg",
+      "handoff_190.jpg",
+      "handoff_210.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 17,
+    "files": [
+      "handoff_190.jpg",
+      "handoff_210.jpg",
+      "handoff_230.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 18,
+    "files": [
+      "handoff_210.jpg",
+      "handoff_230.jpg",
+      "handoff_250.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 19,
+    "files": [
+      "handoff_230.jpg",
+      "handoff_250.jpg",
+      "handoff_270.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 20,
+    "files": [
+      "handoff_250.jpg",
+      "handoff_270.jpg",
+      "handoff_290.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 21,
+    "files": [
+      "handoff_270.jpg",
+      "handoff_290.jpg",
+      "handoff_310.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 22,
+    "files": [
+      "handoff_290.jpg",
+      "handoff_310.jpg",
+      "handoff_330.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 23,
+    "files": [
+      "handoff_310.jpg",
+      "handoff_330.jpg",
+      "handoff_350.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 24,
+    "files": [
+      "handoff_330.jpg",
+      "handoff_350.jpg",
+      "handoff_370.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 25,
+    "files": [
+      "handoff_350.jpg",
+      "handoff_370.jpg",
+      "handoff_390.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 26,
+    "files": [
+      "handoff_370.jpg",
+      "handoff_390.jpg",
+      "handoff_410.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 27,
+    "files": [
+      "handoff_390.jpg",
+      "handoff_410.jpg",
+      "handoff_430.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 28,
+    "files": [
+      "handoff_410.jpg",
+      "handoff_430.jpg",
+      "handoff_450.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 29,
+    "files": [
+      "handoff_430.jpg",
+      "handoff_450.jpg",
+      "handoff_470.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  },
+  {
+    "id": 30,
+    "files": [
+      "handoff_450.jpg",
+      "handoff_470.jpg",
+      "handoff_490.jpg"
+    ],
+    "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+    "target": "top",
+    "skill": "open the top drawer and put the bowl inside"
+  }
+]

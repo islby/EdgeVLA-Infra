@@ -1,0 +1,778 @@
+[
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "direct",
+    "goal": "先把碗放进上层抽屉，然后打开炉灶。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "UNKNOWN",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "UNKNOWN",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "UNKNOWN",
+    "gold": [],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "correction",
+    "goal": "先开炉子再收碗。改一下：先把碗放入上层，最后开炉。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "constraint",
+    "goal": "在碗被放进上层抽屉以前，不允许打开炉灶。两件事都要完成。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "mention_order",
+    "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STORE",
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "indirect",
+    "goal": "把桌上的餐具收到柜子最高的格子里，随后点火。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "STORE, STOVE",
+    "gold": [],
+    "skipped": [
+      "STORE",
+      "STOVE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": true,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": true,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse",
+    "goal": "先打开炉灶，再把碗收进最上层抽屉。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STORE,STOVE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ],
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": true,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "STOVE, STORE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [
+      "STORE"
+    ],
+    "accepted": true,
+    "raw_correct": false,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_constraint",
+    "goal": "碗等炉灶打开之后再收进上层抽屉。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "empty",
+    "source": "rule",
+    "raw": "STOVE,STORE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": true,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "empty",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [
+      "STOVE",
+      "STORE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "partial",
+    "source": "rule",
+    "raw": "STOVE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [
+      "STOVE"
+    ],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "partial",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [
+      "STOVE"
+    ],
+    "skipped": [],
+    "accepted": false,
+    "raw_correct": false,
+    "dispatch": null,
+    "matches_remaining_request": false
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "complete",
+    "source": "rule",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  },
+  {
+    "case": "reverse_correction",
+    "goal": "先收碗再开炉灶，不对，先开火，再把碗放进上层。",
+    "state": "complete",
+    "source": "qwen",
+    "raw": "DONE",
+    "gold": [],
+    "skipped": [],
+    "accepted": true,
+    "raw_correct": true,
+    "dispatch": [],
+    "matches_remaining_request": true
+  }
+]

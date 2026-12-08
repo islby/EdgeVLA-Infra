@@ -1,0 +1,409 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "warmup": 5,
+  "rows": [
+    {
+      "rep": 0,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 397.4510966800153,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 429.8778781667352,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 384.26437275484204,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 380.625378806144,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 383.91720363870263,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 387.11458165198565,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 386.25242095440626,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 382.3518748395145,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 379.53761871904135,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 383.06016428396106,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 383.83617997169495,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 382.5798910111189,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 373.90563217923045,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 391.06242172420025,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 359.70817087218165,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 385.16971562057734,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 384.84477205201983,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 377.3142248392105,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 396.44207200035453,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 386.133108753711,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 390.0210619904101,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 374.71267208456993,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 373.1481428258121,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 383.3135077729821,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 390.9943741746247,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 394.737655762583,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 359.9324100650847,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 374.2237277328968,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 395.6606308929622,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 384.8902601748705,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 383.13459511846304,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 384.91491600871086,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 394.2275270819664,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 373.33327904343605,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 393.9992869272828,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 366.41530925408006,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 373.47515067085624,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 399.3277521803975,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 386.5255890414119,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 376.9749919883907,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 382.25707365199924,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 393.09659879654646,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 383.38549016043544,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 379.9421302974224,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 386.35973213240504,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 378.21817584335804,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 389.48786118999124,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 373.48196702077985,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 385.8205797150731,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 386.71117229387164,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 373.7155990675092,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 379.6530249528587,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 382.56789091974497,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 387.6168839633465,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 383.881954010576,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 442.87284230813384,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 373.3718697912991,
+      "matches_transformers": true
+    }
+  ],
+  "p50": 383.881954010576,
+  "p95": 397.82642778009176,
+  "agreement": 57,
+  "timing": "loopback HTTP request through complete response; request JSON prebuilt"
+}

@@ -1,0 +1,108 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "question": "Goal: Open the top drawer and put the bowl inside.\nLook at the top drawer and the bowl in the current image. Select the next skill. If the top drawer still needs opening, answer open_top_drawer. If it is open enough and the bowl still needs placing inside, answer place_bowl_in_top_drawer. If the bowl is already inside the top drawer, answer done. If you cannot tell from this view, answer uncertain. Return only the chosen label.",
+  "rows": [
+    {
+      "image": "ep001_step000090.jpg",
+      "raw": "open_top_drawer",
+      "ms": 997.4777507595718
+    },
+    {
+      "image": "ep001_step000110.jpg",
+      "raw": "open_top_drawer",
+      "ms": 455.10351471602917
+    },
+    {
+      "image": "ep001_step000140.jpg",
+      "raw": "open_top_drawer",
+      "ms": 460.73091868311167
+    },
+    {
+      "image": "ep001_step000180.jpg",
+      "raw": "open_top_drawer",
+      "ms": 453.03999120369554
+    },
+    {
+      "image": "ep001_step000000.jpg",
+      "raw": "open_top_drawer",
+      "ms": 453.8597851060331
+    },
+    {
+      "image": "ep001_step000160.jpg",
+      "raw": "open_top_drawer",
+      "ms": 450.7908960804343
+    },
+    {
+      "image": "ep001_step000100.jpg",
+      "raw": "open_top_drawer",
+      "ms": 445.7299578934908
+    },
+    {
+      "image": "ep001_step000020.jpg",
+      "raw": "open_top_drawer",
+      "ms": 453.76776717603207
+    },
+    {
+      "image": "ep001_step000030.jpg",
+      "raw": "open_top_drawer",
+      "ms": 461.1976547166705
+    },
+    {
+      "image": "ep001_step000050.jpg",
+      "raw": "open_top_drawer",
+      "ms": 449.1378213278949
+    },
+    {
+      "image": "ep001_step000170.jpg",
+      "raw": "open_top_drawer",
+      "ms": 457.164125982672
+    },
+    {
+      "image": "ep001_step000040.jpg",
+      "raw": "open_top_drawer",
+      "ms": 458.94137816503644
+    },
+    {
+      "image": "ep001_step000060.jpg",
+      "raw": "open_top_drawer",
+      "ms": 455.5032108910382
+    },
+    {
+      "image": "ep001_step000070.jpg",
+      "raw": "open_top_drawer",
+      "ms": 448.086922056973
+    },
+    {
+      "image": "ep001_step000150.jpg",
+      "raw": "open_top_drawer",
+      "ms": 455.02240862697363
+    },
+    {
+      "image": "ep001_step000080.jpg",
+      "raw": "open_top_drawer",
+      "ms": 448.54535395279527
+    },
+    {
+      "image": "ep001_step000010.jpg",
+      "raw": "open_top_drawer",
+      "ms": 448.92687583342195
+    },
+    {
+      "image": "ep001_step000130.jpg",
+      "raw": "open_top_drawer",
+      "ms": 453.56208458542824
+    },
+    {
+      "image": "ep001_step000120.jpg",
+      "raw": "open_top_drawer",
+      "ms": 454.0868541225791
+    }
+  ]
+}

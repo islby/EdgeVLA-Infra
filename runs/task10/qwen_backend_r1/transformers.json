@@ -1,0 +1,379 @@
+{
+  "model": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\ncamera_agent<|vision_start|><|image_pad|><|vision_end|>Is the cabinet's top drawer currently open or closed? Answer exactly one word: open, closed, or uncertain.<|im_end|>\n<|im_start|>assistant\n",
+  "hashes": {
+    "ep001_step000000.jpg": "4a6d53d77819809a3627fffa37826af65cd74628d1b77eb13d488a4326cb4ef5",
+    "ep001_step000010.jpg": "0f00df74a3abc16f5f658c725a29e836b642a348f1fd01048b4fe6e2d2af9e02",
+    "ep001_step000020.jpg": "4836837d3449e5645c977f160593730c40d09488293da605ba07e3b55d1550b9",
+    "ep001_step000030.jpg": "8195ef4fe332b920c7b36cbd1a3ee567de4d67c138f13939a1f764b9c43dbb80",
+    "ep001_step000040.jpg": "b235d3fe701b05ef17b4d14a0830606aa2ebeb7e1b4f50a5b24cea6688d4155e",
+    "ep001_step000050.jpg": "fbd2bf974a0fa93780bd42d9878c1c72dc742ce2b22a1e8ab0aae11a8277bc90",
+    "ep001_step000060.jpg": "1cb120912be8be9a23693f2c21705b2a30ec088b36db762c9a5a408789ba252d",
+    "ep001_step000070.jpg": "1b5f3f0a14d1207b429f288e4a86528f1c081ee1b11b23fec563d8f66c19e425",
+    "ep001_step000080.jpg": "2b023d2795c97c169655ddf52e07107b7535ae6684e7ec90c2cb695120ee918e",
+    "ep001_step000090.jpg": "7bdb4efdcb2af495a7001ee8d28d418c20f604856fbd60b66fa6f1ee5c13c38a",
+    "ep001_step000100.jpg": "386cdce97e929a4484b899a9500f7d06ae555edbde267eb9f957dc0cf7c5409c",
+    "ep001_step000110.jpg": "c9a1a32b02dd3509eaa432b6cb3b06bf6df5cee3a161472a18beabc0a32305f0",
+    "ep001_step000120.jpg": "84f09efa3c105ce98c033eb3fa11ae389de80dcf7d5898880a5f758e6ad07471",
+    "ep001_step000130.jpg": "20fa2bb050ac7dbb5c84e57c17d8a774d6c9b11cf633a11e9f25fc1db757eee1",
+    "ep001_step000140.jpg": "6a90e33179f35631b20ade281ba7b9eecf0b2a5af0528df6489d9fceb81a4882",
+    "ep001_step000150.jpg": "6e42c2bc0b3484a2fc47fa38b40ea4d71cd7046dc9c9383b0511782acda0f763",
+    "ep001_step000160.jpg": "7ea633db2656f99c825c522e4abcb73e8d6955bbf1627d9b4395142c2d914bd4",
+    "ep001_step000170.jpg": "5b1111046754d55c9f7d213f4e5497ea1dc72f48374a90b333e85e7669582e4b",
+    "ep001_step000180.jpg": "2492eae8458918844a97e734f44a3276d56e190e16f269b36a781065b9dc17eb"
+  },
+  "warmup": 5,
+  "rows": [
+    {
+      "rep": 0,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 374.91284729912877
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 377.26631527766585
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 376.163468696177
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 381.26867497339845
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 388.8202579692006
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 364.74274611100554
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 391.2049578502774
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 380.35039231181145
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 370.52409537136555
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 378.44766210764647
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 420.1143146492541
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 375.35192677751184
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 378.9974069222808
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 369.95416367426515
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 378.52957006543875
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 378.05261090397835
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 371.3987711817026
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 359.2070732265711
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 366.1823212169111
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 381.04212703183293
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 375.4620607942343
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 366.96086497977376
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 363.5270190425217
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 434.8074747249484
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 388.20555387064815
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 377.74530705064535
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 370.69401098415256
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 370.04990316927433
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 373.4613829292357
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 424.95047906413674
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 379.5133549720049
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 390.4672171920538
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 395.8726148121059
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 400.0809728167951
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 400.4479479044676
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 373.4666360542178
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 379.840558860451
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 383.78749415278435
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 385.7369292527437
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 393.8138079829514
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 387.858095113188
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 386.311954818666
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 385.35277312621474
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 372.09979724138975
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 367.5846238620579
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 390.1253566145897
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 387.7732823602855
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 390.2336941100657
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 382.35366623848677
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 390.91914938762784
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 362.69164783880115
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 381.30538212135434
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 376.3093617744744
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 373.9583599381149
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 382.8734429553151
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 382.3008220642805
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 378.1786412000656
+    }
+  ],
+  "p50": 379.5133549720049,
+  "p95": 404.3812212534248
+}

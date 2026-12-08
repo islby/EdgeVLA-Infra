@@ -1,0 +1,57 @@
+{
+  "mode": "immediate",
+  "steps": 20,
+  "startup_ms": 704.267802182585,
+  "underflow_ms": 0.0,
+  "empty_periods": 0,
+  "policy": [
+    {
+      "index": 1,
+      "rtt_ms": 617.9153053089976,
+      "pipeline_ms": 613.513397,
+      "elapsed_steps": 0
+    },
+    {
+      "index": 2,
+      "rtt_ms": 114.98028179630637,
+      "pipeline_ms": 112.311408,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 3,
+      "rtt_ms": 110.82435585558414,
+      "pipeline_ms": 107.365046,
+      "elapsed_steps": 1
+    },
+    {
+      "index": 4,
+      "rtt_ms": 268.87578377500176,
+      "pipeline_ms": 266.011734,
+      "elapsed_steps": 2
+    },
+    {
+      "index": 5,
+      "rtt_ms": 112.45651822537184,
+      "pipeline_ms": 109.133493,
+      "elapsed_steps": 1
+    }
+  ],
+  "vision": [
+    {
+      "capture": 0,
+      "dispatch": 0,
+      "remaining": 0,
+      "reply": 0,
+      "decision_ms": 570.6729949451983,
+      "answer": "closed"
+    },
+    {
+      "capture": 10,
+      "dispatch": 10,
+      "remaining": 8,
+      "reply": 14,
+      "decision_ms": 403.1427390873432,
+      "answer": "closed"
+    }
+  ]
+}

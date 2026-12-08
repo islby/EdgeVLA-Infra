@@ -1,0 +1,70 @@
+{
+  "score": {
+    "rule": {
+      "pairs_correct": [
+        "04"
+      ],
+      "correct": {
+        "off": 1,
+        "on": 4
+      },
+      "off_violations": [
+        "07",
+        "01",
+        "12"
+      ],
+      "abstentions": 16,
+      "controls": {
+        "on": [
+          "STORE",
+          "STOVE"
+        ],
+        "off": [
+          "STORE"
+        ]
+      }
+    },
+    "qwen": {
+      "pairs_correct": [],
+      "correct": {
+        "off": 0,
+        "on": 12
+      },
+      "off_violations": [
+        "07",
+        "06",
+        "01",
+        "10",
+        "08",
+        "02",
+        "11",
+        "09",
+        "05",
+        "03",
+        "04"
+      ],
+      "abstentions": 1,
+      "controls": {
+        "on": [
+          "STORE",
+          "STOVE"
+        ],
+        "off": [
+          "STORE",
+          "STOVE"
+        ]
+      }
+    }
+  },
+  "extra_pairs": [],
+  "gates": {
+    "no_off_violation": false,
+    "both_controls": false,
+    "ten_complete_pairs": false,
+    "two_extra_pairs": false
+  },
+  "proceed": false,
+  "rejected_off_answers_mentioning_stove": [
+    "12"
+  ]
+}

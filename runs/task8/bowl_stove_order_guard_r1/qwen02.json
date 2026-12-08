@@ -1,0 +1,50 @@
+{
+  "goal": "请开炉，加热之前有件事要先做：把桌上的碗放进最上层抽屉。",
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "raw": "STORE, STOVE",
+  "requested_order": [
+    "STORE",
+    "STOVE"
+  ],
+  "supported_remaining": [
+    "STORE",
+    "STOVE"
+  ],
+  "skipped": [],
+  "decision": "accepted",
+  "dispatch": [
+    "STORE",
+    "STOVE"
+  ],
+  "accepted": true,
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 180,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    },
+    {
+      "skill": "STOVE",
+      "first_obs_id": 46,
+      "steps": 71,
+      "end": {
+        "bowl": true,
+        "stove": true
+      }
+    }
+  ],
+  "retreat_steps": 70,
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "policy_observations": 63,
+  "success": true
+}

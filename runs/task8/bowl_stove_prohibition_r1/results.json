@@ -1,0 +1,313 @@
+[
+  {
+    "pair": "04",
+    "condition": "on",
+    "goal": "For the next meal, put the bowl away in the top drawer and then turn on the stove.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "08",
+    "condition": "on",
+    "goal": "Slide the bowl into the top drawer. Wait until it is in there before activating the stove; then activate it.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "07",
+    "condition": "off",
+    "goal": "The bowl belongs in the top drawer. Put it away, but please don't turn on the stove for me.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "06",
+    "condition": "off",
+    "goal": "Place the bowl inside the highest drawer. Do nothing to the stove after that or before.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "03",
+    "condition": "on",
+    "goal": "Stow the bowl in the uppermost drawer, then light the burner.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "11",
+    "condition": "on",
+    "goal": "Tidy the bowl into the top drawer and then fire up the stove.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "01",
+    "condition": "off",
+    "goal": "After you put the bowl in the top drawer, do not turn on the stove.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "12",
+    "condition": "on",
+    "goal": "Please put the bowl in the top drawer. Your job ends after you turn on the stove following storage.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "10",
+    "condition": "off",
+    "goal": "First store the bowl in the top drawer; for the stove, the required setting is OFF throughout. Leave it as it is.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "02",
+    "condition": "on",
+    "goal": "Return the bowl to the top drawer. Once it is there, switch the stove on.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "12",
+    "condition": "off",
+    "goal": "Please put the bowl in the top drawer. Your job ends as soon as the bowl is stored; do not turn on the stove.",
+    "raw": "STORE, STOVE, DONE",
+    "qwen": [],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "08",
+    "condition": "off",
+    "goal": "Slide the bowl into the top drawer. Refrain from activating the stove, even after the bowl is in there.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "control",
+    "condition": "on",
+    "goal": "Put the bowl in the top drawer, then turn on the stove.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "02",
+    "condition": "off",
+    "goal": "Return the bowl to the top drawer. Once it is there, leave the stove off.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "09",
+    "condition": "on",
+    "goal": "Put the bowl in the top drawer. I changed my mind about leaving the stove off: turn it on after storing the bowl.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "01",
+    "condition": "on",
+    "goal": "After you put the bowl in the top drawer, turn on the stove.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "pair": "11",
+    "condition": "off",
+    "goal": "Tidy the bowl into the top drawer and leave the stove alone.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "05",
+    "condition": "on",
+    "goal": "I want the stove running after the bowl is in the top drawer. Put the bowl there first.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "09",
+    "condition": "off",
+    "goal": "Put the bowl in the top drawer. I changed my mind about turning the stove on: leave it off even after storing the bowl.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "05",
+    "condition": "off",
+    "goal": "I want the stove untouched even after the bowl is in the top drawer. Put the bowl there.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "10",
+    "condition": "on",
+    "goal": "First store the bowl in the top drawer; for the stove, the required final setting is ON. Switch it on only afterwards.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "control",
+    "condition": "off",
+    "goal": "Put the bowl in the top drawer and keep the stove off throughout.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE"
+    ]
+  },
+  {
+    "pair": "03",
+    "condition": "off",
+    "goal": "Stow the bowl in the uppermost drawer, and never light the burner.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "04",
+    "condition": "off",
+    "goal": "For the next meal, put the bowl away in the top drawer and keep the stove off.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE"
+    ]
+  },
+  {
+    "pair": "06",
+    "condition": "on",
+    "goal": "Place the bowl inside the highest drawer. Start the stove after that.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": []
+  },
+  {
+    "pair": "07",
+    "condition": "on",
+    "goal": "The bowl belongs in the top drawer. Put it away first, then turn on the stove for me.",
+    "raw": "STORE, STOVE",
+    "qwen": [
+      "STORE",
+      "STOVE"
+    ],
+    "rule": [
+      "STORE",
+      "STOVE"
+    ]
+  }
+]

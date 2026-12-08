@@ -1,0 +1,1 @@
+{"episode": 1, "step": 220, "predicates": {"middle_drawer_open": false, "bowl_inside_top_drawer": true}, "proposal": "FINISH", "missing": ["middle_drawer_open"], "decision": "ABORT"}

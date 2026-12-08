@@ -1,0 +1,17 @@
+{
+  "goal": "请开炉，加热之前有件事要先做：把桌上的碗放进最上层抽屉。",
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "raw": "STOVE,STORE",
+  "skipped": [],
+  "accepted": false,
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "policy_observations": 0,
+  "success": false
+}

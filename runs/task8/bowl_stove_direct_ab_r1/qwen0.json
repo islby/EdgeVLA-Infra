@@ -1,0 +1,48 @@
+{
+  "goal": "Put the bowl in the top drawer, then turn on the stove.",
+  "arm": "qwen",
+  "init_state_id": 0,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [
+    "STORE",
+    "STOVE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 181,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    },
+    {
+      "skill": "STOVE",
+      "first_obs_id": 47,
+      "steps": 68,
+      "end": {
+        "bowl": true,
+        "stove": true
+      }
+    }
+  ],
+  "retreat_steps": 70,
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "first": {
+    "bowl": 181,
+    "stove": 319
+  },
+  "total_steps": 319,
+  "policy_observations": 63,
+  "success": true
+}

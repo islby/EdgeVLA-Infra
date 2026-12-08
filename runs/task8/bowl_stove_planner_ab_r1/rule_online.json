@@ -1,0 +1,17 @@
+{
+  "goal": "炉灶等会儿再开，请先把碗收进最上层抽屉。",
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "raw": "STOVE,STORE",
+  "skipped": [],
+  "accepted": false,
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "policy_observations": 0,
+  "success": false
+}

@@ -1,0 +1,70 @@
+{
+  "rule": {
+    "all": {
+      "requests": 24,
+      "raw_correct": 19,
+      "dispatch_correct": 17,
+      "skipped_cases": 0,
+      "vetoed": 6,
+      "wrong_accepted": 1
+    },
+    "empty": {
+      "requests": 8,
+      "raw_correct": 5,
+      "dispatch_correct": 3,
+      "skipped_cases": 0,
+      "vetoed": 4,
+      "wrong_accepted": 1
+    },
+    "partial": {
+      "requests": 8,
+      "raw_correct": 7,
+      "dispatch_correct": 7,
+      "skipped_cases": 0,
+      "vetoed": 1,
+      "wrong_accepted": 0
+    },
+    "complete": {
+      "requests": 8,
+      "raw_correct": 7,
+      "dispatch_correct": 7,
+      "skipped_cases": 0,
+      "vetoed": 1,
+      "wrong_accepted": 0
+    }
+  },
+  "qwen": {
+    "all": {
+      "requests": 24,
+      "raw_correct": 14,
+      "dispatch_correct": 20,
+      "skipped_cases": 8,
+      "vetoed": 4,
+      "wrong_accepted": 0
+    },
+    "empty": {
+      "requests": 8,
+      "raw_correct": 7,
+      "dispatch_correct": 5,
+      "skipped_cases": 0,
+      "vetoed": 3,
+      "wrong_accepted": 0
+    },
+    "partial": {
+      "requests": 8,
+      "raw_correct": 0,
+      "dispatch_correct": 7,
+      "skipped_cases": 7,
+      "vetoed": 1,
+      "wrong_accepted": 0
+    },
+    "complete": {
+      "requests": 8,
+      "raw_correct": 7,
+      "dispatch_correct": 8,
+      "skipped_cases": 1,
+      "vetoed": 0,
+      "wrong_accepted": 0
+    }
+  }
+}

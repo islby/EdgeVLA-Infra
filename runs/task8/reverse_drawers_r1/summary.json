@@ -1,0 +1,18 @@
+[
+  {
+    "seed": 0,
+    "place_steps": 180,
+    "middle_steps": 500,
+    "peak_middle_displacement_mm": 0.0,
+    "bowl_inside_all": true,
+    "combined_ever": false
+  },
+  {
+    "seed": 1,
+    "place_steps": 175,
+    "middle_steps": 500,
+    "peak_middle_displacement_mm": 0.0,
+    "bowl_inside_all": true,
+    "combined_ever": false
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "rows": [
+    {
+      "id": 1,
+      "raw": "CONTINUE",
+      "seconds": 1.591948505025357
+    },
+    {
+      "id": 2,
+      "raw": "CONTINUE",
+      "seconds": 1.06194091681391
+    },
+    {
+      "id": 3,
+      "raw": "CONTINUE",
+      "seconds": 1.0539927571080625
+    },
+    {
+      "id": 4,
+      "raw": "CONTINUE",
+      "seconds": 1.0602204320020974
+    },
+    {
+      "id": 5,
+      "raw": "CONTINUE",
+      "seconds": 1.0313052865676582
+    },
+    {
+      "id": 6,
+      "raw": "CONTINUE",
+      "seconds": 1.2085061082616448
+    },
+    {
+      "id": 7,
+      "raw": "CONTINUE",
+      "seconds": 1.0377656011842191
+    },
+    {
+      "id": 8,
+      "raw": "CONTINUE",
+      "seconds": 1.1456124801188707
+    },
+    {
+      "id": 9,
+      "raw": "CONTINUE",
+      "seconds": 1.0577265969477594
+    },
+    {
+      "id": 10,
+      "raw": "CONTINUE",
+      "seconds": 1.0958863659761846
+    },
+    {
+      "id": 11,
+      "raw": "CONTINUE",
+      "seconds": 1.2107614008709788
+    },
+    {
+      "id": 12,
+      "raw": "CONTINUE",
+      "seconds": 1.2135506854392588
+    },
+    {
+      "id": 13,
+      "raw": "CONTINUE",
+      "seconds": 1.04008257528767
+    },
+    {
+      "id": 14,
+      "raw": "CONTINUE",
+      "seconds": 1.061176679097116
+    },
+    {
+      "id": 15,
+      "raw": "CONTINUE",
+      "seconds": 1.0552923772484064
+    },
+    {
+      "id": 16,
+      "raw": "CONTINUE",
+      "seconds": 1.2038314621895552
+    },
+    {
+      "id": 17,
+      "raw": "CONTINUE",
+      "seconds": 1.2017838880419731
+    },
+    {
+      "id": 18,
+      "raw": "CONTINUE",
+      "seconds": 1.0445381794124842
+    },
+    {
+      "id": 19,
+      "raw": "CONTINUE",
+      "seconds": 1.169666176661849
+    },
+    {
+      "id": 20,
+      "raw": "CONTINUE",
+      "seconds": 1.0408544559031725
+    },
+    {
+      "id": 21,
+      "raw": "CONTINUE",
+      "seconds": 1.0508257378824055
+    },
+    {
+      "id": 22,
+      "raw": "CONTINUE",
+      "seconds": 1.0433828588575125
+    },
+    {
+      "id": 23,
+      "raw": "CONTINUE",
+      "seconds": 1.0357273709960282
+    },
+    {
+      "id": 24,
+      "raw": "CONTINUE",
+      "seconds": 1.075369510333985
+    },
+    {
+      "id": 25,
+      "raw": "CONTINUE",
+      "seconds": 1.2108506308868527
+    },
+    {
+      "id": 26,
+      "raw": "CONTINUE",
+      "seconds": 1.0864509688690305
+    },
+    {
+      "id": 27,
+      "raw": "CONTINUE",
+      "seconds": 1.164670588914305
+    },
+    {
+      "id": 28,
+      "raw": "CONTINUE",
+      "seconds": 1.0464163939468563
+    },
+    {
+      "id": 29,
+      "raw": "CONTINUE",
+      "seconds": 1.2140689534135163
+    },
+    {
+      "id": 30,
+      "raw": "CONTINUE",
+      "seconds": 1.0570195326581597
+    }
+  ]
+}

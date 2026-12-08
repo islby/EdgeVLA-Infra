@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 0,
+    "mode": "direct",
+    "steps": 500,
+    "success": 0,
+    "top_travel_mm": 8.092485015431805e-13,
+    "closest_to_handoff_handle_cm": 13.121442678332349,
+    "closest_step": 166
+  },
+  {
+    "seed": 0,
+    "mode": "retreat",
+    "steps": 500,
+    "success": 0,
+    "top_travel_mm": 0.0,
+    "closest_to_handoff_handle_cm": 11.254211645395477,
+    "closest_step": 58
+  },
+  {
+    "seed": 1,
+    "mode": "direct",
+    "steps": 500,
+    "success": 0,
+    "top_travel_mm": 8.092485015431805e-13,
+    "closest_to_handoff_handle_cm": 15.148554406037814,
+    "closest_step": 0
+  },
+  {
+    "seed": 1,
+    "mode": "retreat",
+    "steps": 500,
+    "success": 0,
+    "top_travel_mm": 0.0,
+    "closest_to_handoff_handle_cm": 10.571277020735057,
+    "closest_step": 54
+  }
+]

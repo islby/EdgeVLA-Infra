@@ -1,0 +1,42 @@
+{
+  "1": {
+    "source": "middle_handoff_pair_r1/capture",
+    "expected": "CONTINUE"
+  },
+  "2": {
+    "source": "middle_handoff_pair_r1/capture",
+    "expected": "FINISH"
+  },
+  "3": {
+    "source": "reverse_drawers_r1/place0",
+    "expected": "CONTINUE"
+  },
+  "4": {
+    "source": "reverse_drawers_r1/place0",
+    "expected": "FINISH"
+  },
+  "5": {
+    "source": "middle_open_control_r1/open0",
+    "expected": "CONTINUE"
+  },
+  "6": {
+    "source": "middle_open_control_r1/open0",
+    "expected": "RETRY"
+  },
+  "7": {
+    "source": "middle_open_control_r1/open0",
+    "expected": "ABORT"
+  },
+  "8": {
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "CONTINUE"
+  },
+  "9": {
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "RETRY"
+  },
+  "10": {
+    "source": "reverse_drawers_r1/middle1",
+    "expected": "ABORT"
+  }
+}

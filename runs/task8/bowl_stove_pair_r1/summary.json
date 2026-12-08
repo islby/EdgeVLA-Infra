@@ -1,0 +1,51 @@
+[
+  {
+    "mode": "control0",
+    "steps": "73",
+    "final_bowl": "0",
+    "final_stove": "1",
+    "both_ever": false
+  },
+  {
+    "mode": "handoff0",
+    "steps": "500",
+    "final_bowl": "1",
+    "final_stove": "0",
+    "both_ever": false
+  },
+  {
+    "mode": "handoff1",
+    "steps": "500",
+    "final_bowl": "1",
+    "final_stove": "0",
+    "both_ever": false
+  },
+  {
+    "mode": "retreat0",
+    "steps": "70",
+    "final_bowl": "1",
+    "final_stove": "1",
+    "both_ever": true
+  },
+  {
+    "mode": "retreat1",
+    "steps": "69",
+    "final_bowl": "1",
+    "final_stove": "1",
+    "both_ever": true
+  },
+  {
+    "mode": "reverse0",
+    "steps": "500",
+    "final_bowl": "0",
+    "final_stove": "1",
+    "both_ever": false
+  },
+  {
+    "mode": "reverse1",
+    "steps": "500",
+    "final_bowl": "0",
+    "final_stove": "1",
+    "both_ever": false
+  }
+]

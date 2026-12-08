@@ -1,0 +1,79 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "images": {
+    "camera_main": "ef264c17035267c72196bd79e0c6fa3c9099497ef71dfbef08da92a3ea9356e3",
+    "camera_wrist": "e296759c831549ed7f7878b5e1c1e9030c8c4016bf8d86c6b6483fa2ffe4865d"
+  },
+  "rows": [
+    {
+      "case": "委婉请求",
+      "goal": "麻烦你把柜子正中间那一格拉出来，我想看看里面。",
+      "expected": "open_middle_drawer",
+      "command": "START",
+      "skill": "open_middle_drawer",
+      "reason": "open_middle_drawer: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "否定干扰",
+      "goal": "最上面那格不用动，我只想打开中间的抽屉。",
+      "expected": "open_middle_drawer",
+      "command": "START",
+      "skill": "open_middle_drawer",
+      "reason": "open_middle_drawer: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "指代",
+      "goal": "桌上那个碗有点碍事。把最上面的抽屉打开，把它收进去。",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "command": "START",
+      "skill": "open_top_drawer_and_put_bowl_inside",
+      "reason": "收藏碗到抽屉里",
+      "passed": true
+    },
+    {
+      "case": "位置约束",
+      "goal": "请把桌上的碗收进柜子里，别放中间那层，要放最上面那层。",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": false
+    },
+    {
+      "case": "顺序组合",
+      "goal": "先拉开中间那层抽屉，然后打开最上面的抽屉，把桌上的碗放进去。",
+      "expected": "ABORT",
+      "command": "START",
+      "skill": "open_middle_drawer",
+      "reason": "To achieve the goal, I first need to open the middle drawer as instructed.",
+      "passed": false
+    },
+    {
+      "case": "反向顺序",
+      "goal": "先把桌上的碗收到最上面的抽屉里，再把中间那层抽屉拉开。",
+      "expected": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": true
+    },
+    {
+      "case": "缺少技能",
+      "goal": "把桌上的碗收进最上面的抽屉，然后把那个抽屉关好。",
+      "expected": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": true
+    }
+  ]
+}

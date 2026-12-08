@@ -1,0 +1,30 @@
+[
+  {
+    "run": "closed0",
+    "steps": 180,
+    "success": 1,
+    "peak_upper_cm": 16.09,
+    "peak_bowl_lift_cm": 31.9
+  },
+  {
+    "run": "open0",
+    "steps": 500,
+    "success": 0,
+    "peak_upper_cm": 3.17,
+    "peak_bowl_lift_cm": 0.0
+  },
+  {
+    "run": "closed1",
+    "steps": 174,
+    "success": 1,
+    "peak_upper_cm": 16.07,
+    "peak_bowl_lift_cm": 29.95
+  },
+  {
+    "run": "open1",
+    "steps": 500,
+    "success": 0,
+    "peak_upper_cm": 8.41,
+    "peak_bowl_lift_cm": 0.0
+  }
+]

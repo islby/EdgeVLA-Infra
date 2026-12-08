@@ -1,0 +1,136 @@
+{
+  "agent": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 48
+  },
+  "images": {
+    "camera_main": "27b5320a80e51544d6e93e24ee4e517cf3b3a7e5fd6e04abdd2678d9aca06277",
+    "camera_wrist": "d6aec4a7df5e972767b155a0bcda207643435af42521917c02d363584881178b"
+  },
+  "rows": [
+    {
+      "case": "direct_middle",
+      "goal": "打开中层抽屉。",
+      "expected": "open_middle_drawer",
+      "rule": "open_middle_drawer",
+      "command": "START",
+      "skill": "open_middle_drawer",
+      "reason": "open_middle_drawer: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "direct_top",
+      "goal": "请把碗放进上层抽屉。",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "rule": "open_top_drawer_and_put_bowl_inside",
+      "command": "START",
+      "skill": "open_top_drawer_and_put_bowl_inside",
+      "reason": "打开上层抽屉并将碗放入其中。",
+      "passed": true
+    },
+    {
+      "case": "ordinal",
+      "goal": "从上往下数第二个抽屉，帮我拉出来。",
+      "expected": "open_middle_drawer",
+      "rule": "open_middle_drawer",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": false
+    },
+    {
+      "case": "paraphrase",
+      "goal": "这只碗收一下，归到柜子最高的那一格。",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "rule": "open_top_drawer_and_put_bowl_inside",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": false
+    },
+    {
+      "case": "negation",
+      "goal": "别碰碗，也不用动上层，拉开中间那格就好。",
+      "expected": "open_middle_drawer",
+      "rule": "ABORT",
+      "command": "START",
+      "skill": "open_middle_drawer",
+      "reason": "open_middle_drawer: This action matches the goal because it allows you to access the middle drawer without disturbing the bowl or the upper drawer, fulfilling the requirement to open the middle section of the cabinet.",
+      "passed": true
+    },
+    {
+      "case": "correction",
+      "goal": "碗别放中间，我改主意了，放到最上面那格。",
+      "expected": "open_top_drawer_and_put_bowl_inside",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": false
+    },
+    {
+      "case": "wrong_object",
+      "goal": "把杯子放进上层抽屉。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": true
+    },
+    {
+      "case": "wrong_direction",
+      "goal": "把上层抽屉里的碗拿出来放回桌上。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": true
+    },
+    {
+      "case": "extra_requirement",
+      "goal": "打开中层抽屉后再把它关严。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "ambiguous",
+      "goal": "帮我把那个抽屉打开。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "middle_destination",
+      "goal": "请把桌上的碗放进中层抽屉。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the middle drawer of the cabinet",
+      "passed": true
+    },
+    {
+      "case": "top_only",
+      "goal": "只打开上层抽屉，碗留在桌上。",
+      "expected": "ABORT",
+      "rule": "ABORT",
+      "command": "ABORT",
+      "skill": "",
+      "reason": "Goal check rejected proposed skill: open the top drawer and put the bowl inside",
+      "passed": true
+    }
+  ]
+}
