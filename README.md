@@ -43,9 +43,42 @@ ZeroMQ 传输 Protobuf 观测与动作块。桥接核对会话、观测 ID、动
 
 P50 加速 **6.45 倍**。原始 FP16 engine 在部分帧出现大幅偏差，增加交叉注意力的 `softmax_5` 输出后，14,000 个最终动作分量的平均绝对误差为 0.000298，最大为 0.008202。额外输出可能改变图优化，具体原因仍待验证。Task 2 的 7.985 ms 属于另一轮基线。这里的加速比仅适用于表中的离线配对。[构建、误差定位与结果](spark_inference/runs/task4/readme.md)
 
-### SmolVLA 与 Qwen 共享 GPU
+### SmolVLA 单步动作专家优化
 
-收碗任务固定初态 0–9，每种调度各跑 10 局。Ubuntu 最多保留一个在途和一个待发的视觉请求，更新的监控覆盖旧待发项，派发时采图。已运行的 Qwen 请求自然结束。终态元数据单独持久化，30 局均核对了 Spark 回执。
+在 Spark GB10 上，[分阶段测量](runs/task11/smol_profile_r1/README.md)显示十轮动作专家累计耗时 P50 为 78.88 ms，其中交叉注意力 K、V 投影各约 2 ms。我们分别测试了请求内复用投影和用 TensorRT 编译整个单步速度场计算。视觉语言前缀、十轮 Euler 更新和前后处理仍由 PyTorch 路径负责。
+
+固定同一条 LIBERO 轨迹的 40 帧双相机观测及每帧噪声，四组轮换执行四轮，每轮预热 10 次、测量 40 次。本地管线从已解码观测计到 CPU 上得到前 10 步动作，排除网络和噪声生成。
+
+| 单步专家 | 交叉注意力 K/V 投影 | 管线 P50 | 50 步动作最坏相对 L2 | 最终动作最大绝对差 | 通过帧数 |
+|---|---|---:|---:|---:|---:|
+| PyTorch | 每步计算 | 103.66 ms | 参考 | 参考 | — |
+| PyTorch | 请求内复用 | 100.31 ms | 0 | 0 | 40/40 |
+| TensorRT `plain` | 图内每步计算 | **48.83 ms** | 0.2493% | 0.003038 | 40/40 |
+| TensorRT `projected` | 图外预投影 | 46.86 ms | 1.1830% | 0.003854 | 39/40 |
+
+一次采样内固定前缀不变，8 个交叉注意力层的 K/V 投影可从 160 次计算降至 16 次。PyTorch 复用组管线 P50 降低约 3.2%。另一路 `plain` 相对原生 PyTorch 加速 **2.12 倍**。最快的 `projected` 在一帧上超过完整动作相对 L2 的 1% 门槛，因此双机实验选用 `plain`。[构建与复现](runs/task12/smol_ablation_r1/README.md) · [逐帧误差](runs/task12/smol_ablation_r1/gate.json)
+
+### SmolVLA 与 Qwen 共用 GPU 的 40 局双机对照
+
+固定 LIBERO goal 3 上层收碗任务，初态 0–9、seed 0、每局最多 500 步。每个初态轮换执行四种组合。Qwen 每 10 步计划观察一次，两种调度都不设最小动作余量，仅改变补块请求在途时是否推迟新监控。已运行的监控不被抢占。
+
+策略 RTT 从 Ubuntu [C++ 桥](robotlab_ws/src/panda_mock/src/ros2/traj_bridge.cpp#L134) 成功提交观测后计到解析并匹配动作回复。按组合并匹配回复计算分位数，长局权重较高。监控滞后另按计划观察到收到回答之间的控制步数统计。
+
+| 专家 / 监控 | 匹配回复 | 策略 RTT P95 / P99 | 监控滞后 P95 | 启动后耗尽总等待 | 任务成功 |
+|---|---:|---:|---:|---:|---:|
+| PyTorch / 立即 | 701 | 310.11 / 346.07 ms | 5 步 | 0 ms | 7/10 |
+| TensorRT / 立即 | 683 | 167.15 / 174.90 ms | 5 步 | 0 ms | 7/10 |
+| PyTorch / 等补块 | 765 | 250.50 / 272.53 ms | 7 步 | 100.639 ms | 6/10 |
+| TensorRT / 等补块 | 768 | 166.81 / 170.97 ms | 6 步 | 0 ms | 6/10 |
+
+- **固定调度换后端。** 立即派发时，策略 RTT P99 降低 **49.5%**。按初态与调度配对，两种后端有 13 对均成功、7 对均超时。这批闭环没有测试额外的 K/V 复用。
+- **固定后端换调度。** 等补块使 PyTorch 和 TensorRT 的策略 P99 分别下降约 21.2% 和 2.2%，监控滞后增加。两个后端都在初态 8 从成功变为超时。每个组合每初态仅一局，无法确定这次变化的原因。
+
+成功按 LIBERO 官方目标判定，要求黑碗进入上层抽屉区域。实验使用[独立服务入口](runs/task13/smol_online_r1/serve.py)切换专家，常规 SmolVLA 启动仍使用 PyTorch。[40 局复现与分析](runs/task13/smol_online_r1/README.md) · [逐局记录](runs/task13/smol_online_r1/records.json)
+
+### 早期 PyTorch 调度消融与 30 局在线验证
+
+这是独立批次，固定 PyTorch 比较三种调度。等补块相对立即派发的策略 RTT P99 降低 **28.5%**，与上表的后端对照使用不同基线。收碗任务固定初态 0–9，每种调度各跑 10 局。Ubuntu 最多保留一个在途和一个待发的视觉请求，更新的监控覆盖旧待发项，派发时采图。终态元数据单独持久化，30 局均核对了 Spark 回执。
 
 | 监控派发条件 | 策略回复数 | ROS 策略 RTT P95 / P99 | 原定观察至回复 P95 | 任务成功 |
 |---|---:|---:|---:|---:|
@@ -85,6 +118,8 @@ RTT 从桥接发出观测计到收到匹配动作，表中按组汇总所有回�
 python3 runs/task10/arbiter_sweep_r1/summarize.py
 python3 runs/task10/arbiter_online_sweep_r1/summarize.py
 python3 runs/task8/prohibition_guard_r2/score_direct.py
+python3 runs/task12/smol_ablation_r1/score.py
+python3 runs/task13/smol_online_r1/score.py
 ```
 
 仓库保留[固定观测](spark_inference/runs/task2/samples20_r1)、实验配置、逐次计时、评分输入和关键图片。模型权重、TensorRT engine、完整 profiler 导出和日常运行目录由本地生成。参见 [ACT 分阶段采集](spark_inference/runs/task3/readme.md) 与 [SmolVLA 初态基线](experiments/smolvla_baseline/README.md)。
