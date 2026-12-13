@@ -63,3 +63,8 @@ lerobot/
 /runs/task*/*
 /spark_inference/runs/*
 /experiments/**/runs/
+
+# Reproducible SmolVLA experiments, fixed inputs and compact reports
+!/runs/task11/smol_profile_r1/
+!/runs/task12/smol_ablation_r1/
+!/runs/task13/smol_online_r1/
