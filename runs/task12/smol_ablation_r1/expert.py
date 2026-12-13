@@ -23,6 +23,12 @@ class Variant(ExitStack):
         super().__enter__()
         if self.mode == 'base':
             return self
+        if self.mode in ('plain', 'projected'):
+            from runtime_step import Runner
+            runner = Runner(self.flow, self.mode)
+            self.enter_context(patch.object(self.flow, 'denoise_step', runner))
+            self.callback(runner.reset)
+            return self
         if self.mode != 'reuse':
             raise ValueError(self.mode)
         for index, proj in projections(self.flow).items():
