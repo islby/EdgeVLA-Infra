@@ -22,3 +22,7 @@ python runs/task11/smol_profile_r1/profile_smol.py
 | CPU 回传及等待 / 后处理 | 0.159 / 0.027 | 主机墙钟 |
 
 探针轮独立执行。CUDA event 测量同一流的时间跨度，包括可能的发射间隙，区间嵌套且分位数无法直接相加。首轮已证实重复 K/V 投影存在，主要时间集中于整个动作专家，因此 [Task 12](../../task12/smol_ablation_r1/README.md) 同时评估缓存与单步专家编译。
+
+## Euler 循环补测
+
+双机实验结束、释放服务后，在相同的 40 帧上独立运行 `python runs/task11/smol_profile_r1/integration.py`。仅在积分器和单步专家外记录 CUDA events。整体积分区间 P50 为 79.582 ms。逐帧先减去十个专家区间再求中位数，余量为 0.286 ms，包含时间步生成、Euler 更新、发射间隙和探针开销。优化重点仍是每次速度场计算。[每轮时间](integration.json)
