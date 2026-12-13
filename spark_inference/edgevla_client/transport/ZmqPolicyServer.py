@@ -26,10 +26,11 @@ def drawer_rule(request):
 class ZmqPolicyServer:
     """Serve READY and policy traffic on separate sockets so inference cannot delay readiness probes."""
 
-    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule, observer=None, supervise=None):
+    def __init__(self, *, bind_ip, port, ready_port, policy_name, backend_name, action_step_ns, agent_handler=drawer_rule, observer=None, supervise=None, terminal_directory=None):
         self.context = zmq.Context()
         self.socket = self.context.socket(zmq.ROUTER)
         self.control = self.context.socket(zmq.ROUTER)
+        self.terminal_directory = terminal_directory
         self.supervise = supervise
         self.observer = observer
         self.agent_handler = agent_handler
@@ -136,6 +137,19 @@ class ZmqPolicyServer:
                             continue
                         status = "disabled" if self.observer is None else "busy"
                         reply = json.dumps({"request_id": request_id, "status": status}).encode()
+                    elif len(body) == 2 and body[0] == b"terminal.v1":
+                        from edgevla_runtime.terminal_event import store_event
+
+                        try:
+                            event = json.loads(body[1])
+                            if self.terminal_directory is None:
+                                raise ValueError("terminal storage is disabled")
+                            store_event(self.terminal_directory, event, ".json")
+                            result = dict(status="stored", event_id=event["event_id"], episode_id=event["episode_id"])
+                        except (ValueError, TypeError, OSError):
+                            logging.exception("Terminal event storage failed")
+                            result = dict(status="error")
+                        reply = json.dumps(result).encode()
                     elif len(body) == 2 and body[0] == b"supervise.v1":
                         if self.supervise is not None and supervision is None:
                             supervision = worker.submit(self.supervise, json.loads(body[1])), envelope

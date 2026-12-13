@@ -1,0 +1,409 @@
+{
+  "model": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "warmup": 5,
+  "rows": [
+    {
+      "rep": 0,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 297.40227898582816,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 300.97049893811345,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 317.467731423676,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 306.92905373871326,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 287.2226727195084,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 330.32691897824407,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 341.2379161454737,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 352.3530410602689,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 353.2677758485079,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 342.7063310518861,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 334.48469126597047,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 333.38475599884987,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 340.0242538191378,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 334.41445184871554,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 339.76284600794315,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 349.75027712062,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 338.88272009789944,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 345.7370810210705,
+      "matches_transformers": true
+    },
+    {
+      "rep": 0,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 356.63198214024305,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 303.5283866338432,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 303.84761886671185,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 294.1609239205718,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 313.7702811509371,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 307.5125920586288,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 316.8945498764515,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 313.879338093102,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 296.520025935024,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 305.1363071426749,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 309.0490708127618,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 317.18861404806376,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 303.7686920724809,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 309.80135779827833,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 306.37349002063274,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 296.3518360629678,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 305.3659233264625,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 309.8012781701982,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 307.2868660092354,
+      "matches_transformers": true
+    },
+    {
+      "rep": 1,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 295.3266529366374,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000000.jpg",
+      "raw": "closed",
+      "ms": 306.45259423181415,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000010.jpg",
+      "raw": "closed",
+      "ms": 310.82738982513547,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000020.jpg",
+      "raw": "closed",
+      "ms": 313.82548389956355,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000030.jpg",
+      "raw": "closed",
+      "ms": 304.4521491974592,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000040.jpg",
+      "raw": "closed",
+      "ms": 306.1841460876167,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000050.jpg",
+      "raw": "closed",
+      "ms": 305.28846802189946,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000060.jpg",
+      "raw": "closed",
+      "ms": 293.0550570599735,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000070.jpg",
+      "raw": "open",
+      "ms": 295.87342124432325,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000080.jpg",
+      "raw": "open",
+      "ms": 308.871713001281,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000090.jpg",
+      "raw": "open",
+      "ms": 289.4888357259333,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000100.jpg",
+      "raw": "open",
+      "ms": 287.73690201342106,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000110.jpg",
+      "raw": "open",
+      "ms": 286.47440718486905,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000120.jpg",
+      "raw": "open",
+      "ms": 284.40031316131353,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000130.jpg",
+      "raw": "open",
+      "ms": 300.8955609984696,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000140.jpg",
+      "raw": "open",
+      "ms": 296.04398226365447,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000150.jpg",
+      "raw": "open",
+      "ms": 294.1477266140282,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000160.jpg",
+      "raw": "open",
+      "ms": 302.3715759627521,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000170.jpg",
+      "raw": "open",
+      "ms": 295.0370227918029,
+      "matches_transformers": true
+    },
+    {
+      "rep": 2,
+      "image": "ep001_step000180.jpg",
+      "raw": "open",
+      "ms": 301.5138660557568,
+      "matches_transformers": true
+    }
+  ],
+  "p50": 306.45259423181415,
+  "p95": 350.2708299085498,
+  "agreement": 57,
+  "timing": "loopback HTTP request through complete response; request JSON prebuilt"
+}

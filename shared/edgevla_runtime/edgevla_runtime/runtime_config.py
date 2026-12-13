@@ -139,7 +139,7 @@ def load_runtime_config(path, *, libero_overrides=None):
             if 'temporal_ensemble_k' in executor:  # Older SmolVLA YAML shared the ACT executor schema.
                 rules.update(SCHEMA['libero']['executor'])
             schema = {**schema, 'libero': {**schema['libero'], 'executor': rules}}
-        optional_rules = {'qwen_min_actions': (int, 0, None), 'guard_bowl_and_middle': bool, 'ordered_drawer_trial': bool, 'agent_goal': str, 'preopened_bowl_test': bool, 'qwen_observer': bool, 'rule_agent': bool, 'agent_timeout_s': (float, 0, None),
+        optional_rules = {'qwen_defer_during_refill': bool, 'qwen_min_actions': (int, 0, None), 'guard_bowl_and_middle': bool, 'ordered_drawer_trial': bool, 'agent_goal': str, 'preopened_bowl_test': bool, 'qwen_observer': bool, 'rule_agent': bool, 'agent_timeout_s': (float, 0, None),
                           'agent_capture_every': type(None) if libero.get('agent_capture_every') is None else (int, 1, None)}
         reset_rules = {key: rule for key, rule in optional_rules.items() if key in libero}
         for key, upper in (('init_state_id', None), ('seed', 2**32 - 1)):

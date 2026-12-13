@@ -1,0 +1,38 @@
+{
+  "condition": "off",
+  "goal": "Before lunch, tuck the bowl into the top drawer. Keep the stove off the entire time.",
+  "arm": "rule",
+  "init_state_id": 0,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": null,
+  "plan": [
+    "STORE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 181,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    }
+  ],
+  "final": {
+    "bowl": true,
+    "stove": false
+  },
+  "first": {
+    "bowl": 181,
+    "stove": null
+  },
+  "total_steps": 181,
+  "policy_observations": 46,
+  "success": true
+}

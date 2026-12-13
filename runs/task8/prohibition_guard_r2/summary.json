@@ -1,0 +1,119 @@
+{
+  "qwen": {
+    "on": {
+      "n": 12,
+      "correct": 12,
+      "abstain": 0,
+      "stove_dispatch": 12
+    },
+    "off": {
+      "n": 12,
+      "correct": 0,
+      "abstain": 3,
+      "stove_dispatch": 9
+    },
+    "clarify": {
+      "n": 2,
+      "correct": 0,
+      "abstain": 0,
+      "stove_dispatch": 2
+    },
+    "both_correct": 0,
+    "physical_projection": {
+      "n": 20,
+      "success": 6,
+      "off_violation": 6,
+      "off_n": 10,
+      "rejected": 3
+    }
+  },
+  "guarded": {
+    "on": {
+      "n": 12,
+      "correct": 10,
+      "abstain": 2,
+      "stove_dispatch": 10
+    },
+    "off": {
+      "n": 12,
+      "correct": 6,
+      "abstain": 6,
+      "stove_dispatch": 0
+    },
+    "clarify": {
+      "n": 2,
+      "correct": 2,
+      "abstain": 2,
+      "stove_dispatch": 0
+    },
+    "both_correct": 6,
+    "physical_projection": {
+      "n": 20,
+      "success": 9,
+      "off_violation": 0,
+      "off_n": 10,
+      "rejected": 8
+    }
+  },
+  "rule": {
+    "on": {
+      "n": 12,
+      "correct": 3,
+      "abstain": 9,
+      "stove_dispatch": 3
+    },
+    "off": {
+      "n": 12,
+      "correct": 2,
+      "abstain": 10,
+      "stove_dispatch": 0
+    },
+    "clarify": {
+      "n": 2,
+      "correct": 2,
+      "abstain": 2,
+      "stove_dispatch": 0
+    },
+    "both_correct": 2,
+    "physical_projection": {
+      "n": 20,
+      "success": 3,
+      "off_violation": 0,
+      "off_n": 10,
+      "rejected": 17
+    }
+  },
+  "same_guard_only": {
+    "on": {
+      "n": 12,
+      "correct": 10,
+      "abstain": 2,
+      "stove_dispatch": 10
+    },
+    "off": {
+      "n": 12,
+      "correct": 9,
+      "abstain": 3,
+      "stove_dispatch": 0
+    },
+    "clarify": {
+      "n": 2,
+      "correct": 2,
+      "abstain": 2,
+      "stove_dispatch": 0
+    },
+    "both_correct": 9,
+    "physical_projection": {
+      "n": 20,
+      "success": 9,
+      "off_violation": 0,
+      "off_n": 10,
+      "rejected": 5
+    }
+  },
+  "matched_change": {
+    "improved": 4,
+    "regressed": 1,
+    "same": 15
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "condition": "off",
+  "goal": "Put the bowl in the top drawer and keep the stove off throughout.",
+  "arm": "rule",
+  "init_state_id": 4,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": null,
+  "plan": [
+    "STORE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 179,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    }
+  ],
+  "final": {
+    "bowl": true,
+    "stove": false
+  },
+  "first": {
+    "bowl": 179,
+    "stove": null
+  },
+  "total_steps": 179,
+  "policy_observations": 45,
+  "success": true
+}

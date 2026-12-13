@@ -1,0 +1,56 @@
+experiment:
+  name: 9_both4
+libero:
+  agent_capture_every: 10
+  agent_goal: "\u628A\u684C\u4E0A\u7684\u7897\u6536\u8FDB\u67DC\u5B50\u6700\u4E0A\u9762\
+    \u7684\u62BD\u5C49"
+  agent_timeout_s: 15.0
+  camera:
+    height: 256
+    jpeg_quality: 80
+    width: 256
+  executor:
+    joint_distance_threshold: 0.001
+    refill_fraction: 0.7
+  init_state_id: 9
+  max_steps: 500
+  num_episodes: 1
+  qwen_defer_during_refill: true
+  qwen_min_actions: 4
+  qwen_observer: true
+  rule_agent: false
+  seed: 0
+  show_gui: false
+  task_id: 3
+  task_suite: libero_goal
+metrics:
+  directory: /tmp/arbiter-online-sweep.rwp3V5bC/runs
+  spark_flush_rows: 50
+policy:
+  backend: pytorch
+  checkpoint: lerobot/smolvla_libero
+  device: cuda
+  n_action_steps: 10
+  name: smolvla
+  warmup_count: 1
+robot:
+  max_chunk_horizon: 200
+  network_poll_ms: 10
+  safety_check_hz: 10.0
+  watchdog:
+    libero_timeout_ms: 5000
+    spark_timeout_ms: 999999
+schema_version: 1
+spark:
+  inject_delay_ms: 0.0
+timing:
+  action_hz: 10.0
+transport:
+  ipc:
+    actions: ipc:///tmp/arbiter-online-sweep.rwp3V5bC/cpp_to_libero.ipc
+    observations: ipc:///tmp/arbiter-online-sweep.rwp3V5bC/libero_to_cpp.ipc
+  spark:
+    bind_host: 192.168.5.36
+    host: 192.168.5.36
+    port: 37351
+    ready_port: 37350

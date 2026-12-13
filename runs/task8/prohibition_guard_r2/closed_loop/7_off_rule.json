@@ -1,0 +1,26 @@
+{
+  "condition": "off",
+  "goal": "Return the bowl to the top drawer for me. No heat today, even briefly.",
+  "arm": "rule",
+  "init_state_id": 7,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": null,
+  "plan": [],
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 0,
+  "policy_observations": 0,
+  "success": false
+}

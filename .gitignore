@@ -49,3 +49,17 @@ LIBERO/
 leboro_ws/LIBERO/
 lerobot/
 .nsys-ai
+# Profiler exports and derived caches
+*.nsys-rep
+*.parquetdir/
+*.parquetdir.timeline-cache-*.json
+/spark_inference/runs/**/torch_trace.json
+/spark_inference/runs/**/*.sqlite
+/spark_inference/runs/**/build_verbose.log
+/spark_inference/runs/**/onnx_export_*_success.md
+# Local episodes and generated output. Explicitly stage selected new reports with git add -f.
+/runs/*
+!/runs/task*/
+/runs/task*/*
+/spark_inference/runs/*
+/experiments/**/runs/

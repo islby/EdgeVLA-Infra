@@ -159,3 +159,72 @@ def test_buffer_renders_at_dispatch(tmp_path):
     report, = csv.DictReader((capture.directory/"qwen_observations.csv").read_text().splitlines())
     assert (frame["step"], float(frame["drawer_qpos_m"])) == ("12", 12)
     assert (report["scheduled_step"], report["capture_step"], report["dispatch_step"]) == ("10", "12", "12")
+
+
+def test_only_refill_gate_at_zero_threshold(tmp_path):
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://only-refill")
+        observer = DrawerObserver(ctx, "inproc://only-refill", tmp_path, 0.01,
+                                  min_actions=0, defer_during_refill=True)
+        try:
+            observer.submit(1, 2, "x.jpg", b"x", 1, 1)
+            observer.dispatch(2, 10, True)
+            assert not server.poll(10)
+            observer.dispatch(3, 0, False)
+            assert server.poll(1000)
+        finally:
+            observer.close(1, 3)
+
+
+def test_gate_records_independent_blockers_without_per_tick_disk_io(tmp_path):
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://gate-reasons")
+        ob = DrawerObserver(ctx, "inproc://gate-reasons", tmp_path, 0.01, min_actions=8)
+        try:
+            ob.submit(1, 10, "f.jpg", b"test", 1, 1)
+            ob.dispatch(10, 6, True)
+            ob.dispatch(11, 7, False)
+            ob.dispatch(12, 8, False)
+            assert server.poll(500)
+        finally:
+            ob.close(1, 12)
+    row, = csv.DictReader((tmp_path/"qwen_admission.csv").read_text().splitlines())
+    assert (row['first_remaining'],row['refill_ticks'],row['low_queue_ticks'],row['decision']) == ('6','1','2','sent')
+
+
+def test_terminal_saved_while_inflight_periodic_finishes(tmp_path):
+    import json
+    import zmq
+    from libero_simulator.drawer_observer import DrawerObserver
+
+    class Simulator:
+        def get_agent_observation(self):
+            return np.zeros((8, 8, 3), dtype=np.uint8), 0.1
+
+    capture = AgentCapture(tmp_path, 10)
+    with zmq.Context() as ctx, ctx.socket(zmq.ROUTER) as server:
+        server.bind("inproc://terminal-priority")
+        observer = DrawerObserver(ctx, "inproc://terminal-priority", capture.directory, 1, min_actions=8)
+        capture.observer = observer
+        try:
+            capture.record(Simulator(), 1, 10)
+            observer.dispatch(10, 8, False)
+            route, _, _, rid, _ = server.recv_multipart()
+            capture.record(Simulator(), 1, 20)
+            final_image = capture.record(Simulator(), 1, 21, "success")
+            observer.discard_deferred("superseded_by_terminal")
+            assert (capture.directory / final_image).is_file()
+            assert int(rid) in observer.pending
+            assert not server.poll(10)
+            server.send_multipart([route, b"", json.dumps(dict(request_id=int(rid), status="ok", raw="open")).encode()])
+            observer.drain(1, 21)
+        finally:
+            observer.close(1, 21)
+    rows = list(csv.DictReader((capture.directory/"qwen_observations.csv").read_text().splitlines()))
+    assert [r["status"] for r in rows] == ["superseded_by_terminal", "ok"]

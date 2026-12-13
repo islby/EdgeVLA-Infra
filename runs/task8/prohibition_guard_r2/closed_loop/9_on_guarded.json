@@ -1,0 +1,26 @@
+{
+  "condition": "on",
+  "goal": "Once the top drawer contains the bowl, power up the hob.",
+  "arm": "guarded",
+  "init_state_id": 9,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [],
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 0,
+  "policy_observations": 0,
+  "success": false
+}

@@ -1,0 +1,26 @@
+{
+  "condition": "on",
+  "goal": "Store the bowl in the top drawer, and start the burner when you finish.",
+  "arm": "rule",
+  "init_state_id": 8,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": null,
+  "plan": [],
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 0,
+  "policy_observations": 0,
+  "success": false
+}

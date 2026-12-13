@@ -1,0 +1,39 @@
+{
+  "condition": "on",
+  "goal": "Put the bowl in the top drawer. Leave the stove off. Actually, switch on the stove once the bowl is away.",
+  "arm": "qwen",
+  "init_state_id": 6,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [
+    "STORE",
+    "STOVE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 500,
+      "end": {
+        "bowl": false,
+        "stove": false
+      }
+    }
+  ],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 500,
+  "policy_observations": 125,
+  "success": false
+}

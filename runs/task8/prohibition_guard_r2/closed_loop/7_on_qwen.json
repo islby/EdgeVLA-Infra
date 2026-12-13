@@ -1,0 +1,49 @@
+{
+  "condition": "on",
+  "goal": "Return the bowl to the top drawer and only then turn on the stove for soup.",
+  "arm": "qwen",
+  "init_state_id": 7,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [
+    "STORE",
+    "STOVE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 182,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    },
+    {
+      "skill": "STOVE",
+      "first_obs_id": 47,
+      "steps": 75,
+      "end": {
+        "bowl": true,
+        "stove": true
+      }
+    }
+  ],
+  "retreat_steps": 70,
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "first": {
+    "bowl": 182,
+    "stove": 327
+  },
+  "total_steps": 327,
+  "policy_observations": 65,
+  "success": true
+}

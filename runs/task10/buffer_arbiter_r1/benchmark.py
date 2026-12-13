@@ -17,6 +17,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("config", type=Path)
 parser.add_argument("inputs", type=Path)
 parser.add_argument("output", type=Path)
+parser.add_argument("--sweep", action="store_true", help="Compare refill and queue gates independently")
 args = parser.parse_args()
 network = yaml.safe_load(args.config.read_text())["transport"]["spark"]
 ctx = zmq.Context()
@@ -34,6 +35,9 @@ args.output.mkdir(exist_ok=True)
 (args.output/"hashes.json").write_text(json.dumps({k:hashlib.sha256(v).hexdigest() for k,v in sorted(payloads.items())},indent=2))
 
 
+# (minimum queued actions, require no outstanding refill)
+gates = {"immediate": (0, False), "idle": (0, True), "only8": (8, False),
+         "both4": (4, True), "both6": (6, True), "both8": (8, True), "buffer": (8, True)}
 def run(mode, name, steps=160):
     ex = PrefixExecutor(0.7,0.001)
     p_rows, v_rows = [], []
@@ -72,12 +76,16 @@ def run(mode, name, steps=160):
             if mode != 'off':
                 pending_v.append(next_v)
             next_v += 10
-        if pending_v and active_v is None and (mode=='immediate' or
-                (len(ex.actions)>=8 and ex.pending_id is None)):
+        if pending_v and active_v is None:
+            threshold, require_idle = gates[mode]
+            admitted = len(ex.actions) >= threshold and (not require_idle or ex.pending_id is None)
+        else:
+            admitted = False
+        if admitted:
             capture = pending_v.popleft()
             vision.send_multipart([b"", b"observe.v2",str(capture+1).encode(),
                                    b"open_top_drawer_and_put_bowl_inside",payloads[f"v{capture}"]])
-            active_v = dict(capture=capture,dispatch=step,remaining=len(ex.actions))
+            active_v = dict(capture=capture,dispatch=step,remaining=len(ex.actions), refill_pending=ex.pending_id is not None)
         if step < steps and now >= tick:
             tick = now+.1
             if ex.get_next_action() is None:
@@ -101,7 +109,11 @@ def run(mode, name, steps=160):
 
 
 run('immediate','warmup',20)
-for block, order in enumerate([('off','immediate','buffer'),('immediate','buffer','off'),
-                               ('buffer','off','immediate')],1):
+if args.sweep:
+    modes = ["off", "immediate", "idle", "only8", "both4", "both6", "both8"]
+    orders = [modes, modes[3:] + modes[:3], list(reversed(modes))]
+else:
+    orders = [('off','immediate','buffer'),('immediate','buffer','off'),('buffer','off','immediate')]
+for block, order in enumerate(orders, 1):
     for mode in order:
-        run(mode,f"{block}_{mode}")
+        run(mode, f"{block}_{mode}")

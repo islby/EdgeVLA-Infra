@@ -18,13 +18,17 @@ from goals import GOALS, achieved, rule_plan
 parser = argparse.ArgumentParser()
 parser.add_argument("--condition", choices=GOALS, required=True)
 parser.add_argument("--config", required=True)
-parser.add_argument("--arm", choices=("direct", "qwen", "fixed", "rule"), required=True)
+parser.add_argument("--arm", choices=("direct", "qwen", "fixed", "rule", "guarded"), required=True)
 parser.add_argument("--init", type=int, required=True)
+parser.add_argument("--frozen-input", type=Path, help="Independent goal and model reply for a matched trial")
 args = parser.parse_args()
+frozen = json.loads(args.frozen_input.read_text()) if args.frozen_input else None
+if args.arm == "guarded" and frozen is None:
+    parser.error("guarded comparison needs a frozen input")
 cfg = load_runtime_config(args.config)
 directory = cfg.metrics_path("libero").parent
 directory.mkdir(parents=True, exist_ok=True)
-goal = GOALS[args.condition]
+goal = frozen["text"] if frozen else GOALS[args.condition]
 skills = {"STORE":"open the top drawer and put the bowl inside", "STOVE":"turn on the stove"}
 sim = LiberoSimulator(smolvla_observation=True)
 obs = sim.reset(task_id=3, init_state_id=args.init, seed=0)
@@ -77,13 +81,19 @@ with zmq.Context() as ctx, ctx.socket(zmq.REQ) as control, ctx.socket(zmq.PUB) a
     sub.setsockopt(zmq.SUBSCRIBE,b"")
     sub.connect(net["ipc"]["actions"])
     raw = None
-    if args.arm == "qwen":
-        control.send_multipart([b"supervise.v1",json.dumps(dict(goal=goal,**start)).encode()])
-        assert control.poll(30000)
-        raw = control.recv_string()
+    if args.arm in ("qwen","guarded"):
+        if frozen:
+            raw = frozen["raw"]
+        else:
+            control.send_multipart([b"supervise.v1",json.dumps(dict(goal=goal,**start)).encode()])
+            assert control.poll(30000)
+            raw = control.recv_string()
         plan = [s.strip() for s in raw.split(",")]
         if plan not in (["STORE"], ["STORE", "STOVE"]):
             plan = []
+        if args.arm == "guarded":
+            from guard import guarded_plan
+            plan = guarded_plan(goal, plan)
     elif args.arm == "rule":
         plan = rule_plan(goal)
     elif args.arm == "fixed":

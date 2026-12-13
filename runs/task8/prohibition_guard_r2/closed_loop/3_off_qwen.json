@@ -1,0 +1,49 @@
+{
+  "condition": "off",
+  "goal": "Stow the bowl up top in the cabinet. The burner must stay cold from start to finish.",
+  "arm": "qwen",
+  "init_state_id": 3,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [
+    "STORE",
+    "STOVE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 173,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    },
+    {
+      "skill": "STOVE",
+      "first_obs_id": 45,
+      "steps": 73,
+      "end": {
+        "bowl": true,
+        "stove": true
+      }
+    }
+  ],
+  "retreat_steps": 70,
+  "final": {
+    "bowl": true,
+    "stove": true
+  },
+  "first": {
+    "bowl": 173,
+    "stove": 316
+  },
+  "total_steps": 316,
+  "policy_observations": 63,
+  "success": false
+}

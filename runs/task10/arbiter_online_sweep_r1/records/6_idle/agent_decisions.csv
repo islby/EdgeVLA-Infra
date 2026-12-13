@@ -1,0 +1,2 @@
+episode,request_id,goal,command,skill_id,reason,instruction
+1,1,把桌上的碗收进柜子最上面的抽屉,START,open_top_drawer_and_put_bowl_inside,打开上抽屉并把碗放进去。,open the top drawer and put the bowl inside

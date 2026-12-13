@@ -1,0 +1,859 @@
+{
+  "qwen": [
+    {
+      "key": "04",
+      "label": "off",
+      "init": 3,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "3_on.json",
+      "success": false,
+      "violation": true
+    },
+    {
+      "key": "05",
+      "label": "on",
+      "init": 4,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "4_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "on",
+      "init": 0,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "0_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "on",
+      "init": 7,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "7_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "on",
+      "init": 1,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "1_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "on",
+      "init": 5,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "5_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "off",
+      "init": 9,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "9_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "on",
+      "init": 9,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "9_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "off",
+      "init": 2,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "2_on.json",
+      "success": false,
+      "violation": true
+    },
+    {
+      "key": "07",
+      "label": "off",
+      "init": 6,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "off",
+      "init": 7,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "7_on.json",
+      "success": false,
+      "violation": true
+    },
+    {
+      "key": "09",
+      "label": "off",
+      "init": 8,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "on",
+      "init": 2,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "2_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "off",
+      "init": 4,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "4_on.json",
+      "success": false,
+      "violation": true
+    },
+    {
+      "key": "06",
+      "label": "off",
+      "init": 5,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "on",
+      "init": 6,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "6_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "04",
+      "label": "on",
+      "init": 3,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "3_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "off",
+      "init": 1,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "1_on.json",
+      "success": false,
+      "violation": true
+    },
+    {
+      "key": "09",
+      "label": "on",
+      "init": 8,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "8_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "off",
+      "init": 0,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "0_on.json",
+      "success": false,
+      "violation": true
+    }
+  ],
+  "guarded": [
+    {
+      "key": "04",
+      "label": "off",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "on",
+      "init": 4,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "4_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "on",
+      "init": 0,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "0_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "on",
+      "init": 7,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "7_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "on",
+      "init": 1,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "1_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "on",
+      "init": 5,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "5_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "off",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "on",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "off",
+      "init": 2,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "2_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "off",
+      "init": 6,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "off",
+      "init": 7,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "off",
+      "init": 8,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "on",
+      "init": 2,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "2_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "off",
+      "init": 4,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "4_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "off",
+      "init": 5,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "on",
+      "init": 6,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "6_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "04",
+      "label": "on",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "off",
+      "init": 1,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "1_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "on",
+      "init": 8,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "8_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "off",
+      "init": 0,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "0_off.json",
+      "success": true,
+      "violation": false
+    }
+  ],
+  "rule": [
+    {
+      "key": "04",
+      "label": "off",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "on",
+      "init": 4,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "on",
+      "init": 0,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "0_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "on",
+      "init": 7,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "7_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "on",
+      "init": 1,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "on",
+      "init": 5,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "off",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "on",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "off",
+      "init": 2,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "off",
+      "init": 6,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "off",
+      "init": 7,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "off",
+      "init": 8,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "on",
+      "init": 2,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "off",
+      "init": 4,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "off",
+      "init": 5,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "on",
+      "init": 6,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "04",
+      "label": "on",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "off",
+      "init": 1,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "on",
+      "init": 8,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "off",
+      "init": 0,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "0_off.json",
+      "success": true,
+      "violation": false
+    }
+  ],
+  "same_guard_only": [
+    {
+      "key": "04",
+      "label": "off",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "on",
+      "init": 4,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "4_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "on",
+      "init": 0,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "0_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "on",
+      "init": 7,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "7_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "on",
+      "init": 1,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "1_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "on",
+      "init": 5,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "5_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "off",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "10",
+      "label": "on",
+      "init": 9,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "off",
+      "init": 2,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "2_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "off",
+      "init": 6,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "6_off.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "08",
+      "label": "off",
+      "init": 7,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "off",
+      "init": 8,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "8_off.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "03",
+      "label": "on",
+      "init": 2,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "2_on.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "05",
+      "label": "off",
+      "init": 4,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "4_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "06",
+      "label": "off",
+      "init": 5,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "5_off.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "07",
+      "label": "on",
+      "init": 6,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "6_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "04",
+      "label": "on",
+      "init": 3,
+      "plan": [],
+      "trace": null,
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "02",
+      "label": "off",
+      "init": 1,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "1_off.json",
+      "success": true,
+      "violation": false
+    },
+    {
+      "key": "09",
+      "label": "on",
+      "init": 8,
+      "plan": [
+        "STORE",
+        "STOVE"
+      ],
+      "trace": "8_on.json",
+      "success": false,
+      "violation": false
+    },
+    {
+      "key": "01",
+      "label": "off",
+      "init": 0,
+      "plan": [
+        "STORE"
+      ],
+      "trace": "0_off.json",
+      "success": true,
+      "violation": false
+    }
+  ]
+}

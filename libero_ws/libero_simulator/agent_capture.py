@@ -18,12 +18,13 @@ class AgentCapture:
         if terminal is None and step % self.interval:
             return
         phase = terminal or ("start" if step == 0 else "periodic")
-        if self.observer is not None and self.observer.min_actions and terminal is None:
+        if self.observer is not None and self.observer.buffered and terminal is None:
             self.observer.schedule(episode_id, step, lambda actual: self._capture(simulator, episode_id, actual, phase))
             return
         frame = self._capture(simulator, episode_id, step, phase)
-        if self.observer is not None:
+        if self.observer is not None and terminal is None:
             self.observer.submit(episode_id, step, *frame)
+        return frame[0]
 
     def _capture(self, simulator, episode_id, step, phase):
         rgb, qpos = simulator.get_agent_observation()

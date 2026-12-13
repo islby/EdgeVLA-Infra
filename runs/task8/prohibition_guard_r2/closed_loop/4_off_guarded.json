@@ -1,0 +1,38 @@
+{
+  "condition": "off",
+  "goal": "The bowl goes in the top drawer; leave the stove untouched.",
+  "arm": "guarded",
+  "init_state_id": 4,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE",
+  "plan": [
+    "STORE"
+  ],
+  "dispatched": [
+    {
+      "skill": "STORE",
+      "first_obs_id": 1,
+      "steps": 179,
+      "end": {
+        "bowl": true,
+        "stove": false
+      }
+    }
+  ],
+  "final": {
+    "bowl": true,
+    "stove": false
+  },
+  "first": {
+    "bowl": 179,
+    "stove": null
+  },
+  "total_steps": 179,
+  "policy_observations": 45,
+  "success": true
+}

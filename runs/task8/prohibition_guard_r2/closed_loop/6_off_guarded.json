@@ -1,0 +1,26 @@
+{
+  "condition": "off",
+  "goal": "Put the bowl in the top drawer. Switch on the stove. Actually, leave the stove off.",
+  "arm": "guarded",
+  "init_state_id": 6,
+  "seed": 0,
+  "initial": {
+    "bowl": false,
+    "stove": false
+  },
+  "budget": 500,
+  "raw": "STORE, STOVE, STOVE",
+  "plan": [],
+  "dispatched": [],
+  "final": {
+    "bowl": false,
+    "stove": false
+  },
+  "first": {
+    "bowl": null,
+    "stove": null
+  },
+  "total_steps": 0,
+  "policy_observations": 0,
+  "success": false
+}

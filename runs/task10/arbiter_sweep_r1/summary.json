@@ -1,0 +1,113 @@
+{
+  "off": {
+    "n_policy": 120,
+    "n_vision": 0,
+    "rtt95": 117.644,
+    "rtt99": 148.291,
+    "block_p95": [
+      109.943,
+      119.015,
+      112.099
+    ],
+    "lag95": null,
+    "deferred": 0,
+    "during_refill": 0,
+    "underflow": 0.0
+  },
+  "immediate": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 440.161,
+    "rtt99": 505.041,
+    "block_p95": [
+      497.479,
+      433.286,
+      424.295
+    ],
+    "lag95": 5.0,
+    "deferred": 0,
+    "during_refill": 24,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 27
+  },
+  "idle": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 250.993,
+    "rtt99": 276.949,
+    "block_p95": [
+      250.381,
+      248.052,
+      251.929
+    ],
+    "lag95": 5.0,
+    "deferred": 21,
+    "during_refill": 0,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 48
+  },
+  "only8": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 264.752,
+    "rtt99": 297.586,
+    "block_p95": [
+      275.514,
+      272.01,
+      255.513
+    ],
+    "lag95": 5.0,
+    "deferred": 21,
+    "during_refill": 0,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 48
+  },
+  "both4": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 252.897,
+    "rtt99": 259.04,
+    "block_p95": [
+      255.195,
+      252.897,
+      250.141
+    ],
+    "lag95": 5.0,
+    "deferred": 21,
+    "during_refill": 0,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 48
+  },
+  "both6": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 258.884,
+    "rtt99": 299.813,
+    "block_p95": [
+      286.501,
+      243.469,
+      261.769
+    ],
+    "lag95": 5.0,
+    "deferred": 21,
+    "during_refill": 0,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 48
+  },
+  "both8": {
+    "n_policy": 120,
+    "n_vision": 48,
+    "rtt95": 255.412,
+    "rtt99": 281.099,
+    "block_p95": [
+      245.61,
+      250.107,
+      261.072
+    ],
+    "lag95": 5.0,
+    "deferred": 21,
+    "during_refill": 0,
+    "underflow": 0.0,
+    "dispatch_steps_matching_idle": 48
+  }
+}

@@ -90,3 +90,25 @@ def test_observation_does_not_block_start_or_ready():
         release.set()
         server.stop()
         ctx.destroy(linger=0)
+
+
+def test_terminal_retry_is_idempotent_and_mismatch_is_rejected(tmp_path):
+    import json
+    from uuid import uuid4
+
+    server = ZmqPolicyServer(bind_ip="127.0.0.1", port="*", ready_port="*",
+                             policy_name="smolvla", backend_name="pytorch",
+                             action_step_ns=100000000, terminal_directory=tmp_path)
+    event = dict(event_id=uuid4().hex, episode_id=1, step=180, outcome="success", image="frame.jpg")
+    try:
+        with zmq.Context() as ctx, ctx.socket(zmq.REQ) as client:
+            client.connect(server.control.getsockopt_string(zmq.LAST_ENDPOINT))
+            server.start()
+            for status, step in [("stored", 180), ("stored", 180), ("error", 181)]:
+                client.send_multipart([b"terminal.v1", json.dumps(dict(event,step=step)).encode()])
+                assert client.poll(2000)
+                assert client.recv_json()["status"] == status
+        path, = tmp_path.glob("*.json")
+        assert json.loads(path.read_text()) == event
+    finally:
+        server.stop()

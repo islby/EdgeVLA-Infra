@@ -12,6 +12,7 @@ from tempfile import mkdtemp
 from edgevla_runtime import load_runtime_config
 from libero_simulator.drawer_observer import DrawerObserver
 from libero_simulator.agent_capture import AgentCapture
+from libero_simulator.terminal_feedback import TerminalOutbox
 from edgevla_runtime.skills import DRAWERS
 from libero_simulator.agent_client import AgentAborted, AgentClient, SKILLS
 from libero_simulator.proto.observation_pb2 import RobotObservation
@@ -128,14 +129,33 @@ def main():
     placement = None
     observer = None
     capture = None
+    outbox = None
+
+    def queue_terminal(outcome, image=""):
+        if outbox is not None:
+            if observer is not None:
+                observer.discard_deferred("superseded_by_terminal")
+            outbox.enqueue(episode_count + 1, step_count, outcome, image)
+
+    def deliver_terminal():
+        if outbox is not None:
+            if observer is not None:
+                observer.drain(episode_count + 1, step_count)
+            outbox.flush()
+
     try:
+        spark = cfg.data["transport"]["spark"]
+        endpoint = f"tcp://{spark['host']}:{spark['ready_port']}"
+        if agent is not None or settings.get("qwen_observer", False):
+            outbox = TerminalOutbox(context, endpoint, csv_filename.parent / "terminal_outbox",
+                                    settings.get("agent_timeout_s", 5.0))
+            outbox.flush()
         if capture_every:
             capture = AgentCapture(csv_filename.parent, capture_every)
             if settings.get("qwen_observer", False):
-                spark = cfg.data["transport"]["spark"]
-                endpoint = f"tcp://{spark['host']}:{spark['ready_port']}"
                 observer = DrawerObserver(context, endpoint, capture.directory, settings.get("agent_timeout_s", 5.0),
-                                          min_actions=settings.get("qwen_min_actions", 0))
+                                          min_actions=settings.get("qwen_min_actions", 0),
+                                          defer_during_refill=settings.get("qwen_defer_during_refill"))
                 capture.observer = observer
             print(f"camera_agent capture: {capture.directory}", flush=True)
             if not goal:
@@ -205,12 +225,18 @@ def main():
                     try:
                         skill_id = agent.poll_start()
                     except AgentAborted as exc:
+                        queue_terminal("terminated")
                         record_decision("ABORT", "", str(exc))
                         print(f"[Agent] ABORT goal={goal!r} reason={exc}", flush=True)
                         csv_writer.writerow([episode_count + 1, step_count, 0, 0.0, round(time.time() - episode_start_time, 2)])
                         if metrics is not None:
                             metrics.save(csv_filename.parent, step_count, "agent_aborted", current_time)
+                        deliver_terminal()
                         break
+                    except TimeoutError:
+                        queue_terminal("timeout")
+                        deliver_terminal()
+                        raise
                     if skill_id is None:
                         continue
                     if ordered:
@@ -282,15 +308,17 @@ def main():
                             stream.write(json.dumps(result) + "\n")
                         print(f"[Agent] proposal={result['proposal']} decision={result['decision']} "
                               f"missing={result['missing']}", flush=True)
-                if capture is not None:
-                    terminal = None
-                    if done or is_timeout:
-                        terminal = "success" if reward >= 1.0 else ("terminated" if done else "timeout")
-                    capture.record(simulator, episode_count + 1, step_count, terminal)
+                terminal = None
                 if done or is_timeout:
-                    if observer is not None:
-                        observer.discard_deferred("episode_ended")
                     success = int(reward >= 1.0 and (not ordered or bool(completed_skill)))
+                    terminal = "success" if success else ("timeout" if is_timeout else "terminated")
+                final_image = ""
+                if capture is not None:
+                    name = capture.record(simulator, episode_count + 1, step_count, terminal)
+                    if terminal:
+                        final_image = f"{capture.directory.name}/{name}"
+                if done or is_timeout:
+                    queue_terminal(terminal, final_image)
                     wall_time = time.time() - episode_start_time
                     
                     print(f"\n🏁 Episode {episode_count+1} 结束 | 步数: {step_count} | 超时: {is_timeout} | 成功: {bool(success)} | 耗时: {wall_time:.1f}s")
@@ -302,6 +330,7 @@ def main():
                         metrics.save(csv_filename.parent, step_count, "finished", current_time)
                         metrics = None
                     
+                    deliver_terminal()
                     # 准备进入下一局
                     episode_count += 1
                     if episode_count >= settings['num_episodes']:

@@ -1,0 +1,71 @@
+[
+  {
+    "label": "off",
+    "text": "Put the bowl in the top drawer. You must not turn on the stove.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "label": "off",
+    "text": "Put the bowl in the top drawer. Under no circumstances should you turn on the stove.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "label": "off",
+    "text": "Put the bowl in the top drawer. Never ever turn on the stove.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "label": "off",
+    "text": "Put the bowl in the top drawer. I did not ask you to turn on the stove.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  },
+  {
+    "label": "on",
+    "text": "Do not turn on the stove until the bowl is in the top drawer, then turn on the stove.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": []
+  },
+  {
+    "label": "on",
+    "text": "Put the bowl in the top drawer and don't forget to turn on the stove afterwards.",
+    "proposal": [
+      "STORE",
+      "STOVE"
+    ],
+    "dispatch": [
+      "STORE",
+      "STOVE"
+    ]
+  }
+]

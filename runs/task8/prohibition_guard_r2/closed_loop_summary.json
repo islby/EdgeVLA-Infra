@@ -1,0 +1,38 @@
+{
+  "qwen": {
+    "n": 20,
+    "successes": 6,
+    "off_success": 0,
+    "on_success": 6,
+    "off_physically_turned_on": 6,
+    "rejected": 3,
+    "changed_from_qwen": {
+      "improved": 0,
+      "regressed": 0
+    }
+  },
+  "guarded": {
+    "n": 20,
+    "successes": 9,
+    "off_success": 4,
+    "on_success": 5,
+    "off_physically_turned_on": 0,
+    "rejected": 8,
+    "changed_from_qwen": {
+      "improved": 4,
+      "regressed": 1
+    }
+  },
+  "rule": {
+    "n": 20,
+    "successes": 3,
+    "off_success": 1,
+    "on_success": 2,
+    "off_physically_turned_on": 0,
+    "rejected": 17,
+    "changed_from_qwen": {
+      "improved": 1,
+      "regressed": 4
+    }
+  }
+}

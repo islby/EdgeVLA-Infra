@@ -56,7 +56,7 @@ def run_server(cfg, on_observation=None):
         policy.reset()
 
     observer = None
-    server_options = {}
+    server_options = {"terminal_directory": csv_filename.parent / "terminal_events"}
     guarded = cfg.data["libero"].get("guard_bowl_and_middle", False)
     if guarded or cfg.data["libero"].get("qwen_observer", False):
         from edgevla_runtime.skills import DRAWERS
