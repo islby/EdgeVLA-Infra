@@ -12,4 +12,4 @@
 | RGB 和状态 → CPU 动作数组 | 7.985 | 9.158 | 9.695 |
 | 原始 Protobuf → CPU 动作数组 | 8.346 | 9.520 | 10.017 |
 
-后续比较 TensorRT 时，复用本目录的 20 个 NPZ、相同 checkpoint revision、官方前后处理和计时边界。先逐帧验证动作，再比较两组的 `policy_pipeline_ms`。复跑命令见[仓库运行手册](../../../README.md#task-2固定观测与-act-benchmark)。
+后续比较 TensorRT 时，复用本目录的 20 个 NPZ、相同 checkpoint revision、官方前后处理和计时边界。先逐帧验证动作，再比较两组的 `policy_pipeline_ms`。复跑命令见[固定观测回放与样本采集](benchmark.md)。
