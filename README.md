@@ -1,8 +1,8 @@
-# Embodied-AI-Infra-Journey · SmolVLA 异步动作执行
+# EdgeVLA-Infra · SmolVLA 异步动作执行
 
 在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
 
-> 当前分支 `add/SmolVLA` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+> 当前分支 `add/SmolVLA` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/EdgeVLA-Infra/tree/main)
 
 ## 等待推理时如何保持动作连续？
 
