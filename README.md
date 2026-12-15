@@ -1,8 +1,8 @@
-# Embodied-AI-Infra-Journey · 双机闭环延迟实验
+# EdgeVLA-Infra · 双机闭环延迟实验
 
 在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
 
-> 当前分支 `experiment/latency-curve` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+> 当前分支 `experiment/latency-curve` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/EdgeVLA-Infra/tree/main)
 
 ## 延迟对任务成功率的影响
 
