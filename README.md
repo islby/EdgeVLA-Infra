@@ -1,5 +1,19 @@
-# Embodied-AI-Infra-Journey
-这是一个从底层 C++ 并发、Linux 网络，到 ROS 2 机器人控制，再到 VLA 模型 TensorRT 部署的完整技术沉淀
+# Embodied-AI-Infra-Journey · ACT TensorRT 推理优化
+
+在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
+
+> 当前分支 `add/ACT_tensorRT_Backend` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+
+## 离线加速与精度验证
+
+在 20 帧固定观测上，ACT 离线管线 P50 从 PyTorch FP32 的 19.132 ms 降至 TensorRT FP16 双输出引擎的 2.964 ms，**加速 6.45 倍**。计时不含跨机通信。
+
+原始 FP16 引擎在部分帧出现较大偏差。将交叉注意力的 `softmax_5` 暴露为额外输出后，14,000 个最终动作分量的最大绝对误差降至 0.008202。具体的图优化原因仍待验证。
+
+[ONNX 验证与 TensorRT 误差排查](spark_inference/runs/task4/readme.md) · [双机闭环配置](config/closed_loop_trt.yaml)
+
+## 实验架构
+
 <img width="760" height="1071" alt="框架" src="https://github.com/user-attachments/assets/88128542-91f4-459c-8cf2-242863844e91" />
 
 ## Ubuntu + DGX Spark 运行手册
