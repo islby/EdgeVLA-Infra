@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="940" viewBox="0 0 1400 940" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, sans-serif">
+<title>SmolVLA 与 Qwen 共享 GPU 的双机闭环及动作队列合并示例</title>
+<rect x="1" y="1" width="1398" height="938" rx="18" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="34" y="50" fill="#102942" font-size="34" font-weight="700">SmolVLA 双机闭环</text>
+<text x="379" y="48" fill="#425a70" font-size="25" font-weight="400">异步补块与单 GPU 共享调度</text>
+<text x="1140" y="47" fill="#425a70" font-size="22" font-weight="700">LIBERO   /   Task 13</text>
+<rect x="26" y="78" width="808" height="536" rx="14" fill="#f1f6fc" stroke="#f1f6fc" stroke-width="2"/>
+<rect x="1000" y="78" width="374" height="536" rx="14" fill="#eef3f7" stroke="#eef3f7" stroke-width="2"/>
+<text x="52" y="120" fill="#102942" font-size="25" font-weight="700">Ubuntu   /   LIBERO + ROS 2 Humble</text>
+<text x="1024" y="120" fill="#102942" font-size="25" font-weight="700">DGX Spark   /   单 GPU</text>
+<rect x="52" y="146" width="300" height="127" rx="14" fill="#ffffff" stroke="#b4d0ed" stroke-width="2"/>
+<text x="72" y="183" fill="#1461b7" font-size="26" font-weight="700">LIBERO 仿真</text>
+<text x="72" y="218" fill="#102942" font-size="21" font-weight="400">双相机 · 状态 · 指令</text>
+<text x="72" y="251" fill="#425a70" font-size="21" font-weight="400">目标频率 10 Hz</text>
+<rect x="524" y="146" width="284" height="127" rx="14" fill="#ffffff" stroke="#b4d0ed" stroke-width="2"/>
+<text x="544" y="183" fill="#1461b7" font-size="25" font-weight="700">C++ traj_bridge</text>
+<text x="544" y="218" fill="#102942" font-size="21" font-weight="400">转发观测 · 校验动作</text>
+<text x="544" y="251" fill="#425a70" font-size="20" font-weight="400">会话与观测 ID 匹配</text>
+<line x1="353" y1="207" x2="515" y2="207" stroke="#1461b7" stroke-width="4"/><polygon points="523,207 509,215 509,199" fill="#1461b7"/>
+<text x="383" y="191" fill="#1461b7" font-size="20" font-weight="700">观测 IPC</text>
+<line x1="435" y1="326" x2="435" y2="217" stroke="#1461b7" stroke-width="4"/><polygon points="435,209 443,223 427,223" fill="#1461b7"/>
+<text x="449" y="270" fill="#1461b7" font-size="19" font-weight="700">补块</text>
+<rect x="1024" y="146" width="326" height="238" rx="14" fill="#ffffff" stroke="#b4d0ed" stroke-width="2"/>
+<text x="1046" y="184" fill="#1461b7" font-size="28" font-weight="700">SmolVLA</text>
+<text x="1046" y="217" fill="#425a70" font-size="21" font-weight="400">策略 CUDA 流</text>
+<text x="1046" y="257" fill="#102942" font-size="21" font-weight="400">视觉语言前缀 → 动作专家</text>
+<text x="1046" y="292" fill="#102942" font-size="21" font-weight="400">10 轮去噪 → 返回前 10 步</text>
+<rect x="1046" y="313" width="282" height="48" rx="8" fill="#e5f0ff" stroke="#e5f0ff" stroke-width="2"/>
+<text x="1060" y="345" fill="#1461b7" font-size="21" font-weight="700">PyTorch 或 TensorRT</text>
+<line x1="809" y1="183" x2="1015" y2="183" stroke="#1461b7" stroke-width="4"/><polygon points="1023,183 1009,191 1009,175" fill="#1461b7"/>
+<text x="892" y="169" fill="#1461b7" font-size="19" font-weight="700">观测</text>
+<line x1="1023" y1="236" x2="817" y2="236" stroke="#1461b7" stroke-width="4"/><polygon points="809,236 823,228 823,244" fill="#1461b7"/>
+<text x="876" y="222" fill="#1461b7" font-size="20" font-weight="700">动作块</text>
+<text x="844" y="272" fill="#425a70" font-size="20" font-weight="400">TCP  38751</text>
+<rect x="52" y="327" width="756" height="111" rx="14" fill="#ffffff" stroke="#b4d0ed" stroke-width="2"/>
+<line x1="188" y1="326" x2="188" y2="282" stroke="#1461b7" stroke-width="4"/><polygon points="188,274 196,288 180,288" fill="#1461b7"/>
+<text x="209" y="307" fill="#1461b7" font-size="19" font-weight="700">每步取 1 个动作</text>
+<line x1="664" y1="274" x2="664" y2="318" stroke="#1461b7" stroke-width="4"/><polygon points="664,326 656,312 672,312" fill="#1461b7"/>
+<text x="682" y="307" fill="#425a70" font-size="19" font-weight="400">IPC</text>
+<text x="72" y="364" fill="#1461b7" font-size="25" font-weight="700">动作队列</text>
+<text x="72" y="408" fill="#425a70" font-size="20" font-weight="400">PrefixExecutor</text>
+<text x="321" y="365" fill="#102942" font-size="21" font-weight="400">余量低于 7 步时检查关节变化，按需补块</text>
+<text x="321" y="406" fill="#102942" font-size="21" font-weight="400">等待时继续执行，队列耗尽则暂停步进</text>
+<line x1="535" y1="439" x2="535" y2="476" stroke="#9a5106" stroke-width="4"/><polygon points="535,484 527,470 543,470" fill="#9a5106"/>
+<text x="552" y="469" fill="#9a5106" font-size="19" font-weight="700">余量与补块状态</text>
+<rect x="52" y="485" width="756" height="105" rx="14" fill="#ffffff" stroke="#abd9d3" stroke-width="2"/>
+<text x="72" y="523" fill="#00766c" font-size="25" font-weight="700">监控调度</text>
+<text x="72" y="562" fill="#425a70" font-size="20" font-weight="400">DrawerObserver</text>
+<text x="321" y="523" fill="#102942" font-size="21" font-weight="400">每 10 步计划一次，派发时采集第三视角</text>
+<text x="321" y="562" fill="#102942" font-size="21" font-weight="400">立即派发或等补块返回，保留最新待发项</text>
+<rect x="1024" y="450" width="326" height="140" rx="14" fill="#ffffff" stroke="#abd9d3" stroke-width="2"/>
+<text x="1046" y="488" fill="#00766c" font-size="26" font-weight="700">Qwen2.5-VL-3B</text>
+<text x="1046" y="525" fill="#425a70" font-size="21" font-weight="400">监控 CUDA 流</text>
+<text x="1046" y="562" fill="#102942" font-size="21" font-weight="400">判断技能执行进度</text>
+<text x="1042" y="422" fill="#425a70" font-size="20" font-weight="400">共享算力，不抢占在途监控</text>
+<line x1="809" y1="517" x2="1015" y2="517" stroke="#00766c" stroke-width="4"/><polygon points="1023,517 1009,525 1009,509" fill="#00766c"/>
+<text x="864" y="503" fill="#00766c" font-size="20" font-weight="700">第三视角</text>
+<line x1="1023" y1="567" x2="817" y2="567" stroke="#00766c" stroke-width="4"/><polygon points="809,567 823,559 823,575" fill="#00766c"/>
+<text x="864" y="553" fill="#00766c" font-size="20" font-weight="700">监控结果</text>
+<text x="844" y="600" fill="#425a70" font-size="20" font-weight="400">TCP  38750</text>
+<rect x="26" y="637" width="1348" height="277" rx="14" fill="#f7f9fc" stroke="#e1e8f0" stroke-width="2"/>
+<text x="52" y="679" fill="#102942" font-size="26" font-weight="700">补块示例</text>
+<text x="213" y="678" fill="#425a70" font-size="22" font-weight="400">请求时剩 6 步，等待期间执行了 2 步。新块按请求时刻对齐，重叠动作各取 50%。</text>
+<text x="301" y="722" fill="#425a70" font-size="19" font-weight="400">t+0</text>
+<rect x="276" y="735" width="96" height="43" rx="6" fill="#e1e6ed" stroke="#e1e6ed" stroke-width="2"/>
+<text x="294" y="764" fill="#425a70" font-size="20" font-weight="700">已执行</text>
+<rect x="276" y="790" width="96" height="43" rx="6" fill="#ffebcf" stroke="#ffebcf" stroke-width="2"/>
+<text x="304" y="819" fill="#9a5106" font-size="20" font-weight="700">裁掉</text>
+<rect x="276" y="845" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<text x="406" y="722" fill="#425a70" font-size="19" font-weight="400">t+1</text>
+<rect x="381" y="735" width="96" height="43" rx="6" fill="#e1e6ed" stroke="#e1e6ed" stroke-width="2"/>
+<text x="399" y="764" fill="#425a70" font-size="20" font-weight="700">已执行</text>
+<rect x="381" y="790" width="96" height="43" rx="6" fill="#ffebcf" stroke="#ffebcf" stroke-width="2"/>
+<text x="409" y="819" fill="#9a5106" font-size="20" font-weight="700">裁掉</text>
+<rect x="381" y="845" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<text x="511" y="722" fill="#425a70" font-size="19" font-weight="400">t+2</text>
+<rect x="486" y="735" width="96" height="43" rx="6" fill="#dbeafe" stroke="#dbeafe" stroke-width="2"/>
+<text x="504" y="764" fill="#1461b7" font-size="20" font-weight="700">旧动作</text>
+<rect x="486" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="504" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="486" y="845" width="96" height="43" rx="6" fill="#235ba2" stroke="#235ba2" stroke-width="2"/>
+<text x="514" y="874" fill="#ffffff" font-size="20" font-weight="700">融合</text>
+<text x="616" y="722" fill="#425a70" font-size="19" font-weight="400">t+3</text>
+<rect x="591" y="735" width="96" height="43" rx="6" fill="#dbeafe" stroke="#dbeafe" stroke-width="2"/>
+<text x="609" y="764" fill="#1461b7" font-size="20" font-weight="700">旧动作</text>
+<rect x="591" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="609" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="591" y="845" width="96" height="43" rx="6" fill="#235ba2" stroke="#235ba2" stroke-width="2"/>
+<text x="619" y="874" fill="#ffffff" font-size="20" font-weight="700">融合</text>
+<text x="721" y="722" fill="#425a70" font-size="19" font-weight="400">t+4</text>
+<rect x="696" y="735" width="96" height="43" rx="6" fill="#dbeafe" stroke="#dbeafe" stroke-width="2"/>
+<text x="714" y="764" fill="#1461b7" font-size="20" font-weight="700">旧动作</text>
+<rect x="696" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="714" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="696" y="845" width="96" height="43" rx="6" fill="#235ba2" stroke="#235ba2" stroke-width="2"/>
+<text x="724" y="874" fill="#ffffff" font-size="20" font-weight="700">融合</text>
+<text x="826" y="722" fill="#425a70" font-size="19" font-weight="400">t+5</text>
+<rect x="801" y="735" width="96" height="43" rx="6" fill="#dbeafe" stroke="#dbeafe" stroke-width="2"/>
+<text x="819" y="764" fill="#1461b7" font-size="20" font-weight="700">旧动作</text>
+<rect x="801" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="819" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="801" y="845" width="96" height="43" rx="6" fill="#235ba2" stroke="#235ba2" stroke-width="2"/>
+<text x="829" y="874" fill="#ffffff" font-size="20" font-weight="700">融合</text>
+<text x="931" y="722" fill="#425a70" font-size="19" font-weight="400">t+6</text>
+<rect x="906" y="735" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<rect x="906" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="924" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="906" y="845" width="96" height="43" rx="6" fill="#00766c" stroke="#00766c" stroke-width="2"/>
+<text x="934" y="874" fill="#ffffff" font-size="20" font-weight="700">追加</text>
+<text x="1036" y="722" fill="#425a70" font-size="19" font-weight="400">t+7</text>
+<rect x="1011" y="735" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<rect x="1011" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="1029" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="1011" y="845" width="96" height="43" rx="6" fill="#00766c" stroke="#00766c" stroke-width="2"/>
+<text x="1039" y="874" fill="#ffffff" font-size="20" font-weight="700">追加</text>
+<text x="1141" y="722" fill="#425a70" font-size="19" font-weight="400">t+8</text>
+<rect x="1116" y="735" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<rect x="1116" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="1134" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="1116" y="845" width="96" height="43" rx="6" fill="#00766c" stroke="#00766c" stroke-width="2"/>
+<text x="1144" y="874" fill="#ffffff" font-size="20" font-weight="700">追加</text>
+<text x="1246" y="722" fill="#425a70" font-size="19" font-weight="400">t+9</text>
+<rect x="1221" y="735" width="96" height="43" rx="6" fill="#eef2f6" stroke="#eef2f6" stroke-width="2"/>
+<rect x="1221" y="790" width="96" height="43" rx="6" fill="#cceee8" stroke="#cceee8" stroke-width="2"/>
+<text x="1239" y="819" fill="#00766c" font-size="20" font-weight="700">新动作</text>
+<rect x="1221" y="845" width="96" height="43" rx="6" fill="#00766c" stroke="#00766c" stroke-width="2"/>
+<text x="1249" y="874" fill="#ffffff" font-size="20" font-weight="700">追加</text>
+<text x="53" y="765" fill="#102942" font-size="22" font-weight="700">原队列</text>
+<text x="53" y="820" fill="#102942" font-size="22" font-weight="700">返回的 10 步</text>
+<text x="53" y="875" fill="#102942" font-size="22" font-weight="700">合并后剩 8 步</text>
+</svg>

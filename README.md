@@ -1,125 +1,68 @@
-# Embodied-AI-Infra-Journey
+# SmolVLA 双机闭环推理与调度
 
-在 Ubuntu 上运行 LIBERO 仿真和 ROS 2 桥接，在 NVIDIA DGX Spark 上运行 ACT 或 SmolVLA，并让 Qwen 与动作策略共享 GPU。项目测量三个问题：动作推理能快多少、共享 GPU 时控制响应如何变化、语言规划在哪些指令上会失败。
+Ubuntu 上的 LIBERO 仿真机械臂要把黑碗放进上层抽屉。DGX Spark 上的 SmolVLA 负责生成动作，Qwen2.5-VL-3B 定期看图检查进度。两个模型共用一张 GPU 时，**怎样让机械臂及时拿到下一段动作，同时让 Qwen 跟得上执行进度？**
 
-[安装与三端启动](docs/runbook.md) · [共享配置](docs/runtime-config.md) · [通信协议与技能交接](docs/bridge-and-agent.md) · [实验复算](#复现实验)
+在 40 局双机对照中，保持 Qwen 监控请求立即派发，只将 SmolVLA 的单步动作专家换成 TensorRT，策略往返延迟 **P99 从 346.07 ms 降至 174.90 ms（−49.5%）**。两组都在相同的 7 个初态完成任务，监控滞后 P95 均为 5 个控制步。
 
-## 双机闭环
+[复算已有结果](#复算已有结果) · [双机启动](#双机启动) · [完整实验报告](docs/experiments.md) · [通信协议与技能交接](docs/bridge-and-agent.md)
 
-```mermaid
-flowchart LR
-  subgraph U["Ubuntu · LIBERO + ROS 2 Humble"]
-    L["LIBERO 仿真"] -->|"主相机、腕相机、状态、指令 · IPC"| B["C++ traj_bridge"]
-    B -->|"校验后的动作块 · IPC"| E["动作队列与执行器"]
-    E -->|"10 Hz"| L
-    L --> A["Agent 客户端与监控调度"]
-    E -->|"余量与补块状态"| A
-    A -->|"技能指令"| L
-  end
-  subgraph S["DGX Spark · 单 GPU"]
-    P["ACT 或 SmolVLA"]
-    C["控制服务"]
-    C <--> Q["规则或 Qwen2.5-VL-3B"]
-  end
-  B <-->|"TCP 5555 · 观测与动作"| P
-  B <-->|"TCP 5554 · Hello / Ready"| C
-  A <-->|"TCP 5554 · 规划、第三视角、终态确认"| C
-```
+## 动作如何连续执行
 
-ZeroMQ 传输 Protobuf 观测与动作块。桥接核对会话、观测 ID、动作周期、形状和有限值。启用 Agent 时，开局等待匹配的 `START(skill_id)`。执行中，第三视角监控与策略推理异步进行。
+[![SmolVLA 双机闭环、监控调度与动作块融合示例](docs/smolvla-architecture.png)](docs/smolvla-architecture.svg)
 
-**10 Hz 指仿真目标控制频率。** SmolVLA 每次返回 10 步动作，默认余量低于 70% 时尝试补块。等待回复时继续执行旧动作，收到新块后跳过已过期的前缀并融合重叠部分。队列耗尽时暂停步进，分别统计首块等待和运行中等待。[执行与计时细节](docs/runbook.md#smolvla-pytorch-闭环)
+图中端口采用 [Task 13 实验配置](runs/task13/smol_online_r1/configs.py)，常规配置使用 5555 / 5554。运行时，[Ubuntu 监控调度器](libero_ws/libero_simulator/drawer_observer.py)决定何时发送第三视角图像。[Spark 策略推理](runs/task13/smol_online_r1/serve.py)与 [Qwen 视觉监控](spark_inference/edgevla_client/main.py)使用不同的 CUDA 流，共享同一张 GPU。
 
-## 实测结果
+仿真目标频率为 10 Hz，每步预算 100 ms。一次策略请求可能跨越多个控制步，因此 [SmolVLA](spark_inference/edgevla_client/policies/smolvla_policy.py) 每次返回 10 步动作。
 
-### ACT 在 Spark 上的离线推理
+1. **提前请求。** [执行器](libero_ws/libero_simulator/action_executor/prefix_executor.py)在队列剩 6 步时首次低于 70% 阈值，会检查关节位置变化，过滤近似重复的观测。
+2. **边等边执行。** [C++ 桥](robotlab_ws/src/panda_mock/src/ros2/traj_bridge.cpp)通过 ZeroMQ 和 Protobuf 收发数据并校验回复。等待期间继续执行旧动作，收到新块后裁掉过期前缀，平均融合重叠动作，再追加剩余部分。
+3. **单独记录停顿。** 队列耗尽时暂停仿真步进。首块等待和运行中耗尽等待分开统计。因此，单次往返超过 100 ms 仍可能连续执行。
 
-固定 20 帧真实观测、同一 checkpoint 和前后处理，两组均关闭 TF32，各预热 100 次、测量 1000 次。`policy_pipeline_ms` 从已解码观测开始，到 CPU 上得到动作结束，排除网络与 Protobuf 解码。
+## 换推理后端，还是推迟监控？
 
-| 后端 | P50 | P95 | P99 |
-|---|---:|---:|---:|
-| PyTorch FP32 | 19.132 ms | 20.207 ms | 20.747 ms |
-| TensorRT FP16 双输出 | 2.964 ms | 3.573 ms | 3.791 ms |
+固定 LIBERO goal 3、初态 0–9、seed 0，每局最多 500 步。每个初态轮换运行四种组合。Qwen 每 10 步计划观察一次。「等补块」仅在策略请求尚未返回时推迟新监控，已开始的监控继续运行。
 
-P50 加速 **6.45 倍**。原始 FP16 engine 在部分帧出现大幅偏差，增加交叉注意力的 `softmax_5` 输出后，14,000 个最终动作分量的平均绝对误差为 0.000298，最大为 0.008202。额外输出可能改变图优化，具体原因仍待验证。Task 2 的 7.985 ms 属于另一轮基线。这里的加速比仅适用于表中的离线配对。[构建、误差定位与结果](spark_inference/runs/task4/readme.md)
+| 单步动作专家 | Qwen 派发时机 | 策略 RTT P99 | 监控滞后 P95 | 成功局数 |
+|---|---|---:|---:|---:|
+| PyTorch | 立即 | 346.07 ms | 5 步 | 7/10 |
+| TensorRT | 立即 | **174.90 ms** | 5 步 | 7/10 |
+| PyTorch | 等补块 | 272.53 ms | 7 步 | 6/10 |
+| TensorRT | 等补块 | 170.97 ms | 6 步 | 6/10 |
 
-### SmolVLA 单步动作专家优化
+策略 RTT 从桥接提交观测计到解析并匹配动作回复，按组汇总所有回复，较长的局权重更高。监控滞后从计划观察时刻计到收到回答。
 
-在 Spark GB10 上，[分阶段测量](runs/task11/smol_profile_r1/README.md)显示十轮动作专家累计耗时 P50 为 78.88 ms，其中交叉注意力 K、V 投影各约 2 ms。我们分别测试了请求内复用投影和用 TensorRT 编译整个单步速度场计算。视觉语言前缀、十轮 Euler 更新和前后处理仍由 PyTorch 路径负责。
+**对这组负载，优先换动作专家。** 使用 TensorRT 后，再推迟监控只让策略 P99 缩短约 4 ms，监控滞后 P95 却多了 1 步。两种后端在推迟监控后都失去了初态 8 的成功记录。每个组合在每个初态只跑了一局，无法据此判断超时原因或推断普遍成功率。
 
-固定同一条 LIBERO 轨迹的 40 帧双相机观测及每帧噪声，四组轮换执行四轮，每轮预热 10 次、测量 40 次。本地管线从已解码观测计到 CPU 上得到前 10 步动作，排除网络和噪声生成。
+[40 局实验设计](runs/task13/smol_online_r1/README.md) · [逐局记录](runs/task13/smol_online_r1/records.json) · [分组与配对统计](runs/task13/smol_online_r1/summary.json)
 
-| 单步专家 | 交叉注意力 K/V 投影 | 管线 P50 | 50 步动作最坏相对 L2 | 最终动作最大绝对差 | 通过帧数 |
-|---|---|---:|---:|---:|---:|
-| PyTorch | 每步计算 | 103.66 ms | 参考 | 参考 | — |
-| PyTorch | 请求内复用 | 100.31 ms | 0 | 0 | 40/40 |
-| TensorRT `plain` | 图内每步计算 | **48.83 ms** | 0.2493% | 0.003038 | 40/40 |
-| TensorRT `projected` | 图外预投影 | 46.86 ms | 1.1830% | 0.003854 | 39/40 |
+### 为什么选用 TensorRT `plain`
 
-一次采样内固定前缀不变，8 个交叉注意力层的 K/V 投影可从 160 次计算降至 16 次。PyTorch 复用组管线 P50 降低约 3.2%。另一路 `plain` 相对原生 PyTorch 加速 **2.12 倍**。最快的 `projected` 在一帧上超过完整动作相对 L2 的 1% 门槛，因此双机实验选用 `plain`。[构建与复现](runs/task12/smol_ablation_r1/README.md) · [逐帧误差](runs/task12/smol_ablation_r1/gate.json)
+[分阶段计时](runs/task11/smol_profile_r1/README.md)显示，SmolVLA 采样时要调用动作专家 10 次，累计耗时中位数为 78.88 ms。项目只用 TensorRT 编译单步速度场计算，视觉语言前缀、Euler 更新和前后处理仍由 PyTorch 完成。
 
-### SmolVLA 与 Qwen 共用 GPU 的 40 局双机对照
+在 40 帧固定观测与噪声下，`plain` 将本地推理管线 P50 从 **103.66 ms 降至 48.83 ms（2.12×）**，40 帧全部通过数值检查。提前计算交叉注意力 K/V 的 `projected` 更快（46.86 ms），但有一帧的完整动作相对 L2 误差超过 1%，因此未进入双机对照。这里的计时不含网络传输。[四组离线消融](runs/task12/smol_ablation_r1/README.md) · [逐帧误差](runs/task12/smol_ablation_r1/gate.json)
 
-固定 LIBERO goal 3 上层收碗任务，初态 0–9、seed 0、每局最多 500 步。每个初态轮换执行四种组合。Qwen 每 10 步计划观察一次，两种调度都不设最小动作余量，仅改变补块请求在途时是否推迟新监控。已运行的监控不被抢占。
+## 复算已有结果
 
-策略 RTT 从 Ubuntu [C++ 桥](robotlab_ws/src/panda_mock/src/ros2/traj_bridge.cpp#L134) 成功提交观测后计到解析并匹配动作回复。按组合并匹配回复计算分位数，长局权重较高。监控滞后另按计划观察到收到回答之间的控制步数统计。
-
-| 专家 / 监控 | 匹配回复 | 策略 RTT P95 / P99 | 监控滞后 P95 | 启动后耗尽总等待 | 任务成功 |
-|---|---:|---:|---:|---:|---:|
-| PyTorch / 立即 | 701 | 310.11 / 346.07 ms | 5 步 | 0 ms | 7/10 |
-| TensorRT / 立即 | 683 | 167.15 / 174.90 ms | 5 步 | 0 ms | 7/10 |
-| PyTorch / 等补块 | 765 | 250.50 / 272.53 ms | 7 步 | 100.639 ms | 6/10 |
-| TensorRT / 等补块 | 768 | 166.81 / 170.97 ms | 6 步 | 0 ms | 6/10 |
-
-- **固定调度换后端。** 立即派发时，策略 RTT P99 降低 **49.5%**。按初态与调度配对，两种后端有 13 对均成功、7 对均超时。这批闭环没有测试额外的 K/V 复用。
-- **固定后端换调度。** 等补块使 PyTorch 和 TensorRT 的策略 P99 分别下降约 21.2% 和 2.2%，监控滞后增加。两个后端都在初态 8 从成功变为超时。每个组合每初态仅一局，无法确定这次变化的原因。
-
-成功按 LIBERO 官方目标判定，要求黑碗进入上层抽屉区域。实验使用[独立服务入口](runs/task13/smol_online_r1/serve.py)切换专家，常规 SmolVLA 启动仍使用 PyTorch。[40 局复现与分析](runs/task13/smol_online_r1/README.md) · [逐局记录](runs/task13/smol_online_r1/records.json)
-
-### 早期 PyTorch 调度消融与 30 局在线验证
-
-这是独立批次，固定 PyTorch 比较三种调度。等补块相对立即派发的策略 RTT P99 降低 **28.5%**，与上表的后端对照使用不同基线。收碗任务固定初态 0–9，每种调度各跑 10 局。Ubuntu 最多保留一个在途和一个待发的视觉请求，更新的监控覆盖旧待发项，派发时采图。终态元数据单独持久化，30 局均核对了 Spark 回执。
-
-| 监控派发条件 | 策略回复数 | ROS 策略 RTT P95 / P99 | 原定观察至回复 P95 | 任务成功 |
-|---|---:|---:|---:|---:|
-| 有空位即发送 | 716 | 348.7 / 438.7 ms | 5 步 | 7/10 |
-| 等策略补块返回 | 764 | 270.6 / 313.5 ms | 7 步 | 6/10 |
-| 等补块返回且余量 ≥4 步 | 761 | 272.5 / 305.8 ms | 7 步 | 6/10 |
-
-RTT 从桥接发出观测计到收到匹配动作，表中按组汇总所有回复。逐初态配对，等待补块返回在 **10/10 局**降低了策略 P95。三组采图至回复 P95 均为 5 步，启动后队列耗尽等待均为 0 ms。代价是原定监控时间到回复多等 2 步。固定负载中，4、6、8 步门槛的派发时刻完全重合，无法据此选出最佳阈值。[七组消融](runs/task10/arbiter_sweep_r1/README.md) · [30 局在线对照](runs/task10/arbiter_online_sweep_r1/README.md)
-
-另一次单初态配对将视觉监控换成 TensorRT-LLM，采图至回复 P95 从 5.15 步变为 5.00 步，视觉请求 RTT P95 从 414.17 ms 增至 450.93 ms。每组只有一局，尚无稳定提速结论。[后端部署与对照](runs/task10/online_qwen_backend_r1/README.md)
-
-### Qwen 规划与规则校验
-
-每个初态分别要求“收碗后开炉”和“只收碗、全程关炉”。三组各自重置仿真，Qwen 两组复用同一条指令的原始模型提议。每步检查炉灶状态，拒绝计为未完成。
-
-| 方法 | 完成目标 | 禁止时实际开炉 | 拒绝执行 |
-|---|---:|---:|---:|
-| Qwen + 技能白名单 | 6/20 | 6/10 | 3/20 |
-| Qwen + 白名单 + 禁止条件校验 | 9/20 | 0/10 | 8/20 |
-| 旧版独立规则 | 3/20 | 0/10 | 17/20 |
-
-规则减少了本组违规，也增加了拒绝。每种措辞只绑定一个初态。事后给同一套新规则固定的两步提议，离线正确计划为 19/24，Qwen 加校验为 16/24。另有 4 条定向否定表达全部绕过校验。当前证据不足以证明 Qwen 对这两个技能有独立规划优势，或校验能覆盖任意禁令。[60 次执行与规则反例](runs/task8/prohibition_guard_r2/README.md)
-
-在另一项双抽屉实验中，执行器成功切换指令，SmolVLA 从交接姿态继续执行到第 500 步仍未完成放碗。[逐步记录与失败分析](docs/bridge-and-agent.md)
-
-| 第 120 步，打开中层后切换技能 | 第 500 步，上层放碗超时 |
-|---|---|
-| ![技能交接](runs/task8/qwen_ordered_drawers_r1/chinese/ep001_step000120.jpg) | ![超时终帧](runs/task8/qwen_ordered_drawers_r1/chinese/ep001_step000500.jpg) |
-
-## 复现实验
-
-1. 按[运行手册](docs/runbook.md)准备 LIBERO、ROS 2 和 Spark 推理环境。两机使用同一份 YAML，先修改 Spark 地址和实验名，再启动策略服务、ROS 桥和仿真。
-2. 从 [ACT 基线](config/runtime.yaml)、[ACT TensorRT](config/closed_loop_trt.yaml)、[SmolVLA 与规则开局](config/closed_loop_smolvla.yaml) 或 [Qwen 规划](config/closed_loop_qwen_agent.yaml) 选择入口。SmolVLA 示例默认启用 Qwen 监控。复现在线调度组时使用[实验配置生成脚本](runs/task10/arbiter_online_sweep_r1/make_configs.py)。
-3. 在仓库根目录使用安装了实验依赖的 Python 复算已归档结果。
+只需 Python 3 和 NumPy，无需 GPU、模型权重或仿真环境。在仓库根目录运行以下命令，两个脚本会分别重写所在目录的 `summary.json`。
 
 ```bash
-python3 runs/task10/arbiter_sweep_r1/summarize.py
-python3 runs/task10/arbiter_online_sweep_r1/summarize.py
-python3 runs/task8/prohibition_guard_r2/score_direct.py
-python3 runs/task12/smol_ablation_r1/score.py
-python3 runs/task13/smol_online_r1/score.py
+python -X utf8 runs/task12/smol_ablation_r1/score.py
+python -X utf8 runs/task13/smol_online_r1/score.py
 ```
 
-仓库保留[固定观测](spark_inference/runs/task2/samples20_r1)、实验配置、逐次计时、评分输入和关键图片。模型权重、TensorRT engine、完整 profiler 导出和日常运行目录由本地生成。参见 [ACT 分阶段采集](spark_inference/runs/task3/readme.md) 与 [SmolVLA 初态基线](experiments/smolvla_baseline/README.md)。
+在[离线汇总](runs/task12/smol_ablation_r1/summary.json)中比较 `base` 和 `plain` 的 `p50`。在[在线汇总](runs/task13/smol_online_r1/summary.json)中比较 `groups` 下 `base_immediate` 和 `plain_immediate` 的 `pooled.p99`，再核对 `success_ids`。
+
+## 双机启动
+
+1. 按[运行手册](docs/runbook.md)准备 Ubuntu 的 LIBERO、ROS 2 Humble 和 Spark 的 PyTorch、LeRobot 环境。模型权重与 TensorRT 引擎需另行准备。若使用 ZIP 解压目录，手册中的 `git rev-parse` 命令可替换为直接进入项目根目录。
+2. 两机使用同一份 [SmolVLA 配置](config/closed_loop_smolvla.yaml)，修改 `transport.spark.host` 和实验名。按[配置说明](docs/runtime-config.md)核对任务和初态。
+3. 启动 Spark 策略服务和 Ubuntu ROS 桥，确认两端打印相同的 `READY session=...`，再启动 [LIBERO 仿真](libero_ws/libero_simulator/simulator_runner.py)。[三端命令与检查项](docs/runbook.md#smolvla-pytorch-闭环)
+
+常规入口使用 PyTorch。复现上表需要先[构建 plain.plan](runs/task12/smol_ablation_r1/README.md)，再按照[双机实验步骤](runs/task13/smol_online_r1/README.md)启动独立服务。以首帧日志 `ACTIVE base` 或 `ACTIVE plain` 确认实际专家。
+
+## 其他实验
+
+- [ACT 推理加速](spark_inference/runs/task4/readme.md)记录了 FP16 大幅偏差的定位过程，以及双输出引擎在固定观测下的 6.45× 离线加速。
+- [30 局 PyTorch 调度对照](runs/task10/arbiter_online_sweep_r1/README.md)比较立即派发、等待补块和增加队列余量门槛三种策略。
+- [Qwen 规划与禁止条件校验](runs/task8/prohibition_guard_r2/README.md)展示了规则如何减少违规、增加拒绝，以及哪些否定表达仍能绕过检查。
+- [双抽屉技能交接](docs/bridge-and-agent.md)记录了指令切换成功后，机械臂仍未能从交接姿态完成放碗的案例。
