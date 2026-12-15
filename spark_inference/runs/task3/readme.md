@@ -64,7 +64,7 @@ checkpoint 为 `AmberHyunKIM/act_libero_goal_task0`，revision 为 `4db937e8de09
 
 - **模型前向。** Nsight 按 CUDA API 的 correlation ID 将 kernel 归到发起调用的阶段，`act_forward` 平均每帧提交 704 个 kernel，累计 GPU 执行 4.336 ms。PyTorch 算子表中，卷积 `aten::cudnn_convolution` 和矩阵乘加 `aten::addmm` 平均每帧分别占用 1.884 ms 和 1.502 ms 的自身 CUDA 时间。模型前向值得做 TensorRT 对照。主机提交和 GPU 执行有重叠，两种时间不能直接相加。
 - **动作回传。** 每帧复制 `1 × 100 × 7 × 4 = 2800` 字节。Nsight 的 D2H 传输平均约 1.58 µs，而 `actions_to_cpu` 主机区间平均为 1.137 ms。CPU 离开前向区间后，最后一个前向 kernel 仍要约 0.58–0.64 ms 才结束，因此取回动作时也会等前面的 GPU 工作。
-- **正式性能基线。** Task 2 的 100 次预热、1000 次测量得到 `policy_pipeline_ms` 的 P50/P95/P99 为 **7.985 / 9.158 / 9.695 ms**，从已解码观测计到 CPU 动作输出，不含网络和观测解码。对照后端时沿用这个口径。上表的 9.158 ms 是另一轮带标记采集的完整帧均值。[基线 manifest](../task2/benchmark_r1/manifest.json) · [采集与读图教程](../../../docs/learning/task3-act-profiling.md)
+- **正式性能基线。** Task 2 的 100 次预热、1000 次测量得到 `policy_pipeline_ms` 的 P50/P95/P99 为 **7.985 / 9.158 / 9.695 ms**，从已解码观测计到 CPU 动作输出，不含网络和观测解码。对照后端时沿用这个口径。上表的 9.158 ms 是另一轮带标记采集的完整帧均值。[基线 manifest](../task2/benchmark_r1/manifest.json)
 
 ## Task 3 状态与 Task 4 起点
 
