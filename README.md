@@ -1,4 +1,4 @@
-# SmolVLA 双机闭环推理与调度
+# EdgeVLA-Infra · SmolVLA 双机闭环推理与调度
 
 Ubuntu 上的 LIBERO 仿真机械臂要把黑碗放进上层抽屉。DGX Spark 上的 SmolVLA 负责生成动作，Qwen2.5-VL-3B 定期看图检查进度。两个模型共用一张 GPU 时，**怎样让机械臂及时拿到下一段动作，同时让 Qwen 跟得上执行进度？**
 
@@ -73,8 +73,8 @@ python -X utf8 runs/task13/smol_online_r1/score.py
 
 | 实验主题 | 分支 | 主要内容 |
 |---|---|---|
-| 双机闭环延迟实验 | [`experiment/latency-curve`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/experiment/latency-curve) | 注入 0–150 ms 延迟，比较任务成功率和动作回复延迟 |
-| ACT TensorRT 推理优化 | [`add/ACT_tensorRT_Backend`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/ACT_tensorRT_Backend) | 对照 PyTorch 与 TensorRT，定位 FP16 动作偏差 |
-| SmolVLA 异步动作执行 | [`add/SmolVLA`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/SmolVLA) | 提前请求动作块，裁剪过期动作并融合重叠部分 |
-| Qwen 技能规划与执行监控 | [`add/Qwen-VL_agent`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/Qwen-VL_agent) | 检查中文指令解析、技能交接和第三视角监控 |
+| 双机闭环延迟实验 | [`experiment/latency-curve`](https://github.com/islby/EdgeVLA-Infra/tree/experiment/latency-curve) | 注入 0–150 ms 延迟，比较任务成功率和动作回复延迟 |
+| ACT TensorRT 推理优化 | [`add/ACT_tensorRT_Backend`](https://github.com/islby/EdgeVLA-Infra/tree/add/ACT_tensorRT_Backend) | 对照 PyTorch 与 TensorRT，定位 FP16 动作偏差 |
+| SmolVLA 异步动作执行 | [`add/SmolVLA`](https://github.com/islby/EdgeVLA-Infra/tree/add/SmolVLA) | 提前请求动作块，裁剪过期动作并融合重叠部分 |
+| Qwen 技能规划与执行监控 | [`add/Qwen-VL_agent`](https://github.com/islby/EdgeVLA-Infra/tree/add/Qwen-VL_agent) | 检查中文指令解析、技能交接和第三视角监控 |
 | 共享 GPU 推理与调度 | `main`（当前） | 比较动作专家后端与监控派发时机对策略 RTT 的影响 |
