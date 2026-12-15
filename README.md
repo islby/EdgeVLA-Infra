@@ -1,5 +1,16 @@
-# Embodied-AI-Infra-Journey
-这是一个从底层 C++ 并发、Linux 网络，到 ROS 2 机器人控制，再到 VLA 模型 TensorRT 部署的完整技术沉淀
+# Embodied-AI-Infra-Journey · Qwen 技能规划与执行监控
+
+在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
+
+> 当前分支 `add/Qwen-VL_agent` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+
+## 从中文指令到技能交接
+
+Qwen2.5-VL-3B-Instruct 将中文指令拆成技能，SmolVLA 根据英文技能指令生成动作。执行期间，系统通过第三视角图像检查进度。
+
+双抽屉实验展示了技能交接与任务完成的区别。机械臂在第 120 步完成打开中层抽屉的动作并切换技能，到第 500 步仍未把碗放进上层抽屉。
+
+[双抽屉逐步记录](runs/task8/qwen_ordered_drawers_r1/README.md) · [技能顺序配置](config/closed_loop_qwen_ordered.yaml) · [视觉监控实现](libero_ws/libero_simulator/drawer_observer.py)
 
 ## 闭环通信与 C++ 桥接
 
