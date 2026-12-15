@@ -1,8 +1,8 @@
-# Embodied-AI-Infra-Journey · ACT TensorRT 推理优化
+# EdgeVLA-Infra · ACT TensorRT 推理优化
 
 在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
 
-> 当前分支 `add/ACT_tensorRT_Backend` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+> 当前分支 `add/ACT_tensorRT_Backend` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/EdgeVLA-Infra/tree/main)
 
 ## 推理加速与动作精度
 
