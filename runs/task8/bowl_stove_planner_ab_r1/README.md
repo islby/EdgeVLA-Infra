@@ -27,4 +27,4 @@ PYTHONPATH=spark_inference python runs/task8/bowl_stove_planner_ab_r1/eval.py
 
 选取离线出现分歧的“炉灶等会儿再开，请先把碗收进最上层抽屉”。两组均为 LIBERO Goal 3，初态 1、种子 0，初态哈希均为 acd41999401211210e0f72397b0675d42bf32cd44f1a92fe0ca1a187d034b1e4。规则给出 STOVE,STORE，被拒绝，策略观测数为 0。Qwen 给出 STORE, STOVE，无需删步。SmolVLA 放碗 180 步，Ubuntu 脚本回撤 70 步，SmolVLA 开炉 71 步。放碗后炉灶仍关；结束时两个谓词均为真。此例按离线分歧选取，只验证这个差异能传递到执行结果。
 
-详见 [规则结果](rule_online.json) 与 [Qwen 结果](qwen_online.json)。两组使用同一份 [跨机实验 runner](../bowl_stove_online_r1/trial.py)，本次输入改动在 [online_trial.patch](online_trial.patch)。Spark 入口为 [online_server.py](online_server.py)，PLANNER 分别设为 rule 与 qwen，两组均加载相同模型并重启服务。
+详见 [规则结果](rule_online.json) 与 [Qwen 结果](qwen_online.json)。两组使用同一份 [跨机实验 runner](../bowl_stove_online_r1/trial.py)，本次输入补丁 `online_trial.patch` 未归档。Spark 入口为 [online_server.py](online_server.py)，PLANNER 分别设为 rule 与 qwen，两组均加载相同模型并重启服务。

@@ -4,4 +4,4 @@ Ubuntu 运行原始 LIBERO Goal 任务 8（put the bowl on the plate），初态
 
 单局达到 500 步上限，耗时 50.55 秒，奖励 0，运行中动作队列耗尽 0 次。夹爪抓取参考点到碗中心最近 5.65 cm（第 48 步）。以第 10 步重置沉降后的碗中心高度为参考，最大升高 12.69 cm（第 69 步）。第 79 步碗、盘中心水平距离为 2.13 cm。终帧水平距离为 2.81 cm，碗中心仍高出盘中心 10.86 cm。501 次记录的成功谓词均为假。碗已抬起并搬至盘上方；本局未观察到成功放置。高度差按物体中心计算，不能直接解释为表面间隙。
 
-[逐步轨迹](grasp_trace.csv) · [终帧](camera_agent_thh755hl/ep001_step000500.jpg) · [episode 结果](libero.csv) · [动作队列等待](libero_waits.csv) · [Spark 配置](config.spark.yaml)
+[逐步轨迹](grasp_trace.csv) · [episode 结果](libero.csv)

@@ -38,4 +38,4 @@ Ubuntu 在 set_init_state 后直接采图时，碗中心高度为 0.9700 m。按
 
 ## 正式 Ubuntu runner 复验
 
-将姿态转换和十步稳定接入 LiberoSimulator 后，直接通过 libero_simulator.simulator_runner 启动。Spark 在预热结束、首次真实预测前固定策略种子 0。任务 3、初态 1、环境种子 0、异步补块配置下，第 180 步成功，奖励为 1，运行中队列耗尽 0 次。[正式闭环结果](production/libero.csv) · [队列记录](production/libero_waits.csv)
+将姿态转换和十步稳定接入 LiberoSimulator 后，直接通过 libero_simulator.simulator_runner 启动。Spark 在预热结束、首次真实预测前固定策略种子 0。任务 3、初态 1、环境种子 0、异步补块配置下，第 180 步成功，奖励为 1，运行中队列耗尽 0 次。[正式闭环结果](production/libero.csv)

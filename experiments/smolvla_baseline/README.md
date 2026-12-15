@@ -11,7 +11,7 @@
 | 环境 | `libero_goal`，`task_id=0`，每个初态一次，`seed=0`，单局上限 500 步。 |
 | 时序 | Ubuntu 控制周期 100 ms，Spark 预热 1 次，人工延迟 0 ms。补块阈值 0.7，关节距离阈值 0.001。 |
 
-Ubuntu 在 10 步队列剩余少于 7 步且关节位置变化达到阈值时发送新观测。队列为空时跳过相似度过滤。等待回复期间继续执行已有动作。新块到达后，按已执行步数裁去过期前缀，对齐的重叠动作取等权平均，再追加尾部。episode reset 时清除队列和待匹配请求。[Ubuntu 执行器](../../libero_ws/libero_simulator/action_executor/prefix_executor.py) · [Spark 策略](../../spark_inference/edgevla_client/policies/smolvla_policy.py) · [三端启动方法](../../README.md#smolvla-pytorch-闭环)
+Ubuntu 在 10 步队列剩余少于 7 步且关节位置变化达到阈值时发送新观测。队列为空时跳过相似度过滤。等待回复期间继续执行已有动作。新块到达后，按已执行步数裁去过期前缀，对齐的重叠动作取等权平均，再追加尾部。episode reset 时清除队列和待匹配请求。[Ubuntu 执行器](../../libero_ws/libero_simulator/action_executor/prefix_executor.py) · [Spark 策略](../../spark_inference/edgevla_client/policies/smolvla_policy.py) · [三端启动方法](../../docs/runbook.md#smolvla-pytorch-闭环)
 
 ## 十个固定初态
 

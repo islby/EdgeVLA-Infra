@@ -11,6 +11,6 @@
 
 第一阶段以 LIBERO 的中层打开谓词为准。切换时清除旧的动作队列与待处理回复 ID，Spark 收到带有已完成技能的 SUCCESS 请求后下发缓存计划中的第二个技能。仿真保持同一个 episode。视觉监控只写日志。
 
-[决策记录](chinese/agent_decisions.csv) 和 [终端事件](chinese/agent.log) 给出了交接顺序。[关节采样](chinese/frames.csv) 在第 0 至 120 步记录中层，第 130 至 500 步记录上层。上层各次采样均约为 +0.00156 m，Qwen 在第 130 和 140 步均回答 open。可以对照 [交接帧](chinese/ep001_step000120.jpg)、[结束帧](chinese/ep001_step000500.jpg) 和 [视觉回复](chinese/qwen_observations.csv)。抽屉身份发生变化后，单独一个 open 回答无法验证目标层已打开。
+[决策记录](chinese/agent_decisions.csv)记录了技能选择。[关节采样](chinese/frames.csv) 在第 0 至 120 步记录中层，第 130 至 500 步记录上层。上层各次采样均约为 +0.00156 m，Qwen 在第 130 和 140 步均回答 open。可以对照 [交接帧](chinese/ep001_step000120.jpg)、[结束帧](chinese/ep001_step000500.jpg) 和 [视觉回复](chinese/qwen_observations.csv)。抽屉身份发生变化后，单独一个 open 回答无法验证目标层已打开。
 
 [最终奖励](chinese/libero.csv) 记录了这一局的结果。该实验验证了连续调度和异步监控，第二个技能从交接状态完成放碗仍待验证。首轮拒绝记录见 [英文提示实验](reversed/agent_decisions.csv)。

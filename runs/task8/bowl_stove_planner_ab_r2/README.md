@@ -24,7 +24,7 @@ PYTHONPATH=spark_inference python runs/task8/bowl_stove_planner_ab_r2/evaluate.p
 
 ## 两个预选条件的四局跨机结果
 
-沿用 r1 Spark 在线入口和 SmolVLA 执行器，使用本轮冻结的 planners.py。在 Ubuntu 的原始 trial.py 上应用 [本轮输入改动](online/trial.patch)。初态 1、seed 0。部分完成条件从相同动作记录重建，并校验物理状态和策略观测。
+沿用 r1 Spark 在线入口和 SmolVLA 执行器，使用本轮冻结的 planners.py。实验时在 Ubuntu 的原始 trial.py 上应用了输入补丁 `online/trial.patch`（未归档）。初态 1、seed 0。部分完成条件从相同动作记录重建，并校验物理状态和策略观测。
 
 | 条件 | 规则 | Qwen |
 |---|---|---|
