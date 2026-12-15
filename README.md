@@ -4,7 +4,7 @@ Ubuntu 上的 LIBERO 仿真机械臂要把黑碗放进上层抽屉。DGX Spark �
 
 在 40 局双机对照中，保持 Qwen 监控请求立即派发，只将 SmolVLA 的单步动作专家换成 TensorRT，策略往返延迟 **P99 从 346.07 ms 降至 174.90 ms（−49.5%）**。两组都在相同的 7 个初态完成任务，监控滞后 P95 均为 5 个控制步。
 
-[复算已有结果](#复算已有结果) · [双机启动](#双机启动) · [完整实验报告](docs/experiments.md) · [通信协议与技能交接](docs/bridge-and-agent.md)
+[实验分支导航](#实验分支导航) · [复算已有结果](#复算已有结果) · [双机启动](#双机启动) · [完整实验报告](docs/experiments.md) · [通信协议与技能交接](docs/bridge-and-agent.md)
 
 ## 动作如何连续执行
 
@@ -66,3 +66,15 @@ python -X utf8 runs/task13/smol_online_r1/score.py
 - [30 局 PyTorch 调度对照](runs/task10/arbiter_online_sweep_r1/README.md)比较立即派发、等待补块和增加队列余量门槛三种策略。
 - [Qwen 规划与禁止条件校验](runs/task8/prohibition_guard_r2/README.md)展示了规则如何减少违规、增加拒绝，以及哪些否定表达仍能绕过检查。
 - [双抽屉技能交接](docs/bridge-and-agent.md)记录了指令切换成功后，机械臂仍未能从交接姿态完成放碗的案例。
+
+## 实验分支导航
+
+各分支保留了不同阶段的代码和运行说明。复现某项实验时，请使用对应分支的配置和脚本。
+
+| 实验主题 | 分支 | 主要内容 |
+|---|---|---|
+| 双机闭环延迟实验 | [`experiment/latency-curve`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/experiment/latency-curve) | 注入 0–150 ms 延迟，比较任务成功率和动作回复延迟 |
+| ACT TensorRT 推理优化 | [`add/ACT_tensorRT_Backend`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/ACT_tensorRT_Backend) | 对照 PyTorch 与 TensorRT，定位 FP16 动作偏差 |
+| SmolVLA 异步动作执行 | [`add/SmolVLA`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/SmolVLA) | 提前请求动作块，裁剪过期动作并融合重叠部分 |
+| Qwen 技能规划与执行监控 | [`add/Qwen-VL_agent`](https://github.com/islby/Embodied-AI-Infra-Journey/tree/add/Qwen-VL_agent) | 检查中文指令解析、技能交接和第三视角监控 |
+| 共享 GPU 推理与调度 | `main`（当前） | 比较动作专家后端与监控派发时机对策略 RTT 的影响 |
