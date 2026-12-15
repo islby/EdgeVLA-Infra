@@ -1,5 +1,16 @@
-# Embodied-AI-Infra-Journey
-这是一个从底层 C++ 并发、Linux 网络，到 ROS 2 机器人控制，再到 VLA 模型 TensorRT 部署的完整技术沉淀
+# Embodied-AI-Infra-Journey · SmolVLA 异步动作执行
+
+在 Ubuntu 上运行 LIBERO 仿真与 ROS 2 桥接，在 NVIDIA DGX Spark 上运行策略推理，构成双机控制闭环。
+
+> 当前分支 `add/SmolVLA` 保留了这一阶段的实验实现。[返回 main 查看最新架构与实验结果](https://github.com/islby/Embodied-AI-Infra-Journey/tree/main)
+
+## 动作块如何衔接
+
+SmolVLA 每次返回 10 步动作。队列剩余低于 70% 时，执行器检查关节位移，按需提前请求下一块。同一时刻最多有一个请求在途。
+
+等待回复时，仿真继续执行队列中的动作。新块到达后，执行器按已执行步数裁掉过期前缀，对重叠动作取等权平均，再追加余下的动作。
+
+[策略实现](spark_inference/edgevla_client/policies/smolvla_policy.py) · [动作队列](libero_ws/libero_simulator/action_executor/prefix_executor.py) · [执行器测试](libero_ws/tests/test_prefix_executor.py) · [闭环配置](config/closed_loop_smolvla.yaml)
 
 ## 闭环通信与 C++ 桥接
 
