@@ -58,13 +58,13 @@ checkpoint 为 `AmberHyunKIM/act_libero_goal_task0`，revision 为 `4db937e8de09
 | `postprocessor` | 0.083 | 0.145 | 官方后处理、去 batch 维并返回 NumPy 数组 |
 | **完整帧** | **11.949** | **9.158** | 包含五段及段间开销，采集末尾的同步位于帧外 |
 
-**如何复算。** PyTorch 取同名 `user_annotation` 的 `dur`（微秒），求平均后除以 1000。例如算子表中 `act_forward` 的 CPU total 为 85.796 ms，除以 10 次调用得到 8.580 ms。Nsight 从 SQLite 的 `NVTX_EVENTS` 按区间名称取 `AVG(end - start) / 1e6`（纳秒转毫秒）；外层十个 `frame_*` 归到同一组。[PyTorch trace](profile_r1/torch_trace.json) · [算子表](profile_r1/operators.txt) · [Nsight SQLite](profile_r1/act_pipeline.sqlite)
+**如何复算。** PyTorch 取同名 `user_annotation` 的 `dur`（微秒），求平均后除以 1000。例如算子表中 `act_forward` 的 CPU total 为 85.796 ms，除以 10 次调用得到 8.580 ms。Nsight 从 SQLite 的 `NVTX_EVENTS` 按区间名称取 `AVG(end - start) / 1e6`（纳秒转毫秒）；外层十个 `frame_*` 归到同一组。[算子表](profile_r1/operators.txt)。原始 PyTorch trace、Nsight 报告和 SQLite 文件未随仓库分发。
 
 ### 哪些工作值得优化
 
 - **模型前向。** Nsight 按 CUDA API 的 correlation ID 将 kernel 归到发起调用的阶段，`act_forward` 平均每帧提交 704 个 kernel，累计 GPU 执行 4.336 ms。PyTorch 算子表中，卷积 `aten::cudnn_convolution` 和矩阵乘加 `aten::addmm` 平均每帧分别占用 1.884 ms 和 1.502 ms 的自身 CUDA 时间。模型前向值得做 TensorRT 对照。主机提交和 GPU 执行有重叠，两种时间不能直接相加。
-- **动作回传。** 每帧复制 `1 × 100 × 7 × 4 = 2800` 字节。Nsight 的 D2H 传输平均约 1.58 µs，而 `actions_to_cpu` 主机区间平均为 1.137 ms。CPU 离开前向区间后，最后一个前向 kernel 仍要约 0.58–0.64 ms 才结束，因此取回动作时也会等前面的 GPU 工作。[Nsight 原始报告](profile_r1/act_pipeline.nsys-rep)
-- **正式性能基线。** Task 2 的 100 次预热、1000 次测量得到 `policy_pipeline_ms` 的 P50/P95/P99 为 **7.985 / 9.158 / 9.695 ms**，从已解码观测计到 CPU 动作输出，不含网络和观测解码。对照后端时沿用这个口径。上表的 9.158 ms 是另一轮带标记采集的完整帧均值。[基线 manifest](../task2/benchmark_r1/manifest.json) · [采集与读图教程](../../../docs/learning/task3-act-profiling.md)
+- **动作回传。** 每帧复制 `1 × 100 × 7 × 4 = 2800` 字节。Nsight 的 D2H 传输平均约 1.58 µs，而 `actions_to_cpu` 主机区间平均为 1.137 ms。CPU 离开前向区间后，最后一个前向 kernel 仍要约 0.58–0.64 ms 才结束，因此取回动作时也会等前面的 GPU 工作。
+- **正式性能基线。** Task 2 的 100 次预热、1000 次测量得到 `policy_pipeline_ms` 的 P50/P95/P99 为 **7.985 / 9.158 / 9.695 ms**，从已解码观测计到 CPU 动作输出，不含网络和观测解码。对照后端时沿用这个口径。上表的 9.158 ms 是另一轮带标记采集的完整帧均值。[基线 manifest](../task2/benchmark_r1/manifest.json)
 
 ## Task 3 状态与 Task 4 起点
 
